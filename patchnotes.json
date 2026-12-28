@@ -95,5 +95,27 @@
     "fixed": [
       {"de": ["Doppeltipp", "Auf „Einstellungen“ doppelt tippen verlässt nicht mehr das Spiel"], "en": ["Double tap", "Double-tapping “Settings” no longer leaves the game"]}
     ]
+  },
+  "2.5": {
+    "new": [
+      {"de": ["Cartoon-Grafik", "Alle Bikes, Figuren und Klamotten im Cartoon-Stil, für schwache Geräte"], "en": ["Cartoon graphics", "All bikes, characters and clothes in a cartoon style, for weaker devices"]},
+      {"de": ["Tuning-Teile", "40 neue Teile für alle Motorräder: Auspuff, Elektronik, Fahrwerk, Bremsen, Räder und mehr"], "en": ["Tuning parts", "40 new parts for all motorcycles: exhausts, electronics, suspension, brakes, wheels and more"]},
+      {"de": ["Superbike-Auspuff", "Neue Anlagen für GSX-R, RSV4, H2R und MTT, jede mit eigener Form"], "en": ["Superbike exhausts", "New systems for the GSX-R, RSV4, H2R and MTT, each with its own shape"]},
+      {"de": ["Reifenplatzer", "Bei einem viel zu langen Burnout platzt der Hinterreifen und die Runde ist verloren"], "en": ["Tyre burst", "If a burnout goes on far too long, the rear tyre bursts and the run is lost"]},
+      {"de": ["Job-Stufen", "Leichte, mittlere und schwere Jobs. Schwere bringen viel mehr Geld"], "en": ["Job levels", "Easy, medium and hard jobs. Hard ones pay much more"]}
+    ],
+    "better": [
+      {"de": ["Mehr Jobs", "12 Jobs gleichzeitig statt 5"], "en": ["More jobs", "12 jobs at once instead of 5"]},
+      {"de": ["Mitwackeln", "Der Fahrer wackelt jetzt mit dem Bike mit"], "en": ["Rider shake", "The rider now shakes along with the bike"]},
+      {"de": ["Langer Lenker", "Der MTB-Lenker am E-Scooter ist jetzt viel länger und breiter"], "en": ["Long handlebar", "The MTB handlebar on e-scooters is now much longer and wider"]},
+      {"de": ["Handy-Knöpfe", "Moderner und passend zum restlichen Menü"], "en": ["Phone buttons", "More modern and in line with the rest of the menu"]},
+      {"de": ["Kein Pfeil", "Der Pfeil oben über dem Spiel ist weg"], "en": ["No arrow", "The arrow above the game is gone"]}
+    ],
+    "fixed": [
+      {"de": ["Titan Scraper", "Sitzt jetzt an jedem Modell richtig fest"], "en": ["Titan scraper", "Now sits firmly on every model"]}
+    ],
+    "removed": [
+      {"de": ["Ultra Low", "Durch die Cartoon-Grafik ersetzt"], "en": ["Ultra Low", "Replaced by the cartoon graphics"]}
+    ]
   }
 }

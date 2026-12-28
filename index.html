@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="155d8b16eb">
+<meta name="build" content="bab950ebb2">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -47,8 +47,6 @@ h1,p,ul{margin:0;padding:0}[hidden]{display:none!important}::selection{backgroun
 .seg{display:flex;gap:4px}.seg button,.b{min-height:44px;padding:0 22px;font:700 17px/1 var(--cond);background:var(--tile);color:#dfe4e7;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:background-color .12s,color .12s}.seg button:hover{background:var(--tile2)}.seg button[aria-pressed=true],.b.pri{background:var(--accent);color:var(--accent-ink)}.b{background:#454c54;color:#fff}.b:hover{background:#525a63}.b.pri:hover{background:var(--accentH)}
 .sw{position:relative;width:82px;height:44px;background:#15191d;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);font:700 16px/1 var(--cond);color:#aeb6bc;text-align:right;padding:0 15px}.sw::after{content:"";position:absolute;left:3px;top:3px;width:36px;height:38px;background:#8f989f;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);transition:transform .12s}.sw[aria-checked=true]{background:#7a5d0c;color:#ffedb8;text-align:left}.sw[aria-checked=true]::after{transform:translateX(40px);background:var(--accent)}
 #game{position:fixed;inset:0;z-index:5;background:var(--road) var(--asphalt);background-size:160px}#fr{position:absolute;inset:0;width:100%;height:100%;border:0}
-#tab{position:absolute;z-index:2;top:0;left:40%;width:56px;height:26px;display:flex;align-items:center;justify-content:center;background:rgba(24,28,32,.62);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,9px 100%)}
-#top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:max(8px,var(--st)) max(14px,var(--sr)) 8px max(20px,var(--sl));background:var(--head);border-bottom:2px solid var(--line)}#top b{flex:1;font:800 20px/1.1 var(--cond)}
 @media(max-width:880px),(max-height:520px){#app{height:100%;width:100%;border-radius:0}}
 @media(max-width:760px){#app{grid-template-columns:172px minmax(0,1fr)}#side{padding-right:16px}#side button{padding:0 14px 0 17px;font-size:17px}}
 @media(max-height:430px){#bFull{top:max(10px,var(--st))}#help li{min-height:42px;padding:5px 0}#help .in{padding-top:8px}#mid{gap:12px}#logo img{width:46px;height:46px}.word{height:31px}#bar{padding-top:9px;padding-bottom:max(9px,var(--sb))}}
@@ -109,8 +107,7 @@ h1,p,ul{margin:0;padding:0}[hidden]{display:none!important}::selection{backgroun
 </main>
 
 <section id="game" hidden><iframe id="fr" title="FRONTLESS" allow="fullscreen; autoplay; gamepad"></iframe>
-<button id="tab" data-l="menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<div id="top" hidden><b id="topV"></b><button class="b pri" id="gBack" data-t="cont"></button><button class="b" id="gFull" data-t="full"></button><button class="b" id="gExit" data-t="exit"></button></div></section>
+<!-- Unsichtbar: Der Knopf „Zur Website“ im Spiel klickt ihn --><button id="gExit" hidden></button></section>
 
 <dialog id="help" aria-labelledby="hT"><header><h2 id="hT"></h2><button id="hX" data-l="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="in"><p id="hApp"></p><ol id="hL"></ol><p id="hN"></p><button class="b" id="hCopy" data-t="copy">Copy link</button></div></dialog>
 
@@ -132,8 +129,8 @@ const CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 function text(){root.lang=lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-l]')){e.setAttribute('aria-label',t(e.dataset.l));e.title=t(e.dataset.l)}
  const v=V[at];$('go').disabled=$('pick').disabled=!v;$('pName').textContent=v?label(v):done?t('choose'):'…';$('pSub').textContent=v?sub(at):'';const big=isBig(at);$('pick').classList.toggle('big',big);$('mid').classList.toggle('big',big);$('up').hidden=!big;$('news').textContent=v?(v[lang]||''):failed?t('err'):done?t('none'):'';
  $('list').setAttribute('aria-label',t('choose'));$('list').style.setProperty('--r',Math.ceil(V.length/2));$('list').classList.toggle('two',V.length>8);$('list').replaceChildren(...V.map((v,i)=>{const li=el('li'),s=el('span');li.id='o'+i;li.tabIndex=-1;li.setAttribute('role','option');li.setAttribute('aria-selected',i===at);s.append(el('b',label(v)),...(ok(v)?[Object.assign(el('small',kind(i)),{className:'k'}),...(i===V.length-1?[el('small',t('newest'))]:[])]:[el('small',t('gone'))]));li.append(s);li.classList.toggle('big',isBig(i));li.insertAdjacentHTML('beforeend',CHECK);if(ok(v))li.onclick=()=>choose(i);else li.setAttribute('aria-disabled','true');return li}));
- for(const b of $('sLang').children)b.setAttribute('aria-pressed',b.dataset.v===lang);$('sFull').setAttribute('aria-checked',full);$('sFull').textContent=full?t('on'):t('off');$('fsRow').hidden=!FS||APP();$('howRow').hidden=FS||APP();$('bFull').hidden=$('gFull').hidden=APP();fsText();helpText();notes()}
-const fsText=()=>{const s=t(document.fullscreenElement?'fullOff':'full');$('bFull').lastElementChild.textContent=s;$('gFull').textContent=s};
+ for(const b of $('sLang').children)b.setAttribute('aria-pressed',b.dataset.v===lang);$('sFull').setAttribute('aria-checked',full);$('sFull').textContent=full?t('on'):t('off');$('fsRow').hidden=!FS||APP();$('howRow').hidden=FS||APP();$('bFull').hidden=APP();fsText();helpText();notes()}
+const fsText=()=>{const s=t(document.fullscreenElement?'fullOff':'full');$('bFull').lastElementChild.textContent=s};
 const SHARE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-3.500L16 7M7 10.500H5.500v10h13v-10H17"/></svg>',PLUS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M12 8.500v7M8.500 12h7"/></svg>';
 function helpText(){$('hT').textContent=t(IOS?'iT':'aT');$('hApp').textContent=IOS?(INAPP?t('iApp'):''):t('aApp');$('hApp').hidden=IOS&&!INAPP;$('hL').hidden=$('hN').hidden=!IOS;$('hN').textContent=t('iNote');$('hCopy').hidden=IOS&&!INAPP;
  $('hL').replaceChildren(...[1,2,3,4,5].map(i=>{const li=el('li');li.append(el('span',t('i'+i)));if(i===2)li.insertAdjacentHTML('beforeend',SHARE);if(i===3)li.insertAdjacentHTML('beforeend',PLUS);return li}))}
@@ -165,12 +162,14 @@ const toggle=()=>document.fullscreenElement?fsOff():fsOn(true);$('bFull').onclic
 // Notch: Bekommt das Spiel im Rahmen die Ränder nicht selbst mit, rückt der Rahmen ein
 const edge=d=>{const e=d.createElement('div');e.style.cssText='position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';d.body.append(e);const s=d.defaultView.getComputedStyle(e),o=[parseFloat(s.paddingLeft)||0,parseFloat(s.paddingRight)||0];e.remove();return o};
 const fit=()=>{if(!cur)return;let a=[0,0];try{const o=edge(document),i=edge($('fr').contentDocument);if(!i[0]&&!i[1])a=o}catch(e){}$('fr').style.left=a[0]+'px';$('fr').style.width=`calc(100% - ${a[0]+a[1]}px)`};addEventListener('resize',()=>{fit();setTimeout(fit,400)});
-const focusGame=()=>{$('fr').focus();try{$('fr').contentWindow.focus()}catch(e){}},menu=o=>{$('top').hidden=!o;$('tab').hidden=o;if(o)$('gBack').focus()};
-$('go').onclick=()=>{cur=V[at];$('topV').textContent=label(cur);$('fr').style.visibility='hidden';menu(false);$('game').hidden=false;$('app').inert=true;before=!!document.fullscreenElement;if(full)fsOn();$('fr').src=cur.file+'?'+Date.now()};
-// Das Spiel geht am Handy selbst ins Vollbild. Damit der Menü-Griff sichtbar bleibt, geht stattdessen die ganze Seite ins Vollbild
+const focusGame=()=>{$('fr').focus();try{$('fr').contentWindow.focus()}catch(e){}},go2=u=>{try{$('fr').contentWindow.location.replace(new URL(u,location.href).href)}catch(e){$('fr').src=u}};
+$('go').onclick=()=>{cur=V[at];$('fr').style.visibility='hidden';$('game').hidden=false;$('app').inert=true;before=!!document.fullscreenElement;if(full)fsOn();history.pushState({play:1},'');go2(cur.file+'?'+Date.now())};
+// Das Spiel geht am Handy selbst ins Vollbild. Damit das Vollbild beim Verlassen bleibt, geht stattdessen die ganze Seite ins Vollbild
 $('fr').onload=()=>{if(!cur)return;$('fr').style.visibility='';try{const d=$('fr').contentDocument,P=$('fr').contentWindow.Element.prototype;if(FS){P.requestFullscreen=()=>document.fullscreenElement?Promise.resolve():goFull();d.exitFullscreen=()=>document.fullscreenElement?document.exitFullscreen():Promise.resolve();Object.defineProperty(d,'fullscreenElement',{configurable:true,get:()=>document.fullscreenElement?d.documentElement:null})}}catch(e){}focusGame();fit();setTimeout(fit,2500)};
-$('tab').onclick=()=>menu(true);$('gBack').onclick=()=>{menu(false);focusGame()};$('gFull').onclick=()=>{toggle();menu(false);if(!$('help').open)focusGame()};$('help').addEventListener('close',()=>{if(cur)focusGame()});
-$('gExit').onclick=()=>{cur=null;if(!before)fsOff();$('game').hidden=true;$('app').inert=false;$('fr').src='about:blank';lang=readLang();text();$('go').focus()};
+$('help').addEventListener('close',()=>{if(cur)focusGame()});
+// Zurück geht es über „Zur Website“ in den Spiel-Einstellungen oder mit der Zurück-Geste
+const leave=()=>{if(!cur)return;cur=null;if(!before)fsOff();$('game').hidden=true;$('app').inert=false;go2('about:blank');lang=readLang();text();$('go').focus()};
+$('gExit').onclick=()=>{if(history.state&&history.state.play)history.back();leave()};addEventListener('popstate',()=>{if(cur)leave()});if(history.state&&history.state.play)history.replaceState(null,'');
 
 // Handys behalten die Seite im Speicher. Liegt online eine neuere, lädt sie sich einmal neu
 const mine=document.querySelector('meta[name=build]').content;let last=0;
