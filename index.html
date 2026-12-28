@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="bab950ebb2">
+<meta name="build" content="85f9fc0256">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -63,7 +63,7 @@ h1,p,ul{margin:0;padding:0}[hidden]{display:none!important}::selection{backgroun
 #up::before{left:0;-webkit-mask:linear-gradient(90deg,#000 10%,transparent 62%);mask:linear-gradient(90deg,#000 10%,transparent 62%)}
 #up::after{right:0;-webkit-mask:linear-gradient(270deg,#000 10%,transparent 62%);mask:linear-gradient(270deg,#000 10%,transparent 62%);transform:scaleX(-1);-webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 62%);mask-image:linear-gradient(90deg,#000 10%,transparent 62%)}
 #up span{position:relative;z-index:1}#up.go1{animation:roll .42s cubic-bezier(.2,.8,.2,1)}@keyframes roll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-#list li.big{background:var(--accent);color:var(--accent-ink)}#list li.big:not([aria-disabled]):hover{background:var(--accentH)}#list li.big small{color:#3d2f05}#list li.big small.k{font-weight:700;color:var(--accent-ink)}#list li.big .ico{color:var(--accent-ink)}#list li.big:focus-visible{outline-color:var(--accent-ink)}
+/* Gelb ist nur die ausgewählte Version. Große Updates erkennt man am Text */#list li.big small.k{font-weight:700;color:#dfe4e7}#list li[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}#list li[aria-selected=true]:not([aria-disabled]):hover{background:var(--accentH)}#list li[aria-selected=true] small{color:#3d2f05}#list li[aria-selected=true] small.k{font-weight:700;color:var(--accent-ink)}#list li[aria-selected=true] .ico{color:var(--accent-ink)}#list li[aria-selected=true]:focus-visible{outline-color:var(--accent-ink)}
 #pick.big{box-shadow:inset 5px 0 0 var(--accent)}
 @media(max-height:430px){#up{font-size:34px;padding:7px 24px 9px;margin-top:0;margin-bottom:0}}
 @media(max-width:560px){#up{font-size:38px}}
