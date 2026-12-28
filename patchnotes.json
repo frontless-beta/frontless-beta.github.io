@@ -90,5 +90,10 @@
     "removed": [
       {"de": ["Mond-Flasche", "Die Flasche auf dem Mond ist weg"], "en": ["Moon bottle", "The bottle on the moon is gone"]}
     ]
+  },
+  "2.4": {
+    "fixed": [
+      {"de": ["Doppeltipp", "Auf „Einstellungen“ doppelt tippen verlässt nicht mehr das Spiel"], "en": ["Double tap", "Double-tapping “Settings” no longer leaves the game"]}
+    ]
   }
 }
