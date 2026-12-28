@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="85f9fc0256">
+<meta name="build" content="4878684dc5">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -46,6 +46,7 @@ h1,p,ul{margin:0;padding:0}[hidden]{display:none!important}::selection{backgroun
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:64px;padding:9px 0;border-bottom:2px solid rgba(233,236,236,.14)}.row:last-child{border:0}.row>div:first-child{flex:1 1 200px}.row b{display:block;font:700 19px/1.2 var(--cond)}.row p{color:var(--muted);font-size:14px;max-width:52ch}
 .seg{display:flex;gap:4px}.seg button,.b{min-height:44px;padding:0 22px;font:700 17px/1 var(--cond);background:var(--tile);color:#dfe4e7;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:background-color .12s,color .12s}.seg button:hover{background:var(--tile2)}.seg button[aria-pressed=true],.b.pri{background:var(--accent);color:var(--accent-ink)}.b{background:#454c54;color:#fff}.b:hover{background:#525a63}.b.pri:hover{background:var(--accentH)}
 .sw{position:relative;width:82px;height:44px;background:#15191d;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);font:700 16px/1 var(--cond);color:#aeb6bc;text-align:right;padding:0 15px}.sw::after{content:"";position:absolute;left:3px;top:3px;width:36px;height:38px;background:#8f989f;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);transition:transform .12s}.sw[aria-checked=true]{background:#7a5d0c;color:#ffedb8;text-align:left}.sw[aria-checked=true]::after{transform:translateX(40px);background:var(--accent)}
+html.tall,html.tall body{height:var(--vh)}html.tall #app,html.tall #game{position:absolute;bottom:auto;height:var(--vh)!important}
 #game{position:fixed;inset:0;z-index:5;background:var(--road) var(--asphalt);background-size:160px}#fr{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:880px),(max-height:520px){#app{height:100%;width:100%;border-radius:0}}
 @media(max-width:760px){#app{grid-template-columns:172px minmax(0,1fr)}#side{padding-right:16px}#side button{padding:0 14px 0 17px;font-size:17px}}
@@ -162,7 +163,10 @@ const toggle=()=>document.fullscreenElement?fsOff():fsOn(true);$('bFull').onclic
 // Notch: Bekommt das Spiel im Rahmen die Ränder nicht selbst mit, rückt der Rahmen ein
 const edge=d=>{const e=d.createElement('div');e.style.cssText='position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';d.body.append(e);const s=d.defaultView.getComputedStyle(e),o=[parseFloat(s.paddingLeft)||0,parseFloat(s.paddingRight)||0];e.remove();return o};
 const fit=()=>{if(!cur)return;let a=[0,0];try{const o=edge(document),i=edge($('fr').contentDocument);if(!i[0]&&!i[1])a=o}catch(e){}$('fr').style.left=a[0]+'px';$('fr').style.width=`calc(100% - ${a[0]+a[1]}px)`};addEventListener('resize',()=>{fit();setTimeout(fit,400)});
-const focusGame=()=>{$('fr').focus();try{$('fr').contentWindow.focus()}catch(e){}},go2=u=>{try{$('fr').contentWindow.location.replace(new URL(u,location.href).href)}catch(e){$('fr').src=u}};
+// iPhone vom Home-Bildschirm: Nach dem Drehen ist die Seite um die Höhe der Statusleiste zu niedrig. Unten bleibt ein leerer Streifen und die Knöpfe im Spiel rutschen. Dann gilt die echte Bildschirmhöhe
+const tall=()=>{const W=innerWidth,H=innerHeight,S=Math.min(screen.width,screen.height),q=IOS&&navigator.standalone&&W>H&&S>H+1&&S-H<=90;root.classList.toggle('tall',!!q);if(q)root.style.setProperty('--vh',S+'px');if(IOS&&navigator.standalone&&(scrollX||scrollY))scrollTo(0,0)},
+nach=()=>{for(const ms of[0,120,400,900,1800])setTimeout(()=>{tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(tall,80));addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});nach();
+const focusGame=()=>{$('fr').focus({preventScroll:true});try{$('fr').contentWindow.focus()}catch(e){}},go2=u=>{try{$('fr').contentWindow.location.replace(new URL(u,location.href).href)}catch(e){$('fr').src=u}};
 $('go').onclick=()=>{cur=V[at];$('fr').style.visibility='hidden';$('game').hidden=false;$('app').inert=true;before=!!document.fullscreenElement;if(full)fsOn();history.pushState({play:1},'');go2(cur.file+'?'+Date.now())};
 // Das Spiel geht am Handy selbst ins Vollbild. Damit das Vollbild beim Verlassen bleibt, geht stattdessen die ganze Seite ins Vollbild
 $('fr').onload=()=>{if(!cur)return;$('fr').style.visibility='';try{const d=$('fr').contentDocument,P=$('fr').contentWindow.Element.prototype;if(FS){P.requestFullscreen=()=>document.fullscreenElement?Promise.resolve():goFull();d.exitFullscreen=()=>document.fullscreenElement?document.exitFullscreen():Promise.resolve();Object.defineProperty(d,'fullscreenElement',{configurable:true,get:()=>document.fullscreenElement?d.documentElement:null})}}catch(e){}focusGame();fit();setTimeout(fit,2500)};

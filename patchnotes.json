@@ -113,5 +113,30 @@
     "removed": [
       {"de": ["Ultra Low", "Durch die Cartoon-Grafik ersetzt"], "en": ["Ultra Low", "Replaced by the cartoon graphics"]}
     ]
+  },
+  "2.5": {
+    "new": [
+      {"de": ["Seat Stand", "Ein Fuß steht auf dem Sitz, das andere Bein schwingt nach hinten"], "en": ["Seat Stand", "One foot stands on the seat, the other leg swings back"]},
+      {"de": ["Ton trotz Stummschalter", "Neuer Schalter auf dem iPhone unter Einstellungen, Sound"], "en": ["Sound despite mute switch", "New switch on iPhone under Settings, Sound"]}
+    ],
+    "better": [
+      {"de": ["No Hand auf dem E-Scooter", "Erst geht das Bein um die Lenkstange, dann lösen sich die Hände. Zurück umgekehrt"], "en": ["No Hand on e-scooters", "The leg goes around the stem first, then the hands let go. The other way round on the way back"]},
+      {"de": ["E-Scooter-Tricks", "Leg Over, Knee Down, Levitation und Stem Foot haben eine neue Haltung"], "en": ["E-scooter tricks", "Leg Over, Knee Down, Levitation and Stem Foot have a new pose"]},
+      {"de": ["MTB-Lenker", "Ersetzt den alten Lenker ganz, statt oben drauf zu sitzen"], "en": ["MTB handlebar", "Fully replaces the old handlebar instead of sitting on top of it"]},
+      {"de": ["Front Hook", "Der Fuß hakt jetzt genau an der Gabel ein"], "en": ["Front Hook", "The foot now hooks exactly around the fork"]},
+      {"de": ["Lehnen", "Man kann sich in jedem Stunt sichtbar nach vorn und hinten lehnen, auch freihändig"], "en": ["Leaning", "You can visibly lean forward and back in every stunt, even with no hands"]},
+      {"de": ["Zurück auf den Sitz", "Der Fahrer fällt wirklich, und die Federung geht tief runter"], "en": ["Back onto the seat", "The rider really drops, and the suspension dips deep"]},
+      {"de": ["Scrape", "Kippt ohne Ausbalancieren nach gut einer Sekunde. Mit der Hinterbremse lässt er sich halten"], "en": ["Scrape", "Tips over after about a second if you don't balance it. The rear brake keeps it going"]},
+      {"de": ["Mitwackeln", "Bei E-Bikes und E-Scootern nur noch in der Lobby, auf Benzinern weiter auch in der Runde"], "en": ["Rider shake", "On e-bikes and e-scooters only in the lobby now, on petrol bikes still during a run too"]}
+    ],
+    "fixed": [
+      {"de": ["Gas und Bremse zusammen", "Schnelle Bikes wackeln im Wheelie nicht mehr, die Bremse gewinnt"], "en": ["Throttle and brake together", "Fast bikes no longer wobble in a wheelie, the brake wins"]},
+      {"de": ["Ton auf dem iPhone", "Fiel aus, wenn er langsam startete, zum Beispiel mit Bluetooth, oder nach einer Unterbrechung"], "en": ["Sound on iPhone", "It failed when it started slowly, for example over Bluetooth, or after an interruption"]},
+      {"de": ["Knöpfe auf dem iPhone", "Liegen nicht mehr übereinander, und der leere Streifen unten sollte weg sein"], "en": ["Buttons on iPhone", "They no longer overlap, and the empty strip at the bottom should be gone"]},
+      {"de": ["Werkstatt", "Kein leerer Streifen mehr am rechten Rand"], "en": ["Workshop", "No more empty strip on the right edge"]}
+    ],
+    "removed": [
+      {"de": ["No Hand bei Seat Stand, Seat Knee, Foot Drag, Leg Over und Knee Down", "Eine Hand muss am Lenker bleiben"], "en": ["No Hand with Seat Stand, Seat Knee, Foot Drag, Leg Over and Knee Down", "One hand has to stay on the bar"]}
+    ]
   }
 }
