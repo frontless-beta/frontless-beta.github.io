@@ -1,0 +1,94 @@
+{
+  "2.0": {
+    "new": [
+      {"de": ["Suzuki GSX-R", "Neues Bike"], "en": ["Suzuki GSX-R", "New bike"]},
+      {"de": ["Aprilia RSV4", "Neues Bike mit 217 PS"], "en": ["Aprilia RSV4", "New bike with 217 hp"]},
+      {"de": ["Ninja H2R", "Neues Bike mit 326 PS"], "en": ["Ninja H2R", "New bike with 326 hp"]},
+      {"de": ["MTT 420RR", "Neues Bike mit Turbine und 420 PS"], "en": ["MTT 420RR", "New bike with a turbine and 420 hp"]},
+      {"de": ["Style-Bereich", "Outfits, Helme und Haare mit Vorschau aussuchen"], "en": ["Style section", "Pick outfits, helmets and hair with a live preview"]}
+    ],
+    "better": [
+      {"de": ["Trick-Übergänge", "Der Fahrer sackt beim Trickwechsel nicht mehr ab"], "en": ["Trick transitions", "The rider no longer drops down between tricks"]},
+      {"de": ["Trick-Combos", "Direkte Trickwechsel geben Punkte und Geld"], "en": ["Trick combos", "Switching straight between tricks earns points and money"]},
+      {"de": ["Sattel-Landung", "Landet mit einem Hüpfer, die Federung geht mit"], "en": ["Saddle landing", "Lands with a small hop and the suspension moves too"]},
+      {"de": ["Burnout-Qualm", "Echter Qualm und ein Reifenfleck, der dunkler wird"], "en": ["Burnout smoke", "Real smoke and a rubber mark that gets darker"]},
+      {"de": ["Bremsen", "Weicher, ohne Haken nach vorne"], "en": ["Brakes", "Smoother, without jerking forward"]},
+      {"de": ["No Hand", "Beide Arme hängen locker"], "en": ["No Hand", "Both arms hang loosely"]},
+      {"de": ["One Hand", "Der freie Arm hängt locker"], "en": ["One Hand", "The free arm hangs loosely"]},
+      {"de": ["Fahrer", "Der Oberkörper bleibt aufrecht"], "en": ["Rider", "The upper body stays upright"]},
+      {"de": ["Scooter-Fußstellung", "Kein Spagat mehr auf dem Trittbrett"], "en": ["Scooter foot position", "No more splits on the deck"]},
+      {"de": ["Scooter-Beinschwung", "Das Bein geht beim Zurücklehnen mit nach hinten"], "en": ["Scooter leg swing", "The leg swings back when you lean back"]},
+      {"de": ["Roller-Sound", "Neuer Klang, noch nicht in der Web-Version"], "en": ["Moped sound", "New sound, not in the web version yet"]},
+      {"de": ["Handy-Menü", "Komplett überarbeitet"], "en": ["Phone menu", "Completely reworked"]},
+      {"de": ["Aufträge", "Viel schwerer als vorher"], "en": ["Jobs", "Much harder than before"]},
+      {"de": ["Geld-Balance", "Fahrten und Aufträge zahlen etwas weniger"], "en": ["Money balance", "Rides and jobs pay a little less"]}
+    ],
+    "fixed": [
+      {"de": ["Knopf-Positionen", "Bleiben beim Drehen vom Handy am Platz"], "en": ["Button positions", "Stay in place when you rotate your phone"]},
+      {"de": ["Tacho-Position", "Bleibt beim Drehen vom Handy am Platz"], "en": ["Gauge position", "Stays in place when you rotate your phone"]},
+      {"de": ["Weißer Strich", "Ist weg"], "en": ["White line", "Is gone"]},
+      {"de": ["Map-Texturen", "Fehler auf den Maps behoben"], "en": ["Map textures", "Fixed glitches on the maps"]},
+      {"de": ["Schiffe", "Fahren jetzt hinter den Bäumen"], "en": ["Ships", "Now pass behind the trees"]},
+      {"de": ["Werkstatt-Gabel", "Fällt beim Wackeln nicht mehr auseinander"], "en": ["Workshop fork", "No longer comes apart when it wobbles"]},
+      {"de": ["Surronster-Haare", "Locken, die im Wind nur leicht wehen"], "en": ["Surronster hair", "Curls that only move lightly in the wind"]},
+      {"de": ["Trick-Slots", "Scrollen im Stunts-Menü nicht mehr mit"], "en": ["Trick slots", "No longer scroll along in the stunts menu"]}
+    ],
+    "removed": [
+      {"de": ["Driften", "Ist raus, in der Turnhalle gehen dafür Wheelies"], "en": ["Drifting", "Removed, but you can do wheelies in the gym now"]}
+    ]
+  },
+  "2.1": {
+    "better": [
+      {"de": ["Kürzere MTT", "Die MTT 420RR ist nicht mehr so lang"], "en": ["Shorter MTT", "The MTT 420RR is not as long anymore"]},
+      {"de": ["MTT-Leistung", "500 statt 420 PS"], "en": ["MTT power", "500 hp instead of 420"]},
+      {"de": ["MTT-Fahrgefühl", "Fährt sich jetzt wie die Suzuki GSX-R"], "en": ["MTT handling", "Now rides like the Suzuki GSX-R"]},
+      {"de": ["MTT-Sound", "Klingt jetzt wie die Aprilia RSV4"], "en": ["MTT sound", "Now sounds like the Aprilia RSV4"]},
+      {"de": ["H2R-Sound", "Klingt jetzt wie die Suzuki GSX-R"], "en": ["H2R sound", "Now sounds like the Suzuki GSX-R"]},
+      {"de": ["Bein-Delay", "Das Bein schwingt auf E-Scootern kurz verzögert und natürlicher"], "en": ["Leg delay", "On e-scooters the leg swings with a short delay and looks more natural"]}
+    ],
+    "fixed": [
+      {"de": ["Graue Ränder", "In Chrome auf dem iPhone weg"], "en": ["Grey edges", "Gone in Chrome on iPhone"]}
+    ]
+  },
+  "2.2": {
+    "better": [
+      {"de": ["Beschriftete Knöpfe", "Größe, Map und Einstellungen haben jetzt Namen"], "en": ["Labelled buttons", "Size, map and settings now show their names"]},
+      {"de": ["Einteiliger Helm", "Der Helm ist jetzt aus einem Stück"], "en": ["One-piece helmet", "The helmet is now a single piece"]},
+      {"de": ["Kürzerer Helmschirm", "Der Schirm steht nicht mehr so weit raus"], "en": ["Shorter helmet peak", "The peak no longer sticks out as far"]},
+      {"de": ["Kurze Haare", "Der Mann hat jetzt kurze Haare"], "en": ["Short hair", "The man now has short hair"]},
+      {"de": ["Map-Autowechsel", "Ist aus, du kannst ihn im Map-Menü einschalten"], "en": ["Automatic map change", "Is off, you can turn it on in the map menu"]}
+    ]
+  },
+  "2.3": {
+    "new": [
+      {"de": ["Website-Knopf", "In den Einstellungen geht es zurück zur Website"], "en": ["Website button", "The settings now have a way back to the website"]},
+      {"de": ["Tacho-Reiter", "Der Tacho hat einen eigenen Reiter in den Einstellungen"], "en": ["Gauge tab", "The gauge has its own tab in the settings"]},
+      {"de": ["Fatbike-VESC", "Den VESC gibt es jetzt auch fürs Fatbike"], "en": ["Fat bike VESC", "The VESC is now available for the fat bike"]},
+      {"de": ["Conversion-Kit-VESC", "Den VESC gibt es jetzt auch für die Conversion Kits"], "en": ["Conversion kit VESC", "The VESC is now available for the conversion kits"]}
+    ],
+    "better": [
+      {"de": ["Einstellungen", "Aufgeräumt und nach Gruppen sortiert"], "en": ["Settings", "Tidied up and sorted into groups"]},
+      {"de": ["Gerade Knöpfe", "Alle Knöpfe sind gerade statt schräg"], "en": ["Straight buttons", "All buttons are straight instead of slanted"]},
+      {"de": ["Hover-Rand", "Dunkelgrauer Rand, wenn du über einen Knopf fährst"], "en": ["Hover outline", "A dark grey outline when you point at a button"]},
+      {"de": ["Underglow", "Passt jetzt genau an jedes Modell"], "en": ["Underglow", "Now fits every model exactly"]},
+      {"de": ["Bodenlicht", "Das Licht auf dem Boden wirkt echter"], "en": ["Ground light", "The light on the ground looks more realistic"]},
+      {"de": ["Mond-Haftung", "Du hebst auf dem Mond nicht mehr so leicht ab"], "en": ["Moon grip", "You no longer lift off the moon as easily"]},
+      {"de": ["Mond-Tempo", "Du fährst auf dem Mond schneller"], "en": ["Moon speed", "You ride faster on the moon"]},
+      {"de": ["250W-Power", "Das 250W-Kit hat mehr Kraft"], "en": ["250W power", "The 250W kit is stronger"]},
+      {"de": ["Späteres Loopen", "Fahrräder kippen erst viel später nach hinten um"], "en": ["Later looping", "Bicycles tip over backwards much later"]},
+      {"de": ["Stoppie-Tutorial", "Einfacher erklärt: nur die Vorderbremse halten"], "en": ["Stoppie tutorial", "Explained more simply: just hold the front brake"]}
+    ],
+    "fixed": [
+      {"de": ["Kamera-Ruckeln", "Ruhiges Bild, wenn du dich auf E-Scootern vor- und zurücklehnst"], "en": ["Camera jerking", "A steady picture when you lean back and forth on e-scooters"]},
+      {"de": ["Titan-Funken", "Kommen jetzt direkt vom Scraper"], "en": ["Titan sparks", "Now come straight from the scraper"]},
+      {"de": ["Tipp-Kasten", "Kein dunkler Kasten mehr beim Antippen auf dem iPhone"], "en": ["Tap box", "No more dark box when you tap on iPhone"]},
+      {"de": ["Chat-Tastatur", "Verdeckt den Chat nicht mehr"], "en": ["Chat keyboard", "No longer covers the chat"]},
+      {"de": ["Kind-Lenker", "Das Kind hält den Lenker jetzt richtig"], "en": ["Kid handlebars", "The kid now holds the handlebars properly"]},
+      {"de": ["250W-Treten", "Beim 250W-Kit wird nicht mehr getreten"], "en": ["250W pedalling", "The rider no longer pedals with the 250W kit"]},
+      {"de": ["Pausenmenü-Rand", "Unten klebt nichts mehr am Rand"], "en": ["Pause menu edge", "Nothing sticks to the bottom edge anymore"]}
+    ],
+    "removed": [
+      {"de": ["Mond-Flasche", "Die Flasche auf dem Mond ist weg"], "en": ["Moon bottle", "The bottle on the moon is gone"]}
+    ]
+  }
+}
