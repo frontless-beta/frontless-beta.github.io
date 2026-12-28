@@ -92,11 +92,6 @@
     ]
   },
   "2.4": {
-    "fixed": [
-      {"de": ["Doppeltipp", "Auf „Einstellungen“ doppelt tippen verlässt nicht mehr das Spiel"], "en": ["Double tap", "Double-tapping “Settings” no longer leaves the game"]}
-    ]
-  },
-  "2.5": {
     "new": [
       {"de": ["Cartoon-Grafik", "Alle Bikes, Figuren und Klamotten im Cartoon-Stil, für schwache Geräte"], "en": ["Cartoon graphics", "All bikes, characters and clothes in a cartoon style, for weaker devices"]},
       {"de": ["Tuning-Teile", "40 neue Teile für alle Motorräder: Auspuff, Elektronik, Fahrwerk, Bremsen, Räder und mehr"], "en": ["Tuning parts", "40 new parts for all motorcycles: exhausts, electronics, suspension, brakes, wheels and more"]},
@@ -112,7 +107,8 @@
       {"de": ["Kein Pfeil", "Der Pfeil oben über dem Spiel ist weg"], "en": ["No arrow", "The arrow above the game is gone"]}
     ],
     "fixed": [
-      {"de": ["Titan Scraper", "Sitzt jetzt an jedem Modell richtig fest"], "en": ["Titan scraper", "Now sits firmly on every model"]}
+      {"de": ["Titan Scraper", "Sitzt jetzt an jedem Modell richtig fest"], "en": ["Titan scraper", "Now sits firmly on every model"]},
+      {"de": ["Doppeltipp", "Auf „Einstellungen“ doppelt tippen verlässt nicht mehr das Spiel"], "en": ["Double tap", "Double-tapping “Settings” no longer leaves the game"]}
     ],
     "removed": [
       {"de": ["Ultra Low", "Durch die Cartoon-Grafik ersetzt"], "en": ["Ultra Low", "Replaced by the cartoon graphics"]}
