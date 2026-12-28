@@ -1,5 +1,9 @@
 [
-  {"v": "0.1", "date": "2026-12-28", "file": "games/v0.1.html",
-   "de": "Drei neue Superbikes, Burnouts mit Qualm, weichere Bremsen und ein neuer Style-Bereich.",
-   "en": "Three new superbikes, smoky burnouts, smoother brakes and a new style section."}
+  {"v": "0.1"},
+  {"v": "0.2"},
+  {"v": "0.3"},
+  {"v": "0.4"},
+  {"v": "0.5"},
+  {"v": "0.6"},
+  {"v": "0.7", "date": "2026-12-28", "file": "games/v0.7.html", "de": "Drei neue Superbikes, Burnouts mit Qualm, weichere Bremsen und ein neuer Style-Bereich.", "en": "Three new superbikes, smoky burnouts, smoother brakes and a new style section."}
 ]
