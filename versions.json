@@ -6,5 +6,6 @@
   {"v": "1.4"},
   {"v": "1.5"},
   {"v": "2.0", "date": "2026-12-28", "file": "games/v2.0.html", "de": "Drei neue Superbikes, Burnouts mit Qualm, weichere Bremsen und ein neuer Style-Bereich.", "en": "Three new superbikes, smoky burnouts, smoother brakes and a new style section."},
-  {"v": "2.1", "date": "2026-12-28", "file": "games/v2.1.html", "de": "Kürzere MTT 420RR mit 500 PS, neuer Sound für MTT und Ninja H2R, natürlicherer Beinschwung auf E-Scootern und ein Fix für die grauen Ränder in Chrome auf dem iPhone.", "en": "Shorter MTT 420RR with 500 hp, new sound for the MTT and Ninja H2R, a more natural leg swing on e-scooters and a fix for the grey edges in Chrome on iPhone."}
+  {"v": "2.1", "date": "2026-12-28", "file": "games/v2.1.html", "de": "Kürzere MTT 420RR mit 500 PS, neuer Sound für MTT und Ninja H2R, natürlicherer Beinschwung auf E-Scootern und ein Fix für die grauen Ränder in Chrome auf dem iPhone.", "en": "Shorter MTT 420RR with 500 hp, new sound for the MTT and Ninja H2R, a more natural leg swing on e-scooters and a fix for the grey edges in Chrome on iPhone."},
+  {"v": "2.2", "date": "2026-12-28", "file": "games/v2.2.html", "de": "Die Map wechselt nicht mehr von allein, klare Knöpfe für Größe, Map und Einstellungen, Helme aus einem Stück und der Mann hat jetzt kurze Haare.", "en": "The map no longer changes by itself, clear buttons for size, map and settings, one-piece helmets, and the man now has short hair."}
 ]
