@@ -15,6 +15,9 @@ on:
         description: Ping the Updates role
         type: boolean
         default: false
+      edit:
+        description: Rewrite existing posts of this version (message ids, comma separated)
+        required: false
 permissions:
   contents: read
 jobs:
@@ -34,6 +37,7 @@ jobs:
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
           WANT: ${{ inputs.version }}
           PING: ${{ github.event_name == 'push' || inputs.ping }}
+          EDIT: ${{ inputs.edit }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys, time, urllib.error, urllib.request
@@ -60,7 +64,8 @@ jobs:
               old = old_versions()
               if old is None:
                   sys.exit('Could not read the previous versions.json, nothing posted')
-              new = [v for v in V if v['v'] not in old]
+              # Umbenannte Versionen („was“ = alter Name) sind nicht neu
+              new = [v for v in V if v['v'] not in old and v.get('was') not in old]
           if not new:
               print('No new version, nothing to post')
               sys.exit(0)
@@ -101,10 +106,11 @@ jobs:
                   cur += ('\n' if cur else '') + l
               return parts + [cur] if cur else parts
 
-          def send(body):
+          def send(body, msg_id=None):
               data = json.dumps(body).encode()
+              url = E['WEBHOOK'].strip() + (f'/messages/{msg_id}' if msg_id else '?wait=true')
               for _ in range(5):
-                  q = urllib.request.Request(E['WEBHOOK'].strip() + '?wait=true', data, {**UA, 'Content-Type': 'application/json'})
+                  q = urllib.request.Request(url, data, {**UA, 'Content-Type': 'application/json'}, method='PATCH' if msg_id else 'POST')
                   try:
                       with urllib.request.urlopen(q, timeout=30) as r:
                           return r.status
@@ -119,13 +125,19 @@ jobs:
               sys.exit('Discord did not accept the message')
 
           # „all“ füllt den Kanal mit allen alten Versionen, immer ohne Ping
-          every = E['MANUAL'] == 'true' and E['WANT'].strip().lower() == 'all'
+          edit = [x.strip() for x in E['EDIT'].split(',') if x.strip().isdigit()] if E['MANUAL'] == 'true' else []
+          if edit and len(new) != 1:
+              sys.exit('Editing needs exactly one version')
+          every = bool(edit) or E['MANUAL'] == 'true' and E['WANT'].strip().lower() == 'all'
           ping = E['PING'] == 'true' and not every
           for v in new:
               n = v['v']
-              kind = 'Major version' if v.get('major') or n.endswith('.0') else 'Big update' if v.get('big') else 'Small update'
+              # 4.0 ist die erste Vollversion
+              kind = 'First full version' if n == '4.0' or v.get('full') else 'Major version' if v.get('major') or n.endswith('.0') else 'Big update' if v.get('big') else 'Small update'
               color = 0xF0B51F if kind != 'Small update' else 0x5B6673
               parts = changelog(n) or ['']
+              if edit and len(edit) != len(parts):
+                  sys.exit(f'v{n} needs {len(parts)} message ids')
               for i, text in enumerate(parts):
                   em = {'color': color, 'description': text}
                   if i == 0:
@@ -140,7 +152,7 @@ jobs:
                       body['content'] = (f"<@&{E['ROLE']}> " if ping else '') + f'**FRONTLESS v{n} is out!**'
                       if ping:
                           body['allowed_mentions'] = {'roles': [E['ROLE']]}
-                  send(body)
+                  send(body, edit[i] if edit else None)
                   time.sleep(1)
-              print('Posted', n)
+              print('Rewritten' if edit else 'Posted', n)
           PY
