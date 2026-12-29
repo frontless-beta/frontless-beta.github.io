@@ -1,0 +1,114 @@
+# Holt die Fehlerberichte aus dem Spiel ab und postet sie im Discord (Thread „ingame-bug-reports“ in #versions).
+# Der Knopf „Senden“ im Spiel legt sie verschlüsselt in offene Postfächer (assets/bug.js), dieser Job schaut alle paar Minuten nach.
+# Er nutzt dieselbe geheime Webhook-Adresse wie discord.yml (DISCORD_WEBHOOK).
+name: Bug reports
+on:
+  schedule:
+    - cron: '3-59/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bugs
+jobs:
+  bugs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: seen
+          key: bugs-${{ github.run_id }}
+          restore-keys: bugs-
+      - name: Fetch and post
+        id: run
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          THREAD: '1587613930593714370'
+        run: |
+          cat > bugs.mjs <<'JS'
+          import crypto from 'node:crypto';
+          import fs from 'node:fs';
+          const E = process.env, TAG = 'frontless-bug-1', FILE = 'seen/seen.json', MAX = 12;
+          const RELAYS = (E.RELAYS || 'wss://nos.lol wss://relay.primal.net wss://relay.nostr.net wss://relay.snort.social').split(' ');
+          const HOOK = (E.WEBHOOK || '').trim();
+          if (!HOOK) { console.log('Secret DISCORD_WEBHOOK is missing'); process.exit(1) }
+
+          // Der Schlüssel entsteht aus dem Secret, es gibt kein zweites Geheimnis. PUBLIC KEY darf jeder sehen und steht in assets/bug.js.
+          // Ändert sich das Secret, ändert sich auch der Schlüssel: dann den neuen PUBLIC KEY aus dem Protokoll in assets/bug.js eintragen
+          const ec = crypto.createECDH('prime256v1');
+          for (let n = 0; ; n++) try { ec.setPrivateKey(Buffer.from(crypto.hkdfSync('sha256', HOOK, '', `${TAG} key ${n}`, 32))); break } catch (e) { if (n > 9) throw e }
+          console.log('PUBLIC KEY', ec.getPublicKey().toString('base64url'));
+
+          const open = text => {
+            const u = Buffer.from(text, 'base64url'), eph = u.subarray(0, 65), c = u.subarray(77);
+            const key = Buffer.from(crypto.hkdfSync('sha256', ec.computeSecret(eph), eph, TAG, 32));
+            const d = crypto.createDecipheriv('aes-256-gcm', key, u.subarray(65, 77)); d.setAuthTag(c.subarray(-16));
+            return JSON.parse(Buffer.concat([d.update(c.subarray(0, -16)), d.final()]).toString());
+          };
+
+          // Alle Postfächer abfragen, doppelte Berichte nur einmal nehmen
+          const since = Math.floor(Date.now() / 1000) - 3 * 86400;
+          const read = url => new Promise(ok => {
+            const got = []; let w;
+            const end = why => { clearTimeout(t); console.log(url, got.length, why); try { w.close() } catch {} ok(got) };
+            const t = setTimeout(() => end('timeout'), 15000);
+            try { w = new WebSocket(url) } catch { return end('error') }
+            w.onopen = () => w.send(JSON.stringify(['REQ', 'bugs', { kinds: [30078], '#t': [TAG], since, limit: 200 }]));
+            w.onerror = () => end('error');
+            w.onmessage = m => { try { const a = JSON.parse(m.data); if (a[0] === 'EVENT' && typeof a[2]?.content === 'string' && a[2].content.length < 12000) got.push(a[2]); else if (a[0] === 'EOSE' || a[0] === 'CLOSED') end(a[0]) } catch {} };
+          });
+          let seen = []; try { seen = JSON.parse(fs.readFileSync(FILE, 'utf8')) } catch {}
+          const known = new Set(seen.map(s => s[0])), fresh = new Map();
+          for (const e of (await Promise.all(RELAYS.map(read))).flat()) { const h = crypto.createHash('sha256').update(e.content).digest('hex').slice(0, 24); if (!known.has(h)) fresh.set(h, e) }
+
+          // Das Spiel schreibt seinen Bericht auf Deutsch, der Server ist Englisch
+          const LABEL = { 'Fahrzeug': 'Vehicle', 'Teile': 'Parts', 'Map': 'Map', 'Fahrer': 'Rider', 'Moment': 'Moment', 'Grafik': 'Graphics', 'Bild': 'Screen', 'Ton': 'Sound', 'Gerät': 'Device', 'Fehler im Spiel': 'Errors in game' };
+          const KIND = { 'Grafik': 'Graphics', 'Steuerung': 'Controls', 'Ton': 'Sound', 'Ruckelt': 'Lag', 'Geld und Jobs': 'Money and jobs', 'Menü': 'Menu' };
+          const WORDS = [['groß', 'adult'], ['klein', 'kid'], ['Stufe', 'level'], ['automatisch reduziert um', 'auto-reduced by'], ['Punktdichte', 'density'], ['Maus/Tastatur', 'mouse and keyboard'], ['vom Home-Bildschirm', 'home screen app'], ['stumm', 'muted'], ['Sprache', 'language'], ['gestürzt', 'crashed'], ['Gewitter', 'storm'], ['Regen', 'rain'], ['nass', 'wet'], ['Tages-Challenge', 'daily challenge']];
+          const english = l => WORDS.reduce((t, [a, b]) => t.replace(a, b), l);
+          const clean = (x, n) => (typeof x === 'string' ? x : '').replace(/[\u0000-\u0008\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, n);
+          // Text von Spielern: keine Formatierung, keine Pings, keine anklickbaren Links
+          const plain = s => s.replace(/[\\*_~`|>#\[\]()<@]/g, '\\$&').replace(/(https?):\/\//gi, '$1[:]//').replace(/(discord(?:app)?)\.(gg|com)/gi, '$1[.]$2').replace(/\n{3,}/g, '\n\n');
+          const embed = (b, at) => {
+            const v = /^\d{1,2}\.\d{1,2}$/.test(b.v) ? b.v : '?', kind = clean(b.kind, 30), what = clean(b.what, 400);
+            if (what.length < 3 && !kind) return null;
+            const lines = clean(b.report, 3000).split('\n').filter(l => l && !/^(FRONTLESS v|Was ist passiert:)/.test(l)).map(l => { const i = l.indexOf(': '), k = l.slice(0, i); return i > 0 && LABEL[k] ? LABEL[k] + english(l.slice(i).replace(/^: keine( gemeldet)?$/, ': none')) : l });
+            return {
+              title: `Bug report · v${v}`, color: 0xE74C3C, description: (what ? plain(what) : '*No text, only the category*').slice(0, 1500),
+              fields: [...(kind ? [{ name: 'Category', value: plain(KIND[kind] || kind), inline: true }] : []), ...(lines.length ? [{ name: 'Details', value: '```\n' + lines.join('\n').replace(/`/g, "'").slice(0, 1000) + '\n```' }] : [])],
+              timestamp: new Date(Math.min(at * 1000, Date.now())).toISOString(),
+            };
+          };
+          const wait = ms => new Promise(r => setTimeout(r, ms));
+          // true = angekommen, false = Discord will genau diesen Bericht nicht, null = später nochmal
+          const post = async em => {
+            for (let i = 0; i < 4; i++) {
+              let r; try { r = await fetch(`${HOOK}?wait=true&thread_id=${E.THREAD}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ embeds: [em], allowed_mentions: { parse: [] } }), signal: AbortSignal.timeout(15000) }) } catch { await wait(3000); continue }
+              if (r.ok) return true;
+              const j = await r.json().catch(() => ({}));
+              if (r.status === 429) await wait((j.retry_after || 2) * 1000 + 500);
+              else if (r.status >= 500) await wait(3000);
+              else { console.log('Discord said', r.status, j.code, String(j.message).slice(0, 100)); return r.status === 400 && j.code === 50035 ? false : null }
+            }
+            return null;
+          };
+          let sent = 0, changed = false;
+          for (const [h, e] of [...fresh].sort((a, b) => a[1].created_at - b[1].created_at)) {
+            let em = null; try { em = embed(open(e.content), e.created_at) } catch {}
+            if (em) { if (sent >= MAX) break; if (await post(em) === null) break; sent++; await wait(700) }
+            seen.push([h, e.created_at]); changed = true;
+          }
+          console.log('New', fresh.size, 'posted', sent);
+          if (changed) { fs.mkdirSync('seen', { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(seen.filter(s => s[1] > since - 86400).slice(-3000))); if (E.GITHUB_OUTPUT) fs.appendFileSync(E.GITHUB_OUTPUT, 'changed=1\n') }
+          process.exit(0);
+          JS
+          node bugs.mjs
+      - uses: actions/cache/save@v4
+        if: always() && steps.run.outputs.changed == '1'
+        with:
+          path: seen
+          key: bugs-${{ github.run_id }}
