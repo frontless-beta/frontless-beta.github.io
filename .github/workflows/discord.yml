@@ -1,0 +1,144 @@
+# Meldet jede neue Version im Discord-Kanal #versions, mit Changelog und Ping der Rolle "Updates".
+# Startet, sobald sich versions.json ändert, und wartet, bis die Version auf der Website wirklich online ist.
+# Die Webhook-Adresse liegt geheim unter Settings > Secrets and variables > Actions als DISCORD_WEBHOOK.
+name: Discord
+on:
+  push:
+    branches: [main]
+    paths: [versions.json]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Post this version (empty = newest)
+        required: false
+      ping:
+        description: Ping the Updates role
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ROLE: '1587580207416737903'
+          SITE: https://frontless-beta.github.io
+          BEFORE: ${{ github.event.before }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          WANT: ${{ inputs.version }}
+          PING: ${{ github.event_name == 'push' || inputs.ping }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, time, urllib.error, urllib.request
+          E = os.environ
+          SITE = E['SITE']
+          UA = {'User-Agent': 'FRONTLESS-Updates (https://frontless-beta.github.io, 1.0)'}
+
+          def old_versions():
+              r = subprocess.run(['git', 'show', E['BEFORE'] + ':versions.json'], capture_output=True, text=True)
+              if r.returncode:
+                  r = subprocess.run(['git', 'show', 'HEAD~1:versions.json'], capture_output=True, text=True)
+              return {v['v'] for v in json.loads(r.stdout)} if r.returncode == 0 else None
+
+          def live(name):
+              q = urllib.request.Request(f'{SITE}/{name}?t={time.time_ns()}', headers=UA)
+              with urllib.request.urlopen(q, timeout=30) as r:
+                  return json.load(r)
+
+          V = [v for v in json.load(open('versions.json', encoding='utf-8')) if v.get('file')]
+          if E['MANUAL'] == 'true':
+              want = E['WANT'].strip().lstrip('v')
+              new = [v for v in V if v['v'] == want] if want else V[-1:]
+          else:
+              old = old_versions()
+              if old is None:
+                  sys.exit('Could not read the previous versions.json, nothing posted')
+              new = [v for v in V if v['v'] not in old]
+          if not new:
+              print('No new version, nothing to post')
+              sys.exit(0)
+          if not E['WEBHOOK']:
+              sys.exit('Secret DISCORD_WEBHOOK is missing')
+
+          # Erst melden, wenn die Website die Version wirklich anbietet
+          names = {v['v'] for v in new}
+          for _ in range(40):
+              try:
+                  if names <= {v['v'] for v in live('versions.json')}:
+                      break
+              except Exception as e:
+                  print('Website not ready:', e)
+              time.sleep(15)
+          else:
+              sys.exit('The version did not show up on the website within 10 minutes')
+          try:
+              notes = live('patchnotes.json')
+          except Exception:
+              notes = json.load(open('patchnotes.json', encoding='utf-8'))
+
+          GROUPS = [('new', '✨ New'), ('better', '🔧 Improved'), ('fixed', '🐛 Fixed'), ('removed', '🗑️ Removed')]
+
+          def changelog(v):
+              """Kompletter Changelog, aufgeteilt in Stücke, die Discord annimmt"""
+              lines = []
+              for key, title in GROUPS:
+                  items = notes.get(v, {}).get(key) or []
+                  if items:
+                      lines.append(('\n' if lines else '') + f'### {title}')
+                      lines += [f'- **{n}**: {t}' if t else f'- **{n}**' for n, t in ((i['en'] + [''])[:2] for i in items)]
+              parts, cur = [], ''
+              for l in lines:
+                  if len(cur) + len(l) + 1 > 3900:
+                      parts.append(cur)
+                      cur = ''
+                  cur += ('\n' if cur else '') + l
+              return parts + [cur] if cur else parts
+
+          def send(body):
+              data = json.dumps(body).encode()
+              for _ in range(5):
+                  q = urllib.request.Request(E['WEBHOOK'].strip() + '?wait=true', data, {**UA, 'Content-Type': 'application/json'})
+                  try:
+                      with urllib.request.urlopen(q, timeout=30) as r:
+                          return r.status
+                  except urllib.error.HTTPError as e:
+                      msg = e.read().decode(errors='replace')
+                      if e.code == 429:
+                          time.sleep(float(json.loads(msg).get('retry_after', 2)) + .5)
+                      elif e.code >= 500:
+                          time.sleep(5)
+                      else:
+                          sys.exit(f'Discord said {e.code}: {msg[:300]}')
+              sys.exit('Discord did not accept the message')
+
+          ping = E['PING'] == 'true'
+          for v in new:
+              n = v['v']
+              kind = 'Major version' if v.get('major') or n.endswith('.0') else 'Big update' if v.get('big') else 'Small update'
+              color = 0xF0B51F if kind != 'Small update' else 0x5B6673
+              parts = changelog(n) or ['']
+              for i, text in enumerate(parts):
+                  em = {'color': color, 'description': text}
+                  if i == 0:
+                      em['title'] = f'FRONTLESS v{n}'
+                      em['url'] = SITE + '/'
+                      em['description'] = f"**{kind}** · {v.get('en', '')}\n\n{text}".strip()
+                      em['thumbnail'] = {'url': SITE + '/assets/icon-512.png'}
+                  if i == len(parts) - 1:
+                      em['description'] += f'\n\n**[▶ Play v{n} now]({SITE}/)**'
+                  body = {'embeds': [em], 'allowed_mentions': {'parse': []}}
+                  if i == 0:
+                      body['content'] = (f"<@&{E['ROLE']}> " if ping else '') + f'**FRONTLESS v{n} is out!**'
+                      if ping:
+                          body['allowed_mentions'] = {'roles': [E['ROLE']]}
+                  send(body)
+                  time.sleep(1)
+              print('Posted', n)
+          PY
