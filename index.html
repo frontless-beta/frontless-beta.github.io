@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="01f5c15993">
+<meta name="build" content="850629f253">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -269,7 +269,7 @@ const FW=(()=>{const c=$('fw'),g=c.getContext('2d'),T_=Math.PI*2,rnd=(a,b)=>a+Ma
  const boom=(x,y,num)=>{const a=tone(),h0=Math.min(H*.30,W*.25,110);F.push({x,y,t:0,c:a});if(num){for(const[dx,dy]of digits())P.push({x,y,ox:x,oy:y,dx,dy,t:rnd(-.08,0),m:rnd(2.500,3.100),c:Math.random()<.3?'#ffffff':a,s:Math.max(2.4,h0/34)});return}
   const k=Math.random(),N=W<560?56:78,v=rnd(150,235)*Math.min(1.2,Math.max(.75,H/380)),b=tone();for(let i=0;i<N;i++){const w=i/N*T_+rnd(-.05,.05),u=k<.3?v:v*Math.sqrt(rnd(.05,1));P.push({x,y,vx:Math.cos(w)*u,vy:Math.sin(w)*u,t:0,m:k>.75?rnd(1.700,2.400):rnd(.95,1.500),c:k>.75?'#ffd76a':i%3?a:b,s:rnd(1.900,3.200),w:k>.75?.42:1})}};
  const frame=now=>{if(!run)return;run=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(c.clientWidth!==W||c.clientHeight!==H)size();if(!W)return;const li=root.classList.contains('hell');
-  if((next-=dt)<=0&&R.length<4){n++;const num=n%6===2;R.push({x:num?W*(W<560?.5:.70):W*rnd(.08,.92),y:H,to:num?H*(W<560?.52:.72):Math.random()<.35?H*rnd(.06,.20):H*rnd(.42,.66),v:H*rnd(1.050,1.300),num,c:tone()});next=num?1.6:Math.random()<.22?.18:rnd(.55,1.150)}
+  if((next-=dt)<=0&&R.length<4){n++;const num=n%6===2;R.push({x:num?W*(W<560?.5:.815):W*rnd(.08,.92),y:H,to:num?H*(W<560?.53:.77):Math.random()<.35?H*rnd(.06,.20):H*rnd(.42,.66),v:H*rnd(1.050,1.300),num,c:tone()});next=num?1.6:Math.random()<.22?.18:rnd(.55,1.150)}
   g.clearRect(0,0,W,H);g.globalCompositeOperation=li?'source-over':'lighter';g.lineCap='round';
   R=R.filter(r=>{const y0=r.y;r.v=Math.max(H*.28,r.v-H*.9*dt);r.y-=r.v*dt;g.globalAlpha=.9;g.strokeStyle='#ffe2a0';g.lineWidth=3;g.beginPath();g.moveTo(r.x,r.y);g.lineTo(r.x+Math.sin(r.y*.08)*1.500,y0+H*.05);g.stroke();if(r.y<=r.to){boom(r.x,r.y,r.num);return false}return true});
   F=F.filter(f=>{f.t+=dt;const k=1-f.t/.32;if(k<=0)return false;const q=g.createRadialGradient(f.x,f.y,0,f.x,f.y,H*.42);q.addColorStop(0,f.c);q.addColorStop(1,'transparent');g.globalAlpha=.30*k*k;g.fillStyle=q;g.fillRect(0,0,W,H);return true});
