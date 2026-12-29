@@ -4193,7 +4193,7 @@ const Kid={
   get on(){return this.k<.999},
   get head(){return 1+(this.HEAD-1)*(1-this.k)/(1-this.SIZE)},
   init(){this.k=this.want?this.SIZE:1},
-  set(kid){if(kid===this.want)return;Store.set('rider',kid?'kid':'adult');if(Game.mode!=='menu'||World.calm)this.init();VehicleRenderer.cm=null;Gear.sync();this.label()},
+  set(kid){if(kid===this.want)return;Store.set('rider',kid?'kid':'adult');if(Game.mode!=='menu'||World.calm)this.init();VehicleRenderer.cm=null;Gear.sync()},
   // Beim Wechsel im Startmenü wächst oder schrumpft der Fahrer kurz, statt einfach umzuspringen
   step(dt){const z=this.want?this.SIZE:1;if(this.k!==z){const d=dt*1.15;this.k=z<this.k?max(z,this.k-d):min(z,this.k+d)}},
   // Fahrrad auf das Kind eingestellt: Sattel unten, kurze Kurbeln
