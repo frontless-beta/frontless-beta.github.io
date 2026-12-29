@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Post this version (empty = newest)
+        description: Version to post (empty = newest, all = every version)
         required: false
       ping:
         description: Ping the Updates role
@@ -54,8 +54,8 @@ jobs:
 
           V = [v for v in json.load(open('versions.json', encoding='utf-8')) if v.get('file')]
           if E['MANUAL'] == 'true':
-              want = E['WANT'].strip().lstrip('v')
-              new = [v for v in V if v['v'] == want] if want else V[-1:]
+              want = E['WANT'].strip().lower().lstrip('v')
+              new = V if want == 'all' else [v for v in V if v['v'] == want] if want else V[-1:]
           else:
               old = old_versions()
               if old is None:
@@ -118,7 +118,9 @@ jobs:
                           sys.exit(f'Discord said {e.code}: {msg[:300]}')
               sys.exit('Discord did not accept the message')
 
-          ping = E['PING'] == 'true'
+          # „all“ füllt den Kanal mit allen alten Versionen, immer ohne Ping
+          every = E['MANUAL'] == 'true' and E['WANT'].strip().lower() == 'all'
+          ping = E['PING'] == 'true' and not every
           for v in new:
               n = v['v']
               kind = 'Major version' if v.get('major') or n.endswith('.0') else 'Big update' if v.get('big') else 'Small update'
@@ -132,9 +134,9 @@ jobs:
                       em['description'] = f"**{kind}** · {v.get('en', '')}\n\n{text}".strip()
                       em['thumbnail'] = {'url': SITE + '/assets/icon-512.png'}
                   if i == len(parts) - 1:
-                      em['description'] += f'\n\n**[▶ Play v{n} now]({SITE}/)**'
+                      em['description'] += f'\n\n**[▶ Play v{n}]({SITE}/)**'
                   body = {'embeds': [em], 'allowed_mentions': {'parse': []}}
-                  if i == 0:
+                  if i == 0 and not every:
                       body['content'] = (f"<@&{E['ROLE']}> " if ping else '') + f'**FRONTLESS v{n} is out!**'
                       if ping:
                           body['allowed_mentions'] = {'roles': [E['ROLE']]}
