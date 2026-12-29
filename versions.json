@@ -20,5 +20,5 @@
   {"v": "3.6", "date": "2026-12-29", "file": "games/v3.6.html", "de": "Schnee-Map, Tunnel, Trick-Buch, Prüfstand und bessere Stürze", "en": "Snow map, tunnel, trick book, dyno and better crashes", "big": true},
   {"v": "3.7", "date": "2026-12-29", "file": "games/v3.7.html", "de": "Alles übersichtlicher: Aufträge, Garage, Stunts und Shop", "en": "Everything clearer: jobs, garage, stunts and shop", "big": false},
   {"v": "3.8", "date": "2026-12-29", "file": "games/v3.8.html", "de": "Neue Namen für alle Tuning-Teile und neue Aufkleber", "en": "New names for all tuning parts and new stickers", "big": false},
-  {"v": "4.0", "date": "2026-12-29", "file": "games/v4.0.html", "de": "Neues Hauptmenü, großer Shop und viele neue Jobs", "en": "New main menu, big shop and lots of new jobs", "big": true}
+  {"v": "4.0", "date": "2026-12-29", "file": "games/v4.0.html", "de": "Neues Hauptmenü, großer Shop und viele neue Jobs", "en": "New main menu, big shop and lots of new jobs", "big": true, "major": true}
 ]
