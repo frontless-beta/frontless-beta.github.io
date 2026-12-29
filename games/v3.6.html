@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- Lädt das komplette Spiel aus den Teildateien daneben und startet es unverändert -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FRONTLESS</title>
+<style>@font-face{font-family:"Barlow Condensed";font-weight:700 900;src:url(../assets/b2.woff2) format("woff2")}html,body{height:100%;margin:0;background:#2a2e33;color:#fff;font:800 20px/1.3 "Barlow Condensed","Arial Narrow",system-ui,sans-serif}body{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}p{margin:0;max-width:44ch}#b{width:min(280px,80%);height:14px;background:#15191d;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}#b i{display:block;height:100%;width:0;background:#f0b51f}</style></head><body><p id="m">Loading…</p><div id="b"><i id="f"></i></div><script>
+// Eigener Spielstand je Version: Das Spiel nutzt weiter „wheelieBridge.v4“, im Browser liegt es unter „wheelieBridge.v4@3.6“
+const ID='3.6',KEY='wheelieBridge.v4',OWN=KEY+'@'+ID;
+// v0.7 und v0.8 hatten einen gemeinsamen Stand. Beide übernehmen ihn einmal, das Original bleibt liegen
+if(ID==='0.7'||ID==='0.8')try{const o=localStorage.getItem(KEY);if(o!==null&&localStorage.getItem(OWN)===null)localStorage.setItem(OWN,o)}catch(e){}
+try{for(const f of['getItem','setItem','removeItem']){const org=Storage.prototype[f];Storage.prototype[f]=function(k,...a){k=String(k);return org.call(this,k.startsWith('wheelieBridge')?k+'@'+ID:k,...a)}}}catch(e){}
+// Meldung „in einem anderen Tab offen“ nur für dieselbe Version
+const guard=()=>addEventListener('storage',e=>{if(e.key===OWN){e.stopImmediatePropagation();dispatchEvent(new StorageEvent('storage',{key:KEY,oldValue:e.oldValue,newValue:e.newValue}))}else if(e.key===KEY&&e.isTrusted)e.stopImmediatePropagation()});
+(async()=>{const N=3,S=8589485,m=document.getElementById('m');let de=false,n=0;try{de=localStorage.getItem('frontless.lang')==='de'}catch(e){}
+const show=()=>{const p=Math.min(100,Math.round(n/S*100));m.textContent=(de?'v3.6 lädt… ':'Loading v3.6… ')+p+' %';document.getElementById('f').style.width=p+'%'};show();
+try{const p=await Promise.all(Array.from({length:N},async(_,i)=>{const r=await fetch('v3.6.'+(i+1)+'.txt?35590638');if(!r.ok)throw 0;const R=r.body.getReader(),c=[];for(;;){const x=await R.read();if(x.done)break;c.push(x.value);n+=x.value.length;show()}return c}));
+const h=await new Blob(p.flat()).text();document.open();guard();document.write(h);document.close()}
+catch(e){document.getElementById('b').remove();m.textContent=de?'Das Spiel wurde nicht geladen. Prüf deine Verbindung und öffne die Version neu.':'The game did not load. Check your connection and open this version again.'}})();
+</script></body></html>
