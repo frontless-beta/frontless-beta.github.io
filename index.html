@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="26cc69c0ed">
+<meta name="build" content="0324cdd490">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -249,6 +249,21 @@ let hold=false;const tall=()=>{const W=innerWidth,H=innerHeight,S=Math.min(scree
 nach=()=>{for(const ms of[0,120,400,900,1800])setTimeout(()=>{tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(tall,80));addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});tall();nach();
 // Große Bildschirme: Schrift, Knöpfe und Bilder wachsen mit dem Fenster. Handys bleiben bei 1
 const grow=()=>{const w=innerWidth,h=innerHeight,z=w>880&&h>520?Math.max(1,Math.min(3,w/1040,h/600)):1;root.style.setProperty('--z',z.toFixed(3))};grow();addEventListener('resize',grow);
+// Fehler melden: Das Fenster im Spiel (ab v3.0) bekommt hier den Knopf „Senden“. assets/bug.js verschlüsselt den Bericht und legt ihn ab, der GitHub-Job bugs.yml postet ihn ein paar Minuten später im Discord für die Rolle „Ingame Bug Reports“.
+// Das Spiel selbst bleibt unverändert und offline. Gebraucht werden nur #bugModal, .acts2, #bugShare, #bugCopy, #bugWhat und Bug.kind, Bug.full() (v3.0 und v3.1: Bug.text()), Bug.V
+let bugTry=0;
+const bugs=()=>{try{const w=$('fr').contentWindow,d=w.document,c=d.getElementById('bugCopy'),x=d.getElementById('bugWhat');if(!c||!x||d.getElementById('bugSend'))return;const G=w.eval('Bug');const rep=()=>typeof G.full==='function'?G.full():G.text(x.value.trim());if(typeof G.text!=='function')return;
+const de=()=>readLang()==='de',b=d.createElement('button'),h=d.createElement('p'),say=(a,e)=>{h.textContent=de()?a:e;h.hidden=false};let busy=false,last='';
+b.type='button';b.id='bugSend';b.className='go';h.className='bgH';h.setAttribute('role','status');h.hidden=true;const sh=d.getElementById('bugShare');if(sh)sh.className='b';c.parentNode.prepend(b);c.parentNode.before(h);h.style.cssText='flex:none;margin:0;padding:0 18px 4px';
+const idle=()=>{busy=false;b.disabled=false;b.textContent=de()?'Senden':'Send'};idle();
+new w.MutationObserver(()=>{if(!d.getElementById('bugModal').hidden&&!busy){idle();h.hidden=true}}).observe(d.getElementById('bugModal'),{attributes:true,attributeFilter:['hidden']});
+b.addEventListener('click',async()=>{if(busy)return;const what=x.value.trim(),kind=G.kind||'';
+if(what.length<3&&!kind){say('Schreib kurz, was passiert ist.','Tell us in a few words what happened.');x.focus();return}
+if(what+kind===last){say('Das hast du schon geschickt. Danke!','You already sent this one. Thanks!');return}
+busy=true;b.disabled=true;b.textContent=de()?'Wird gesendet…':'Sending…';h.hidden=true;
+try{const M=await import('./assets/bug.js'+(bugTry?'?'+bugTry:''));await M.send({v:String(G.V||''),kind,what,report:rep().slice(0,3000)});
+last=what+kind;G.sent=true;busy=false;b.textContent=de()?'Gesendet':'Sent';b.disabled=false;say('Angekommen. Danke fürs Melden!','Got it. Thanks for the report!')}
+catch(e){bugTry++;idle();say('Hat nicht geklappt. Prüf deine Verbindung oder nimm „Kopieren“.','That did not work. Check your connection or use “Copy”.')}})}catch(e){}};
 const focusGame=()=>{$('fr').focus({preventScroll:true});try{$('fr').contentWindow.focus()}catch(e){}},go2=u=>{try{$('fr').contentWindow.location.replace(new URL(u,location.href).href)}catch(e){$('fr').src=u}};
 // Zuletzt gespielt: gemerkt unter „fbeta.last“, sonst die neueste Version mit eigenem Spielstand. Gibt es eine neuere, stehen beide Knöpfe über der Leiste
 const newest=()=>V.map(v=>!!ok(v)).lastIndexOf(true),lastAt=()=>{const l=get('fbeta.last'),i=V.findIndex(v=>v.v===l&&ok(v)&&info(v));return i>=0?i:V.map(v=>!!(ok(v)&&info(v))).lastIndexOf(true)};
@@ -286,7 +301,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)'),clip=$('clip'),high=mat
 function film(){const on=ready&&!cur&&!document.hidden&&!$('home').hidden&&!calm.matches&&FBT.t.c!==0;FW.on(ready&&!cur&&!document.hidden&&!$('home').hidden&&!calm.matches&&nyYear());if(!on){clip.pause();return}if(clip.dataset.r!==reel()){clip.dataset.r=reel();clip.poster=reel()+'.webp';clip.src=reel()+'.mp4'}if(clip.paused){const p=clip.play();if(p)p.catch(()=>{})}}
 document.addEventListener('visibilitychange',film);calm.addEventListener('change',film);high.addEventListener('change',()=>{clip.poster=reel()+'.webp';film()});setInterval(film,20000);addEventListener('pointerup',()=>film());if(!(navigator.connection&&navigator.connection.saveData)){const go=()=>{ready=true;film();if(snd())loadGas()};if(document.readyState==='complete')go();else addEventListener('load',go)}
 // Das Spiel geht am Handy selbst ins Vollbild. Damit das Vollbild beim Verlassen bleibt, geht stattdessen die ganze Seite ins Vollbild
-$('fr').onload=()=>{if(!cur)return;$('fr').style.visibility='';try{const d=$('fr').contentDocument,P=$('fr').contentWindow.Element.prototype;if(FS){P.requestFullscreen=()=>document.fullscreenElement?Promise.resolve():goFull();d.exitFullscreen=()=>document.fullscreenElement?document.exitFullscreen():Promise.resolve();Object.defineProperty(d,'fullscreenElement',{configurable:true,get:()=>document.fullscreenElement?d.documentElement:null})}}catch(e){}focusGame();fit();setTimeout(fit,2500)};
+$('fr').onload=()=>{if(!cur)return;$('fr').style.visibility='';try{const d=$('fr').contentDocument,P=$('fr').contentWindow.Element.prototype;if(FS){P.requestFullscreen=()=>document.fullscreenElement?Promise.resolve():goFull();d.exitFullscreen=()=>document.fullscreenElement?document.exitFullscreen():Promise.resolve();Object.defineProperty(d,'fullscreenElement',{configurable:true,get:()=>document.fullscreenElement?d.documentElement:null})}}catch(e){}focusGame();fit();bugs();setTimeout(()=>{fit();bugs()},2500)};
 $('help').addEventListener('close',()=>{if(cur)focusGame()});
 // Zurück geht es über „Zur Website“ in den Spiel-Einstellungen oder mit der Zurück-Geste
 const leave=()=>{if(!cur)return;cur=null;if(!before)fsOff();$('game').hidden=true;$('app').inert=false;go2('about:blank');lang=readLang();text();film();$('go').focus()};
