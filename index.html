@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="f589cc3648">
+<meta name="build" content="975ce2f780">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -173,7 +173,7 @@ const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(U
 const t=k=>T[lang][k],el=(n,s)=>{const e=document.createElement(n);if(s!=null)e.textContent=s;return e};
 const label=v=>'v'+v.v+(v.name?' '+v.name:''),ok=v=>v&&typeof v.file==='string'&&/^games\/[\w.-]+\.html$/.test(v.file),sub=i=>i===V.length-1?t('newest'):kind(i);
 // Art des Updates: "big": true oder false in versions.json gilt immer. Ohne Angabe ist v2.0 die Vollversion und die erste Version nach v2.2 das große Update
-const isBig=i=>{const v=V[i];return !!v&&ok(v)&&(v.big!=null?!!v.big:!!V[i-1]&&V[i-1].v==='2.2')},kind=i=>t(isBig(i)?'big':V[i].v==='2.0'?'major':'small');
+const isBig=i=>{const v=V[i];return !!v&&ok(v)&&(v.big!=null?!!v.big:!!V[i-1]&&V[i-1].v==='2.2')},kind=i=>t(V[i].major||V[i].v==='2.0'?'major':isBig(i)?'big':'small');
 // Der Text unter dem Band ist immer kurz. Ein zu langer endet am letzten Satzzeichen vor 60 Zeichen
 const short=s=>{s=s.trim();if(s.length>60){const c=s.slice(0,61),i=Math.max(...[', ','. ',': ','; '].map(x=>c.lastIndexOf(x)));s=i>12?s.slice(0,i):c.slice(0,c.lastIndexOf(' '))}return s.replace(/[.,:;]$/,'')};
 const CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
