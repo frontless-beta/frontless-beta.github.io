@@ -1,4 +1,10 @@
-0,18,18,.25)';g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(w*.52,h);g.moveTo(cx,cy);g.lineTo(P[8],P[9]);g.stroke()})},
+42','#387a49'],Lc=['#4d8f4c','#62a35a'];
+    for(let i=0;i<6;i++)F(.25+i*.52+R(i)*.2,105+R(i+9)*26,D);for(let i=0;i<7;i++)F(-.05+i*.52+R(i+20)*.18,112+R(i+30)*24,M);for(let i=0;i<4;i++)F((S>0?.15:1.9)+i*.40,104+R(i+40)*20,Lc);
+    g.fillStyle='#5b3d22';for(let i=0;i<4;i++){g.beginPath();g.arc(tx+(i-1.5)*7,ty+7+(i%2)*4,6,0,TAU);g.fill()}})},
+  bush(v,cols){return this.stamp('bu'+v+cols[0],160,90,(g,w,h)=>{const R=k=>hash(v*11.9+k*2.3);for(let p=0;p<3;p++)for(let i=0;i<26;i++){const x=w*(.14+.72*R(i+p*40)),e=sin(PI*(x/w)),y=h-(h*.72*e)*R(i*3+p*50)-6;g.fillStyle=cols[min(cols.length-1,p+floor(R(i*7+p)*1.6))];g.beginPath();g.ellipse(x+(p-1)*3,y-p*3,14-p*3+5*R(i),11-p*2.500,0,0,TAU);g.fill()}})},
+  rock(v,c0,c1,c2){return this.stamp('ro'+v+c0,140,90,(g,w,h)=>{const R=k=>hash(v*9.7+k*3.1),S=World.P.sun[0]>.5?1:-1,P=[];for(let k=0;k<=9;k++){const a=PI-k/9*PI,q=.72+.28*R(k);P.push(w/2+cos(a)*w*.46*q,h-sin(a)*h*.88*q)}
+    this.poly(g,c1,P);const cx=w*(.5-S*.06),cy=h*.42;this.poly(g,c0,S>0?[P[0],P[1],P[2],P[3],P[4],P[5],P[6],P[7],cx,cy,w*.44,h]:[P[18],P[19],P[16],P[17],P[14],P[15],P[12],P[13],cx,cy,w*.56,h]);
+    this.poly(g,c2,S>0?[P[8],P[9],P[10],P[11],P[12],P[13],w*.66,h*.44,cx,cy]:[P[10],P[11],P[8],P[9],P[6],P[7],w*.34,h*.44,cx,cy]);g.strokeStyle='rgba(20,18,18,.25)';g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(w*.52,h);g.moveTo(cx,cy);g.lineTo(P[8],P[9]);g.stroke()})},
   // Grasbüschel, direkt gezeichnet
   tuft(g,x,y,h,s,cols){for(let k=0;k<6;k++){const a=(k-2.5)*.22+(hash(s+k)-.5)*.3;g.strokeStyle=cols[k%cols.length];g.lineWidth=h<2?h*.075:max(.8,h*.07);g.beginPath();g.moveTo(x+(k-2.5)*h*.08,y);g.quadraticCurveTo(x+(k-2.5)*h*.10,y-h*.6,x+sin(a)*h*1.1,y-h*(.75+.35*hash(s*3+k)));g.stroke()}},
   /* Haus: Satteldach, Fenster, Tür, Schornstein. Licht je nach Sonnenseite */
@@ -5079,9 +5085,9 @@ const MAP_META={
  * Immer fünf offene Aufträge. Ist einer geschafft, kommt das Geld sofort und ein neuer rückt nach. lvl = geschaffte Aufträge: damit werden sie langsam schwerer und besser bezahlt.
  * Fünf am Tag bringen einen Tagesbonus. Die Beträge sind Spielwerte, abgestimmt auf die echten Fahrzeugpreise. */
 const Challenges={
-  from:{NightCrew:'#6d5cff',MotoShop:'#ff7a33',TrackMarshal:'#19b5a5'},N:12,GOAL:5,BONUS:400,VER:4,
+  from:{NightCrew:'#6d5cff',MotoShop:'#ff7a33',TrackMarshal:'#19b5a5'},N:12,GOAL:5,BONUS:400,VER:5,
   // Stufen: leicht, mittel, schwer. Der Platz in der Liste bestimmt die Stufe, deshalb bleiben immer vier von jeder da
-  LV:[[L_('Leichte Jobs'),'#3fbf74',.02,.20],[L_('Mittlere Jobs'),'#f0b51f',.38,.20],[L_('Schwere Jobs'),'#e5484d',.80,.24]],
+  LV:[[L_('Leichte Jobs'),'#3fbf74',.02,.20],[L_('Mittlere Jobs'),'#f0b51f',.38,.20],[L_('Schwere Jobs'),'#e5484d',1,.25]],
   tier(i){return min(2,floor(i/4))},
   TYPES:['dist','time','stoppie','variety','trick','sum','nobrake','cpts','switch','burn'],
   ICO:{dist:'<circle cx="7" cy="17" r="3.600"/><path d="M7 17l6.500-8.500 4 1M13.500 8.500L12 6h3.500"/><circle cx="18.500" cy="8" r="2.600"/>',time:'<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.800 2M9.500 2.800h5"/>',stoppie:'<circle cx="17" cy="17" r="3.600"/><path d="M17 17L10.500 8.500l-4 1M10.500 8.500L12 6"/><circle cx="5.500" cy="8" r="2.600"/>',variety:'<path d="M12 4l2.300 4.900 5.200.7-3.800 3.700.9 5.300-4.600-2.500-4.600 2.500.9-5.300-3.800-3.700 5.200-.7z"/>',trick:'<circle cx="13" cy="5" r="2.300"/><path d="M12 8.500l-1 5.500 3.500 2.500.5 4M11 14l-3.500 5.500M12 9l4.500 2.500L20 9.500"/>',sum:'<path d="M4 19h16M6 15.500l4-4.500 3.500 3L19 7M19 7h-4M19 7v4"/>',nobrake:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.800"/><path d="M6 6l12 12"/>',cpts:'<path d="M5 18.500h14M7.500 15V9.500M12 15V5.500M16.500 15v-3"/>',switch:'<path d="M5 9h12l-3-3M19 15H7l3 3"/>',burn:'<circle cx="8" cy="15.500" r="4"/><path d="M13.500 18.500c3.500 0 6-1.700 6-4.200 0-1.900-1.300-2.900-2.600-3.200.2-2.300-1.500-3.800-3.400-3.800"/>'},
@@ -5119,20 +5125,20 @@ const Challenges={
   /* Jeder Auftrag ist mit den eigenen Fahrzeugen und Tricks zu schaffen. lv = 0 leicht, 1 mittel, 2 schwer. x = 0 bis 1 bestimmt Ziel und Lohn.
    * Strecken richten sich nach dem schnellsten eigenen Fahrzeug, damit kein Wheelie länger als gut zweieinhalb Minuten dauern muss */
   make(not,lv=not&&not.lv>=0?not.lv:1){
-    const S=this.st(),q=this.hard(),Z=this.LV[lv],x=clamp(Z[2]+Z[3]*(.55*random()+.45*q)+.05*q),had=new Set(S.list.map(x=>x.type+(x.trick||''))),step=(v,s)=>max(s,round(v/s)*s);if(not)had.add(not.type+(not.trick||''));
+    const S=this.st(),q=this.hard(),Z=this.LV[lv],z=clamp(.55*random()+.45*q),x=clamp(Z[2]+Z[3]*z+(lv<2?.05*q:0),0,1.25),x1=min(1,x),had=new Set(S.list.map(x=>x.type+(x.trick||''))),step=(v,s)=>max(s,round(v/s)*s);if(not)had.add(not.type+(not.trick||''));
     const cls=['ebike','escooter'].filter(c=>this.owns(c==='escooter')),v=this.fast()*.72,far=max(500,v*155),pick=a=>a[floor(random()*a.length)%a.length],two=cls.length>1;
     const O=[()=>({type:'dist',target:step(150+(min(far,3100)-150)*x,50),f:1.05}),()=>({type:'time',target:step(12+143*x,x<.3?1:5),f:1}),()=>({type:'sum',target:step(1500+(min(max(5000,v*1900),31000)-1500)*x,500),f:1}),
-      ()=>({type:'nobrake',target:step(80+(min(far*.5,1450)-80)*x,x<.3?10:50),f:1.10}),()=>({type:'burn',target:round(5+14*x),f:.62})];
+      ()=>({type:'nobrake',target:step(80+(min(far*.5,1450)-80)*x,x<.3?10:50),f:1.10}),()=>({type:'burn',target:round(5+14*x1),f:.62})];
     const sm=this.stopMax();if(sm>=16)O.push(()=>({type:'stoppie',target:round(clamp(9+53*x,8,min(62,sm*.85<12?12:sm*.85))),f:1.05}));
     const nT=max(0,...cls.map(c=>this.owned(c).length));O.push(()=>({type:'cpts',target:step(nT>1?1000+19500*x:1000+6000*x,500),f:1.05}));
     const vc=cls.filter(c=>this.owned(c).length>=4);if(vc.length)O.push(()=>{const c=pick(vc);return{type:'variety',cls:c,target:min(this.owned(c).length,round(2+5.2*x)),f:1.15}});
     const sc=cls.filter(c=>this.owned(c).length>1);if(sc.length)O.push(()=>{const c=pick(sc),n=this.owned(c).length;return{type:'switch',cls:c,target:round(2+min(8.5,n*1.7)*x),f:1.10}});
     // Schwere Tricks kürzer halten. Bei No Hand gibt es kein Gas, deshalb nur so lange, wie das Fahrzeug ausrollen kann
-    const tr=[...new Set(cls.flatMap(c=>this.owned(c)))],hold=t=>t==='nohand'||t==='seatsurf'?4+min(16,v*1.2)*x:t==='scrape'?3+8*x:5+lerp(56,22,clamp(TRICKS[t].diff/.5))*x;
+    const tr=[...new Set(cls.flatMap(c=>this.owned(c)))],hold=t=>t==='nohand'||t==='seatsurf'?4+min(16,v*1.2)*x1:t==='scrape'?3+8*x:5+lerp(56,22,clamp(TRICKS[t].diff/.5))*x;
     for(const t of[...(this.scr()?['scrape']:[]),...tr])O.push(()=>{const c=pick(t==='scrape'?cls.filter(c=>VehicleRegistry.list.some(v=>!v.noScrape&&Phone.ownsBike(v.id)&&(c==='escooter')===isScooter(v))):cls.filter(c=>TRICK_SET[c].includes(t)));return{type:'trick',trick:t,...(two?{cls:c}:{}),target:round(hold(t)),f:1+(TRICKS[t].pts||0)/420}});
     let j=null;for(let i=0;i<24;i++){j=pick(O)();const k=j.type+(j.trick||'');if(!had.has(k)||i>15&&k!==(not?not.type+(not.trick||''):'')&&!S.list.some(z=>z&&z.lv===lv&&z.type+(z.trick||'')===k))break}
     const maps=Object.keys(MAP_META).filter(k=>!this.ROUGH[k]),map=j.type!=='sum'&&random()<.40?pick(maps):'',f=j.f*(map?1.10:1);delete j.f;
-    return{read:false,id:++S.seq,from:pick(Object.keys(this.from)),map,prog:0,wait:!!(Game.run&&(Game.run.on||Game.run.stopT>0)),lv,reward:round((60+690*pow(x,1.45)+(lv>1?140:0))*f*(.92+.16*random())/5)*5,...j};
+    return{read:false,id:++S.seq,from:pick(Object.keys(this.from)),map,prog:0,wait:!!(Game.run&&(Game.run.on||Game.run.stopT>0)),lv,reward:round((60+690*pow(x1,1.45)+(lv>1?140:0))*f*(.92+.16*random())/5)*5,rp:Rank.job(lv,z,f),...j};
   },
   daily(first){
     const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),S=this.st();if(S.day===day)return;
@@ -5170,7 +5176,7 @@ const Challenges={
   fresh(){for(const c of this.st().list)if(c.wait)c.wait=false},
   finish(i){
     const S=this.st(),c=S.list[i];S.lvl++;S.done++;S.list[i]=this.make(c);
-    HUD.pop( L_('Auftrag geschafft · +')+fmtCr(c.reward)+' · +'+Rank.JOB[c.lv]+' RP');Rank.add(Rank.JOB[c.lv]);AudioEngine.event({t:'record'});Game.addCredits(c.reward, L_('Auftrag'));
+    HUD.pop( L_('Auftrag geschafft · +')+fmtCr(c.reward)+' · +'+Rank.rp(c)+' RP');Rank.add(Rank.rp(c));AudioEngine.event({t:'record'});Game.addCredits(c.reward, L_('Auftrag'));
     if(S.done===this.GOAL){HUD.pop( L_('Tagesbonus · +')+fmtCr(this.BONUS)+' · +'+Rank.BONUS+' RP');Rank.add(Rank.BONUS);Game.addCredits(this.BONUS, L_('Tagesbonus'))}
     this.dirty=true;this.flush();
   },
@@ -5965,8 +5971,8 @@ const Phone={
     const rk=Rank.card(this),dy=(this.el('div','info dayB', L_('<div><b>Tagesbonus ')+fmtCr(C.BONUS)+'</b><small>'+(n<C.GOAL?n+ L_(' von ')+C.GOAL+ L_(' Aufträgen heute'): L_('Heute schon geholt'))+'</small><span class="bar"><i style="width:'+n/C.GOAL*100+'%"></i></span></div>')),hd=this.el('div','jbTop');hd.append(rk[0],dy,rk[1]);b.append(hd);
     g.append(Daily.card(this));
     S.list.forEach((c,i)=>{
-      const lv=C.LV[c.lv]||C.LV[1];if(i%4===0){const t=S.list.slice(i,i+4).map(q=>q.reward),h=this.el('h3','jbH','<i style="background:'+lv[1]+'"></i>'+lv[0]+'<small>'+fmtCr(min(...t))+ L_(' bis ')+fmtCr(max(...t))+'</small>');g.append(h)}
-      const r=this.el('article','card jb','<span class="ji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+C.ICO[c.type]+'</svg></span><h3>'+C.text(c)+'</h3><span class="bar"><i style="width:'+clamp(c.prog/c.target)*100+'%"></i></span>'),f=this.el('div','foot','<div><span class="pr">'+fmtCr(c.reward)+'</span><span class="rp">+'+Rank.JOB[c.lv]+' RP</span><div class="sub">'+C.progText(c)+'</div></div>');
+      const lv=C.LV[c.lv]||C.LV[1];if(i%4===0){const t=S.list.slice(i,i+4).map(q=>q.reward),h=this.el('h3','jbH','<i style="background:'+lv[1]+'"></i>'+lv[0]+'<small>'+fmtCr(min(...t))+ L_(' bis ')+fmtCr(max(...t))+', '+Rank.JOB[lv===C.LV[2]?2:lv===C.LV[0]?0:1].join( L_(' bis '))+' RP</small>');g.append(h)}
+      const r=this.el('article','card jb','<span class="ji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+C.ICO[c.type]+'</svg></span><h3>'+C.text(c)+'</h3><span class="bar"><i style="width:'+clamp(c.prog/c.target)*100+'%"></i></span>'),f=this.el('div','foot','<div><span class="pr">'+fmtCr(c.reward)+'</span><span class="rp">+'+Rank.rp(c)+' RP</span><div class="sub">'+C.progText(c)+'</div></div>');
       r.style.setProperty('--lv',lv[1]);if(!c.read){r.classList.add('hasDot');c.read=true}
       const bx=this.el('div','two');if(c.map&&Stage.cur!==c.map&&Game.mode==='menu')bx.append(this.btn('','<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500L3.500 7v12.500L9 17l6 2.500 5.500-2.500V4.500L15 7 9 4.500zM9 4.500V17M15 7v12.500"/></svg>'+ L_('Zur Map'),()=>{Stage.choose(c.map);HUD.toast('Map: '+MAP_META[c.map].name,'ok');this.render(true)}));bx.append(this.btn('','<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h13l-3.500-3.500M20 15.500H7l3.500 3.500"/></svg>'+ L_('Tauschen'),()=>{C.swap(i);this.render(true)}));f.append(bx);r.append(f);g.append(r);
     });
