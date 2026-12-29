@@ -15,5 +15,6 @@
   {"v": "3.1", "date": "2026-12-29", "file": "games/v3.1.html", "de": "Gewitter, einzelne Sounds und neue Rang-Logos", "en": "Storms, individual sounds and new rank logos", "big": true},
   {"v": "3.2", "date": "2026-12-29", "file": "games/v3.2.html", "de": "Schwerere Jobs, mehr RP und iPhone-Fixes", "en": "Harder jobs, more RP and iPhone fixes", "big": false},
   {"v": "3.3", "date": "2026-12-29", "file": "games/v3.3.html", "de": "Bike-Level, exklusive Lacke und bessere Shirts", "en": "Bike levels, exclusive paints and better shirts", "big": false},
-  {"v": "3.4", "date": "2026-12-29", "file": "games/v3.4.html", "de": "Neues Startmenü, Tagesbelohnung und Totenkopf-Aufgabe", "en": "New main menu, daily reward and the skull job", "big": true}
+  {"v": "3.4", "date": "2026-12-29", "file": "games/v3.4.html", "de": "Neues Startmenü, Tagesbelohnung und Totenkopf-Aufgabe", "en": "New main menu, daily reward and the skull job", "big": true},
+  {"v": "3.5", "date": "2026-12-29", "file": "games/v3.5.html", "de": "Neues Hauptmenü, neues Handy und neue Einstellungen", "en": "New main menu, new phone and new settings", "big": true}
 ]
