@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="18ee426a2a">
+<meta name="build" content="1bf803ad67">
 <title>FRONTLESS-Beta</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -243,9 +243,10 @@ const toggle=()=>document.fullscreenElement?fsOff():fsOn(true);$('bFull').onclic
 // Notch: Bekommt das Spiel im Rahmen die Ränder nicht selbst mit, rückt der Rahmen ein
 const edge=d=>{const e=d.createElement('div');e.style.cssText='position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)';d.body.append(e);const s=d.defaultView.getComputedStyle(e),o=[parseFloat(s.paddingLeft)||0,parseFloat(s.paddingRight)||0];e.remove();return o};
 const fit=()=>{if(!cur)return;let a=[0,0];try{const o=edge(document),i=edge($('fr').contentDocument);if(!i[0]&&!i[1])a=o}catch(e){}$('fr').style.left=a[0]+'px';$('fr').style.width=`calc(100% - ${a[0]+a[1]}px)`};addEventListener('resize',()=>{fit();setTimeout(fit,400)});
-// iPhone vom Home-Bildschirm: Nach dem Drehen ist die Seite um die Höhe der Statusleiste zu niedrig. Unten bleibt ein leerer Streifen und die Knöpfe im Spiel rutschen. Dann gilt die echte Bildschirmhöhe
-const tall=()=>{const W=innerWidth,H=innerHeight,S=Math.min(screen.width,screen.height),q=IOS&&navigator.standalone&&W>H&&S>H+1&&S-H<=90;root.classList.toggle('tall',!!q);if(q)root.style.setProperty('--vh',S+'px');if(IOS&&navigator.standalone&&(scrollX||scrollY))scrollTo(0,0)},
-nach=()=>{for(const ms of[0,120,400,900,1800])setTimeout(()=>{tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(tall,80));addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});nach();
+// iPhone vom Home-Bildschirm: Nach dem Drehen ist die Seite um die Höhe der Statusleiste zu niedrig. Unten bleibt ein leerer Streifen und die Knöpfe im Spiel rutschen. Dann gilt die echte Bildschirmhöhe.
+// Startet die App schon quer, macht das iPhone die Seite dadurch selbst wieder hoch genug. Deshalb bleibt es an, bis das Handy hochkant ist. Sonst geht es endlos an und aus und alles flackert
+let hold=false;const tall=()=>{const W=innerWidth,H=innerHeight,S=Math.min(screen.width,screen.height),q=hold=!!(IOS&&navigator.standalone&&W>H&&S-H<=90&&(hold||S>H+1));root.classList.toggle('tall',q);if(q)root.style.setProperty('--vh',S+'px');if(IOS&&navigator.standalone&&(scrollX||scrollY))scrollTo(0,0)},
+nach=()=>{for(const ms of[0,120,400,900,1800])setTimeout(()=>{tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(tall,80));addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});tall();nach();
 // Große Bildschirme: Schrift, Knöpfe und Bilder wachsen mit dem Fenster. Handys bleiben bei 1
 const grow=()=>{const w=innerWidth,h=innerHeight,z=w>880&&h>520?Math.max(1,Math.min(3,w/1040,h/600)):1;root.style.setProperty('--z',z.toFixed(3))};grow();addEventListener('resize',grow);
 const focusGame=()=>{$('fr').focus({preventScroll:true});try{$('fr').contentWindow.focus()}catch(e){}},go2=u=>{try{$('fr').contentWindow.location.replace(new URL(u,location.href).href)}catch(e){$('fr').src=u}};
