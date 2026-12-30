@@ -1,20 +1,41 @@
 # Holt die Fehlerberichte aus dem Spiel ab und postet sie im Discord (Thread „ingame-bug-reports“ in #versions).
 # Der Knopf „Senden“ im Spiel legt sie verschlüsselt in offene Postfächer (assets/bug.js), dieser Job schaut alle paar Minuten nach.
 # Er nutzt dieselbe geheime Webhook-Adresse wie discord.yml (DISCORD_WEBHOOK).
+#
+# Takt: GitHub startet Zeitpläne (schedule) in neuen Projekten oft erst nach Stunden. Deshalb startet sich der Job selbst wieder:
+# „next“ wartet in der Umgebung „pause“ (Settings > Environments, Wait timer 5 Minuten, kostet keine Rechenzeit) und ruft dann diesen Job neu auf.
+# Es läuft immer nur eine Kette. Reißt sie, bringt der nächste Upload oder der Zeitplan sie wieder in Gang. Anhalten: Actions, Bug reports, „Disable workflow“.
 name: Bug reports
 on:
   schedule:
-    - cron: '3-59/5 * * * *'
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: bugs
 jobs:
   bugs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: read
+    concurrency:
+      group: bugs
+    outputs:
+      start: ${{ steps.chain.outputs.start }}
+      alive: ${{ steps.chain.outputs.alive }}
     steps:
+      - name: Look for a waiting run
+        id: chain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bugs.yml/runs?status=waiting&per_page=5" --jq .total_count || echo 0)
+          echo "Waiting runs: $n"
+          if [ "$n" -gt 0 ] 2>/dev/null; then echo "alive=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -112,3 +133,28 @@ jobs:
         with:
           path: seen
           key: bugs-${{ github.run_id }}
+  next:
+    needs: bugs
+    if: ${{ !cancelled() && needs.bugs.outputs.alive != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    environment:
+      name: pause
+      deployment: false
+    concurrency:
+      group: bugs-next
+      cancel-in-progress: true
+    permissions:
+      actions: write
+    steps:
+      - name: Start again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START: ${{ needs.bugs.outputs.start }}
+        run: |
+          # Falls die Pause der Umgebung einmal fehlt, hier warten. So startet der Job nie schneller als alle 4 Minuten
+          left=$(( 240 - ( $(date +%s) - ${START:-$(date +%s)} ) ))
+          if [ "$left" -gt 0 ]; then echo "Pause missing, waiting $left s"; sleep "$left"; fi
+          for i in 1 2 3 4 5; do gh workflow run bugs.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0; sleep 20; done
+          exit 1
