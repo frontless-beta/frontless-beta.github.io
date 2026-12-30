@@ -99,19 +99,24 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .keys{margin-top:14px;font-size:13.5px;line-height:1.55;color:var(--dim)}.keys b{color:var(--ink);font-weight:600}
 body.touch .keys,body.touch #bAna{display:none}
 
-/* ---------- Analog-Overlay ---------- */
+/* ---------- Knöpfe auf dem Schirm ----------
+   Anordnung und Bedienung wie in v3.9, Aussehen wie beim ersten Prototyp */
 #touch{position:fixed;inset:0;pointer-events:none;z-index:2;display:none}
 body.analog #touch{display:block}
-#touch>div{pointer-events:auto;touch-action:none;position:absolute;background:rgba(14,24,33,.42);border:1px solid rgba(246,243,234,.3);border-radius:14px;overflow:hidden;font-size:13px;cursor:grab}
-#touch label{position:absolute;left:0;right:0;bottom:7px;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000a}
-.sl i{position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(0);background:rgba(246,243,234,.4)}
-#tGas i{background:rgba(255,122,51,.75)} #tBrk i{background:rgba(79,214,192,.7)}
-#tGas,#tBrk{width:min(74px,17vw);height:min(210px,46vh);bottom:calc(16px + var(--sb))}
-#tGas{right:calc(14px + var(--sr))} #tBrk{right:calc(24px + var(--sr) + min(74px,17vw))}
-#tLean{left:calc(14px + var(--sl));bottom:calc(16px + var(--sb));width:min(210px,44vw);height:84px}
-#tLean i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-32px 0 0 -23px;border-radius:50%;background:rgba(246,243,234,.75)}
-#tFront{left:calc(14px + var(--sl));bottom:calc(110px + var(--sb));width:min(210px,44vw);height:48px}
-#tFront label{bottom:15px}#tFront.act{background:rgba(246,243,234,.4)}
+#touch,#touch *,canvas#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tGroupL{position:absolute;left:max(16px,var(--sl));bottom:max(14px,var(--sb));display:flex;flex-direction:column;gap:9px}
+.tGroupR{position:absolute;right:max(16px,var(--sr));bottom:max(14px,var(--sb));display:flex}
+#tLean{display:flex;gap:9px}#tRow{display:flex;align-items:flex-end;gap:10px}
+.tBtn{position:relative;display:block;padding:0;pointer-events:auto;background:rgba(14,24,33,.42);border:1px solid rgba(246,243,234,.3);border-radius:14px;overflow:hidden;font-size:13px;color:var(--ink)}
+.tBtn span{position:absolute;left:0;right:0;bottom:9px;text-align:center;line-height:1.1;pointer-events:none;text-shadow:0 1px 3px #000a}
+.tBtn i{position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(0);background:rgba(246,243,234,.4);pointer-events:none}
+.tBtn.act{border-color:rgba(246,243,234,.75)}
+#tGas i{background:rgba(255,122,51,.75)} .tBtn.brk i{background:rgba(79,214,192,.7)}
+#tLean .tBtn.act{background:rgba(246,243,234,.4)}
+#tGas{width:120px;height:180px}#tBrk{width:154px;height:122px}#tFront{width:66px;height:66px}
+#tLean .tBtn{width:77px;height:52px}#tLean span{bottom:auto;top:50%;transform:translateY(-50%)}
+@media (max-width:760px){#tGas{width:104px;height:170px}#tBrk{width:136px;height:112px}#tFront{width:58px;height:58px}#tLean .tBtn{width:68px;height:50px}}
+@media (max-height:350px){#tGas{height:150px}#tBrk{height:98px}#tLean .tBtn{height:44px}}
 
 /* Kleine Bildschirme: nur der aktuelle Schritt als schmale Leiste */
 @media (max-width:720px),(max-height:460px){
@@ -133,10 +138,11 @@ body.analog #touch{display:block}
 }
 @media (max-height:460px){
   .meters{margin-top:7px;gap:4px;font-size:12px} #combo{top:calc(116px + var(--st))}
-  body.touch #practice{top:auto;bottom:calc(14px + var(--sb));width:min(330px,38vw)}
+  body.touch #practice{top:auto;bottom:calc(14px + var(--sb));width:min(330px,calc(100vw - 500px - var(--sl) - var(--sr)));min-width:200px}
   #gauge{left:calc(184px + var(--sl))} #gauge svg{width:96px}
-  #garage{align-items:start} #tFront{bottom:calc(106px + var(--sb));height:42px}#tFront label{bottom:12px}
+  #garage{align-items:start}
 }
+@media (max-width:760px) and (max-height:460px){body.touch #practice{left:calc(50% + 49px);width:min(300px,calc(100vw - 370px));min-width:0}}
 </style>
 </head>
 <body class="menu">
@@ -164,18 +170,19 @@ body.analog #touch{display:block}
       <button data-v="noon">Mittag</button><button data-v="sunset">Sunset</button><button data-v="night">Nacht</button>
     </div>
     <div id="volTop"><button class="mute" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5m0-5l-5 5"/></svg></button><input class="vol" type="range" min="0" max="100" aria-label="Lautstärke"></div>
-    <button class="btn" id="bAna">Analog</button>
+    <button class="btn" id="bAna">Knöpfe</button>
     <button class="btn" id="bReset">Reset</button>
     <button class="btn" id="bGar">Garage</button>
   </div>
   <div id="pops" aria-live="polite"></div>
 </div>
 
-<div id="touch">
-  <div id="tFront"><label>Vorderradbremse</label></div>
-  <div id="tLean"><i></i><label>Zurück · Lehnen · Vor</label></div>
-  <div id="tBrk" class="sl"><i></i><label>Bremse</label></div>
-  <div id="tGas" class="sl"><i></i><label>Gas</label></div>
+<div id="touch" aria-label="Touch-Steuerung">
+  <div class="tGroupL">
+    <div id="tLean"><button type="button" class="tBtn" id="tLeanL" aria-label="Zurücklehnen"><span>Zurück</span></button><button type="button" class="tBtn" id="tLeanR" aria-label="Vorlehnen"><span>Vor</span></button></div>
+    <div id="tRow"><button type="button" class="tBtn brk" id="tBrk"><i></i><span>Hinterbremse</span></button><button type="button" class="tBtn brk" id="tFront" aria-label="Vorderbremse"><i></i><span>Vorne</span></button></div>
+  </div>
+  <div class="tGroupR"><button type="button" class="tBtn" id="tGas"><i></i><span>Gas</span></button></div>
 </div>
 
 <div id="practice" hidden>
@@ -210,7 +217,7 @@ body.analog #touch{display:block}
    5 AudioEngine   komplett synthetisierter Sound
    6 WorldRenderer Himmel, Meer, Strand, Brücke
    7 VehicleRenderer Fahrzeuge, Custom-Bilder, Fahrer
-   8 Input         Tastatur + Analog-Overlay
+   8 Input         Tastatur + Knöpfe auf dem Schirm
    9 GameState     Wertung, Crash, Replay, Übung, HUD
   10 GarageSystem  Menü und Einstellungen
   11 Main-Loop
@@ -1109,45 +1116,76 @@ const VehicleRenderer={
 };
 
 /* ---------- 8 INPUT ----------
-   Tasten werden zu weichen Verläufen: kurzes Tippen dosiert fein, Halten
-   baut Druck auf. Die Analog-Regler wirken direkt. */
+   Steuerung aus v3.9: Jeder Knopf und jede Taste kennt nur an und aus, jeder Finger
+   wird einzeln verfolgt und darf von Knopf zu Knopf rutschen. Der weiche Verlauf
+   (kurz tippen dosiert fein, halten baut Druck auf) ist der alte geblieben. */
+const Act={ // Aktion -> alles, was sie gerade gedrückt hält (Finger p…, Tasten k…)
+  src:{gas:new Set(),brake:new Set(),back:new Set(),fwd:new Set(),front:new Set()},
+  on(a,k){this.src[a].add(k)},
+  off(k){for(const a in this.src)this.src[a].delete(k)},
+  has(a){return this.src[a].size>0},
+  clear(kind){for(const a in this.src)for(const k of[...this.src[a]])if(!kind||k[0]===kind)this.src[a].delete(k)}
+};
 const Input={
-  k:{},ana:{gas:0,brake:0,lean:0,front:0},cmd:{throttle:0,brake:0,front:0,lean:0},raw:{b:0},used:new Set(),
+  cmd:{throttle:0,brake:0,front:0,lean:0},raw:{b:0},
   map:{KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',KeyD:'fwd',ArrowRight:'fwd',KeyA:'back',ArrowLeft:'back',Space:'front'},
+  PAD:{tGas:'gas',tBrk:'brake',tFront:'front',tLeanL:'back',tLeanR:'fwd'},
+  SLIP:20, // so weit darf der Finger neben den Knopf rutschen (Pixel)
+  F:new Map(), // Finger: Nummer -> Knopf darunter
+  hit(x,y,pad,only){
+    for(const b of only?[only]:this.pads){const r=b.getBoundingClientRect();if(r.width>1&&x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad)return b}
+    return null;
+  },
+  press(f,b){f.b=b;b.classList.add('act');Act.on(this.PAD[b.id],f.k);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},
+  release(f){Act.off(f.k);const b=f.b;f.b=null;if(b&&![...this.F.values()].some(q=>q.b===b))b.classList.remove('act')},
+  drop(id){const f=this.F.get(id);if(f){this.F.delete(id);this.release(f)}},
+  initTouch(){
+    this.pads=[...document.querySelectorAll('#touch .tBtn')];const o={capture:true,passive:false};
+    addEventListener('pointerdown',e=>{
+      const id=e.pointerId;
+      // Erster Finger auf dem Schirm: was jetzt noch gedrückt wäre, ist ein verlorenes Loslassen
+      if(e.pointerType==='touch'&&e.isPrimary)for(const[k,f]of[...this.F])if(f.touch&&k!==id)this.drop(k);
+      this.drop(id);if(Game.mode!=='ride'||e.pointerType==='mouse'&&e.button!==0||!(e.target.closest&&e.target.closest('#touch')))return;
+      const b=this.hit(e.clientX,e.clientY,4);if(!b)return;
+      e.preventDefault();AudioEngine.init();const f={k:'p'+id,touch:e.pointerType==='touch',b:null};this.F.set(id,f);this.press(f,b);
+    },o);
+    addEventListener('pointermove',e=>{
+      const f=this.F.get(e.pointerId);if(!f)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){this.drop(e.pointerId);return}
+      if(e.cancelable)e.preventDefault();const n=this.hit(e.clientX,e.clientY,0);
+      if(f.b&&this.hit(e.clientX,e.clientY,this.SLIP,f.b)&&(!n||n===f.b))return;
+      if(f.b)this.release(f);if(n)this.press(f,n);
+    },o);
+    for(const n of['pointerup','pointercancel','lostpointercapture'])addEventListener(n,e=>this.drop(e.pointerId),true);
+    // Sicherheitsnetz: liegt kein Finger mehr auf dem Schirm, ist auch nichts mehr gedrückt
+    for(const n of['touchend','touchcancel'])addEventListener(n,e=>{if(!e.touches.length)for(const[k,f]of[...this.F])if(f.touch)this.drop(k)},{capture:true,passive:true});
+    // Das iPhone hält langes Drücken sonst für Text markieren und zeigt eine Lupe
+    for(const n of['touchstart','touchmove','contextmenu','selectstart','gesturestart'])$('touch').addEventListener(n,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+  },
   init(){
     addEventListener('keydown',e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;const a=this.map[e.code];
       if(document.body.classList.contains('menu')){if(e.code==='KeyG'||e.code==='Escape'){e.preventDefault();Garage.close()}return}
-      if(a){e.preventDefault();this.k[a]=true;AudioEngine.init()}
+      if(a){e.preventDefault();if(!e.repeat)Act.on(a,'k'+e.code);AudioEngine.init()}
       if(e.repeat)return;
       if(e.code==='KeyR'){Game.reset()}else if(e.code==='KeyG'||e.code==='Escape')Garage.open();else if(e.code==='KeyM'){AudioEngine.toggle();Garage.sync()}
       else if(e.code==='Enter'&&Game.s&&Game.s.crashed){e.preventDefault();Game.reset()}
     });
-    addEventListener('keyup',e=>{const a=this.map[e.code];if(a)this.k[a]=false});
-    addEventListener('blur',()=>this.clear());
-    const drag=(el,fn,end)=>{let id=null;
-      const mv=e=>{if(e.pointerId===id){fn(e,el.getBoundingClientRect());e.preventDefault()}};
-      const up=e=>{if(e.pointerId===id){id=null;end();el.classList.remove('act')}};
-      el.addEventListener('pointerdown',e=>{if(id!==null)return;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}el.classList.add('act');AudioEngine.init();mv(e)});
-      el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
-      el.addEventListener('contextmenu',e=>e.preventDefault())};
-    const sl=(el,key)=>{const i=el.querySelector('i'),set=v=>{this.ana[key]=v;i.style.transform='scaleY('+v+')'};drag(el,(e,r)=>set(clamp((r.bottom-e.clientY-r.height*.10)/(r.height*.82))),()=>set(0));el._zero=()=>set(0)};
-    sl($('tGas'),'gas');sl($('tBrk'),'brake');
-    const L=$('tLean'),li=L.querySelector('i'),ls=v=>{this.ana.lean=v;li.style.transform='translateX('+v*(L.clientWidth/2-28)+'px)'};
-    drag(L,(e,r)=>{let v=clamp((e.clientX-r.left-r.width/2)/(r.width/2-26),-1,1);ls(abs(v)<.07?0:v)},()=>ls(0));L._zero=()=>ls(0);
-    drag($('tFront'),()=>{this.ana.front=1},()=>{this.ana.front=0});
+    addEventListener('keyup',e=>{Act.off('k'+e.code);if(/^(Meta|OS)/.test(e.code))Act.clear('k')},true);
+    for(const n of['blur','orientationchange','pagehide'])addEventListener(n,()=>this.clear());
+    this.initTouch();
   },
-  clear(){this.k={};this.ana.front=0;for(const i of['tGas','tBrk','tLean'])$(i)._zero&&$(i)._zero()},
-  zero(){const c=this.cmd;c.throttle=c.brake=c.front=c.lean=0},
+  clear(){Act.clear();for(const f of this.F.values())if(f.b)f.b.classList.remove('act');this.F.clear()},
+  zero(){const c=this.cmd;c.throttle=c.brake=c.front=c.lean=0;this.raw.b=0;this.paint()},
   update(dt){
-    const k=this.k,a=this.ana,c=this.cmd,go=(v,t,up,dn)=>v<t?min(t,v+up*dt):max(t,v-dn*dt);
-    c.throttle=a.gas>0?a.gas:go(c.throttle,k.gas?1:0,3.4,9);
+    const c=this.cmd,h=a=>Act.has(a)?1:0,go=(v,t,up,dn)=>v<t?min(t,v+up*dt):max(t,v-dn*dt);
+    c.throttle=go(c.throttle,h('gas'),3.4,9);
     // Bremsdruck in "Hebelweg", Wirkung progressiv: vorne im Hebel sehr fein
-    this.raw.b=a.brake>0?a.brake:go(this.raw.b,k.brake?1:0,2.5,8);c.brake=pow(this.raw.b,1.7);
-    c.front=go(c.front,max(k.front?1:0,a.front),4.2,9);
-    const t=a.lean||((k.fwd?1:0)-(k.back?1:0));c.lean=go(c.lean,t,6.5,6.5);
-    if(this.raw.b<.002)c.brake=0;
-  }
+    this.raw.b=go(this.raw.b,h('brake'),2.5,8);c.brake=this.raw.b<.002?0:pow(this.raw.b,1.7);
+    c.front=go(c.front,h('front'),4.2,9);
+    c.lean=go(c.lean,h('fwd')-h('back'),6.5,6.5);this.paint();
+  },
+  // Füllung im Knopf wie bei den alten Reglern
+  paint(){const c=this.cmd,P=this.P||(this.P=['tGas','tBrk','tFront'].map(i=>$(i).querySelector('i')));[c.throttle,this.raw.b,c.front].forEach((v,i)=>{P[i].style.transform='scaleY('+v.toFixed(3)+')'})}
 };
 
 /* ---------- 9 GAMESTATE ---------- */
@@ -1245,10 +1283,10 @@ const Practice={
   begin(){
     const T=document.body.classList.contains('touch');
     this.steps=[
-      {h:'Anfahren',d:T?'Gas-Regler hoch':'W halten',f:s=>s.vx>3.6},
+      {h:'Anfahren',d:T?'Gas halten':'W halten',f:s=>s.vx>3.6},
       {h:'Hochziehen',d:T?'Zurücklehnen und Gas':'A und W zusammen',f:s=>!s.front.on&&s.th>.35},
       {h:'Nase halten',d:T?'Bremse nur antippen':'S kurz antippen',f:s=>!s.front.on&&s.th>.2&&s.cmd.brake>.012},
-      {h:'Coaster',d:T?'Gas los, mit Lehnen halten':'W los, A und D dosieren',f:(s,o,dt)=>(o.t=(s.cmd.throttle<.01&&!s.front.on&&s.th>.2&&s.vx>1.5?(o.t||0)+dt:0))>.8}];
+      {h:'Coaster',d:T?'Gas los, Zurück und Vor dosieren':'W los, A und D dosieren',f:(s,o,dt)=>(o.t=(s.cmd.throttle<.01&&!s.front.on&&s.th>.2&&s.vx>1.5?(o.t||0)+dt:0))>.8}];
     this.i=0;this.left=15;this.done=0;$('pList').innerHTML=this.steps.map(q=>'<li><b>'+q.h+'</b>'+q.d+'</li>').join('');$('pTitle').textContent='Kurze Übung';$('practice').classList.remove('all');$('practice').hidden=false;this.paint();
   },
   paint(){[...$('pList').children].forEach((l,i)=>l.className=i<this.i?'ok':i===this.i?'now':'')},
