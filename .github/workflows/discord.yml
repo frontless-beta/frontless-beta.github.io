@@ -12,7 +12,7 @@ on:
         description: Version to post (empty = newest, all = every version)
         required: false
       ping:
-        description: Ping the Updates role
+        description: Ping the Updates role (when rewriting, keep the line with the role)
         type: boolean
         default: false
       edit:
@@ -128,12 +128,15 @@ jobs:
           edit = [x.strip() for x in E['EDIT'].split(',') if x.strip().isdigit()] if E['MANUAL'] == 'true' else []
           if edit and len(new) != 1:
               sys.exit('Editing needs exactly one version')
-          every = bool(edit) or E['MANUAL'] == 'true' and E['WANT'].strip().lower() == 'all'
+          every = E['MANUAL'] == 'true' and E['WANT'].strip().lower() == 'all'
           ping = E['PING'] == 'true' and not every
           for v in new:
               n = v['v']
-              # 4.0 ist die erste Vollversion
-              kind = 'First full version' if n == '4.0' or v.get('full') else 'Major version' if v.get('major') or n.endswith('.0') else 'Big update' if v.get('big') else 'Small update'
+              # Ab 1.0.0 (erste Vollversion) drei Stellen: 1.0.1 = kleines Update, 1.1.0 = großes Update, 2.0.0 = neue Vollversion
+              new3 = n.count('.') == 2
+              major = v.get('major') or n.endswith('.0.0' if new3 else '.0')
+              big = v.get('big', new3 and n.endswith('.0'))
+              kind = 'First full version' if n == '1.0.0' or v.get('full') else 'Major version' if major else 'Big update' if big else 'Small update'
               color = 0xF0B51F if kind != 'Small update' else 0x5B6673
               parts = changelog(n) or ['']
               if edit and len(edit) != len(parts):
@@ -148,7 +151,8 @@ jobs:
                   if i == len(parts) - 1:
                       em['description'] += f'\n\n**[▶ Play v{n}]({SITE}/)**'
                   body = {'embeds': [em], 'allowed_mentions': {'parse': []}}
-                  if i == 0 and not every:
+                  # Beim Umschreiben kommt die Zeile mit der Rolle nur mit Haken bei „ping“ dazu. Eine Änderung benachrichtigt niemanden
+                  if i == 0 and not every and (ping or not edit):
                       body['content'] = (f"<@&{E['ROLE']}> " if ping else '') + f'**FRONTLESS v{n} is out!**'
                       if ping:
                           body['allowed_mentions'] = {'roles': [E['ROLE']]}

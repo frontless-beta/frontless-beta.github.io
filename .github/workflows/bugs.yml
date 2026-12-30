@@ -95,7 +95,7 @@ jobs:
           // Text von Spielern: keine Formatierung, keine Pings, keine anklickbaren Links
           const plain = s => s.replace(/[\\*_~`|>#\[\]()<@]/g, '\\$&').replace(/(https?):\/\//gi, '$1[:]//').replace(/(discord(?:app)?)\.(gg|com)/gi, '$1[.]$2').replace(/\n{3,}/g, '\n\n');
           const embed = (b, at) => {
-            const v = /^\d{1,2}\.\d{1,2}$/.test(b.v) ? b.v : '?', kind = clean(b.kind, 30), what = clean(b.what, 400);
+            const v = /^\d{1,2}(\.\d{1,2}){1,2}$/.test(b.v) ? b.v : '?', kind = clean(b.kind, 30), what = clean(b.what, 400);
             if (what.length < 3 && !kind) return null;
             const lines = clean(b.report, 3000).split('\n').filter(l => l && !/^(FRONTLESS v|Was ist passiert:)/.test(l)).map(l => { const i = l.indexOf(': '), k = l.slice(0, i); return i > 0 && LABEL[k] ? LABEL[k] + english(l.slice(i).replace(/^: keine( gemeldet)?$/, ': none')) : l });
             return {
