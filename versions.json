@@ -21,5 +21,5 @@
   {"v": "3.7", "date": "2026-12-29", "file": "games/v3.7.html", "de": "Alles übersichtlicher: Aufträge, Garage, Stunts und Shop", "en": "Everything clearer: jobs, garage, stunts and shop", "big": false},
   {"v": "3.8", "date": "2026-12-29", "file": "games/v3.8.html", "de": "Neue Namen für alle Tuning-Teile und neue Aufkleber", "en": "New names for all tuning parts and new stickers", "big": false},
   {"v": "3.9", "was": "4.0", "date": "2026-12-29", "file": "games/v3.9.html", "de": "Neues Hauptmenü, großer Shop und viele neue Jobs", "en": "New main menu, big shop and lots of new jobs", "big": true},
-  {"v": "4.0", "date": "2026-12-30", "file": "games/v4.0.html", "de": "Echte Stürze, nasse Straßen, Pakete und mehr Tempo-Gefühl", "en": "Real crashes, wet roads, packages and a sense of speed", "big": true, "full": true}
+  {"v": "1.0.0", "was": "4.0", "date": "2026-12-30", "file": "games/v1.0.0.html", "de": "Echte Stürze, nasse Straßen, Pakete und mehr Tempo-Gefühl", "en": "Real crashes, wet roads, packages and a sense of speed", "big": true, "full": true}
 ]

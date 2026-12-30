@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="b07721ea24">
+<meta name="build" content="e3c490e245">
 <title>FRONTLESS</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -181,6 +181,8 @@ de:{bug:'Fehler melden',bugQ:'Was ist passiert?',bugA:'{v}, Browser und Gerät k
 try{const L=localStorage;if(L.getItem('fbeta.reset')!=='1'){for(const k of Object.keys(L))if(/^wheelieBridge\.v4/.test(k)){let x=L.getItem(k);L.removeItem(k);try{const d=JSON.parse(x);delete d.ghosts;x=JSON.stringify(d);L.setItem('fbeta.alt|'+k,x)}catch(_){}}else if(/^fbeta\.(new@|last$)/.test(k))L.removeItem(k);L.setItem('fbeta.reset','1')}}catch(e){}
 // Am 30.12.2026 wurde aus der alten 4.0 die 3.9 (Wunsch von Julien). Spielstände ziehen genau einmal mit um, danach gehört „@4.0“ der ersten Vollversion
 try{const L=localStorage;if(L.getItem('fbeta.v39')!=='1'){for(const k of Object.keys(L))if(/^wheelieBridge.*@4\.0$/.test(k)||k==='fbeta.new@4.0'){const n=k.slice(0,-3)+'3.9';if(L.getItem(n)===null){const x=L.getItem(k);L.removeItem(k);try{L.setItem(n,x)}catch(_){L.setItem(k,x);throw _}}}if(L.getItem('fbeta.last')==='4.0')L.setItem('fbeta.last','3.9');L.setItem('fbeta.v39','1')}}catch(e){}
+// Seit dem 30.12.2026 heißt die erste Vollversion 1.0.0, vorher kurz 4.0. Eine 4.0 gibt es nicht mehr, übrig gebliebene Stände ziehen deshalb immer um. Läuft erst nach dem Umzug von oben
+try{const L=localStorage;if(L.getItem('fbeta.v39')==='1'){{const A=/^(wheelieBridge.*|fbeta\.new)@4\.0$/;for(const k of Object.keys(L))if(A.test(k)){const n=k.slice(0,-3)+'1.0.0';if(L.getItem(n)===null){const x=L.getItem(k);L.removeItem(k);try{L.setItem(n,x)}catch(_){L.setItem(k,x);throw _}}}}if(L.getItem('fbeta.last')==='4.0')L.setItem('fbeta.last','1.0.0')}}catch(e){}
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const root=document.documentElement,FS=!!root.requestFullscreen,readLang=()=>get('frontless.lang')==='de'?'de':'en';
 let before=false,lang=readLang(),V=[],at=0,done=false,failed=false,cur=null,touch=matchMedia('(pointer:coarse)').matches,full=get('fbeta.full')?get('fbeta.full')==='1':touch;
@@ -188,14 +190,14 @@ const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(U
 const t=k=>T[lang][k],el=(n,s)=>{const e=document.createElement(n);if(s!=null)e.textContent=s;return e};
 const label=v=>'v'+v.v+(v.name?' '+v.name:''),ok=v=>v&&typeof v.file==='string'&&/^games\/[\w.-]+\.html$/.test(v.file),sub=i=>i===V.length-1&&!isFull(V[i])?t('newest'):kind(i);
 // Art des Updates: "big": true oder false in versions.json gilt immer. Ohne Angabe ist v2.0 die Vollversion und die erste Version nach v2.2 das große Update
-const isBig=i=>{const v=V[i];return !!v&&ok(v)&&(v.big!=null?!!v.big:!!V[i-1]&&V[i-1].v==='2.2')},isFull=v=>!!v&&(v.v==='4.0'||!!v.full),kind=i=>t(isFull(V[i])?'first':V[i].major||V[i].v==='2.0'?'major':isBig(i)?'big':'small');
+const isBig=i=>{const v=V[i];return !!v&&ok(v)&&(v.big!=null?!!v.big:/^\d+\.\d+\.0$/.test(v.v)||!!V[i-1]&&V[i-1].v==='2.2')},isMaj=v=>!!v&&(!!v.major||v.v==='2.0'||/^\d+\.0\.0$/.test(v.v)),isFull=v=>!!v&&(v.v==='1.0.0'||!!v.full),kind=i=>t(isFull(V[i])?'first':isMaj(V[i])?'major':isBig(i)?'big':'small');
 // Der Text unter dem Band ist immer kurz. Ein zu langer endet am letzten Satzzeichen vor 60 Zeichen
 const short=s=>{s=s.trim();if(s.length>60){const c=s.slice(0,61),i=Math.max(...[', ','. ',': ','; '].map(x=>c.lastIndexOf(x)));s=i>12?s.slice(0,i):c.slice(0,c.lastIndexOf(' '))}return s.replace(/[.,:;]$/,'')};
 const snd=()=>get('fbeta.snd')!=='0';
 const CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 
 function text(){root.lang=lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-l]')){e.setAttribute('aria-label',t(e.dataset.l));e.title=t(e.dataset.l)}
- const v=V[at];$('go').disabled=$('pick').disabled=!v;$('pName').textContent=v?label(v):done?t('choose'):'…';$('pSub').textContent=v?sub(at):'';const big=isBig(at);$('pick').classList.toggle('big',big);$('mid').classList.toggle('big',big);$('up').hidden=!v;$('up').firstChild.textContent=v?t(isFull(v)?'first':big?'big':v.major||v.v==='2.0'?'major':'tuned'):'';$('news').textContent=v?short(v[lang]||''):failed?t('err'):done?t('none'):'';
+ const v=V[at];$('go').disabled=$('pick').disabled=!v;$('pName').textContent=v?label(v):done?t('choose'):'…';$('pSub').textContent=v?sub(at):'';const big=isBig(at);$('pick').classList.toggle('big',big);$('mid').classList.toggle('big',big);$('up').hidden=!v;$('up').firstChild.textContent=v?t(isFull(v)?'first':big?'big':isMaj(v)?'major':'tuned'):'';$('news').textContent=v?short(v[lang]||''):failed?t('err'):done?t('none'):'';
  $('list').setAttribute('aria-label',t('choose'));$('list').style.setProperty('--r',Math.ceil(V.length/2));$('list').classList.toggle('two',V.length>8);$('list').replaceChildren(...V.map((v,i)=>{const li=el('li'),s=el('span');li.id='o'+i;li.tabIndex=-1;li.setAttribute('role','option');li.setAttribute('aria-selected',i===at);const nb=el('b',v.name?'v'+v.v+' ':label(v));if(v.name){nb.className='nm';nb.append(el('i',v.name))}s.append(nb,...(ok(v)?[Object.assign(el('small',kind(i)),{className:'k'}),...(i===V.length-1?[el('small',t('newest'))]:[])]:[el('small',t('gone'))]));li.append(s);li.classList.toggle('big',isBig(i));li.insertAdjacentHTML('beforeend',CHECK);if(ok(v))li.onclick=()=>choose(i);else li.setAttribute('aria-disabled','true');return li}));
  for(const b of $('sLang').children)b.setAttribute('aria-pressed',b.dataset.v===lang);$('sFull').setAttribute('aria-checked',full);$('sFull').textContent=full?t('on'):t('off');$('fsRow').hidden=!FS||APP();$('howRow').hidden=FS||APP();$('bFull').hidden=APP();fsText();helpText();notes();$('go').textContent=t(v&&info(v)?'cont':'play');if(v&&info(v))$('pSub').textContent+=' · '+money(info(v));goOn();$('sSnd').setAttribute('aria-checked',snd());$('sSnd').textContent=snd()?t('on'):t('off');$('svT').textContent=t('save');design();$('bMove').hidden=!(v&&ok(v)&&older(at).length)}
 const fsText=()=>{const s=t(document.fullscreenElement?'fullOff':'full');$('bFull').lastElementChild.textContent=s};
