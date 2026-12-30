@@ -23,5 +23,6 @@
   {"v": "3.9", "was": "4.0", "date": "2026-12-29", "file": "games/v3.9.html", "de": "Neues Hauptmenü, großer Shop und viele neue Jobs", "en": "New main menu, big shop and lots of new jobs", "big": true},
   {"v": "1.0.0", "was": "4.0", "date": "2026-12-30", "file": "games/v1.0.0.html", "de": "Echte Stürze, nasse Straßen, Pakete und mehr Tempo-Gefühl", "en": "Real crashes, wet roads, packages and a sense of speed", "big": true, "full": true},
   {"v": "1.0.1", "date": "2026-12-30", "file": "games/v1.0.1.html", "de": "Weniger Ruckeln, klassisches Design und Shop im Menü", "en": "Less stutter, the classic design and a shop button", "big": false},
-  {"v": "1.0.2", "date": "2026-12-30", "file": "games/v1.0.2.html", "de": "Bikes und Scooter kommen im Karton, neuer Style-Knopf", "en": "Bikes and scooters come in a box, new style button", "big": false}
+  {"v": "1.0.2", "date": "2026-12-30", "file": "games/v1.0.2.html", "de": "Bikes und Scooter kommen im Karton, neuer Style-Knopf", "en": "Bikes and scooters come in a box, new style button", "big": false},
+  {"v": "1.0.3", "date": "2026-12-30", "file": "games/v1.0.3.html", "de": "Eigener Hintergrund, neuer Prüfstand und Dualmotoren", "en": "Custom backgrounds, a new dyno and dual motors", "big": false}
 ]
