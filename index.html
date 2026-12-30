@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="e3c490e245">
+<meta name="build" content="1cd3c40d6b">
 <title>FRONTLESS</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1c2127"><meta property="og:type" content="website"><meta property="og:url" content="https://frontless-beta.github.io/"><meta property="og:title" content="FRONTLESS"><meta property="og:description" content="Wheelies and stunts in your browser. Pick a version and play."><meta property="og:image" content="https://frontless-beta.github.io/assets/share2.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.webp"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FRONTLESS"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,6 +25,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1,p,ul{margin:0;padding:0}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--accent-ink)}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
+/* Doppeltippen soll nicht zoomen */
+html{touch-action:manipulation}
 /* Der Launcher füllt immer das ganze Fenster. Auf großen Bildschirmen wächst alles mit (--z kommt aus dem Skript) */
 #app{position:fixed;inset:0;width:100%;height:100%;zoom:var(--z,1);display:grid;grid-template-columns:212px minmax(0,1fr);background:var(--road) var(--asphalt);background-size:160px;overflow:hidden}
 #side{position:relative;display:flex;flex-direction:column;gap:7px;padding:max(16px,var(--st)) 20px 16px max(12px,var(--sl))}
@@ -253,8 +255,14 @@ const edge=d=>{const e=d.createElement('div');e.style.cssText='position:fixed;vi
 const fit=()=>{if(!cur)return;let a=[0,0];try{const o=edge(document),i=edge($('fr').contentDocument);if(!i[0]&&!i[1])a=o}catch(e){}$('fr').style.left=a[0]+'px';$('fr').style.width=`calc(100% - ${a[0]+a[1]}px)`};addEventListener('resize',()=>{fit();setTimeout(fit,400)});
 // iPhone vom Home-Bildschirm: Nach dem Drehen ist die Seite um die Höhe der Statusleiste zu niedrig. Unten bleibt ein leerer Streifen und die Knöpfe im Spiel rutschen. Dann gilt die echte Bildschirmhöhe.
 // Startet die App schon quer, macht das iPhone die Seite dadurch selbst wieder hoch genug. Deshalb bleibt es an, bis das Handy hochkant ist. Sonst geht es endlos an und aus und alles flackert
+// Das iPhone behält beim Drehen oder nach einem App-Wechsel manchmal den Zoom vom Hochformat (etwa 2,2-fach). Dann den erlaubten Zoom kurz auf 0,99 stellen:
+// So muss der Browser ihn neu ausrechnen. In der App vom Home-Bildschirm und im Spiel immer, im normalen Browser nur kurz nach dem Drehen, damit absichtliches Zoomen geht.
+// Höchstens 8 Versuche in 10 Sekunden, damit nie etwas flackert
+let zEnd=0,zT=[];const VM=document.querySelector('meta[name=viewport]'),VC='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover',unzoom=()=>{const v=window.visualViewport;if(!touch||!v||!(v.scale>1.02))return;if(!navigator.standalone&&$('game').hidden&&Date.now()>zEnd)return;
+const n=Date.now();zT=zT.filter(x=>n-x<10000);if(zT.length>7)return;zT.push(n);VM.content=VC.replace(/scale=1/g,'scale=.99');setTimeout(()=>{VM.content=VC;scrollTo(0,0)},80)};
+if(navigator.standalone)document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 let hold=false;const tall=()=>{const W=innerWidth,H=innerHeight,S=Math.min(screen.width,screen.height),q=hold=!!(IOS&&navigator.standalone&&W>H&&S-H<=90&&(hold||S>H+1));root.classList.toggle('tall',q);if(q)root.style.setProperty('--vh',S+'px');if(IOS&&navigator.standalone&&(scrollX||scrollY))scrollTo(0,0)},
-nach=()=>{for(const ms of[0,120,400,900,1800])setTimeout(()=>{tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(tall,80));addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});tall();nach();
+nach=()=>{zEnd=Date.now()+6000;for(const ms of[0,120,400,900,1800,3200])setTimeout(()=>{unzoom();tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{setTimeout(tall,80);setTimeout(unzoom,250)});addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});tall();nach();
 // Große Bildschirme: Schrift, Knöpfe und Bilder wachsen mit dem Fenster. Handys bleiben bei 1
 const grow=()=>{const w=innerWidth,h=innerHeight,z=w>880&&h>520?Math.max(1,Math.min(3,w/1040,h/600)):1;root.style.setProperty('--z',z.toFixed(3))};grow();addEventListener('resize',grow);
 // Fehler melden: Das Fenster im Spiel (ab v3.0) bekommt hier den Knopf „Senden“. assets/bug.js verschlüsselt den Bericht und legt ihn ab, der GitHub-Job bugs.yml postet ihn ein paar Minuten später im Discord für die Rolle „Ingame Bug Reports“.
