@@ -33,5 +33,6 @@
   {"v": "1.3.0", "n": "1.3.6", "date": "2026-12-31", "file": "games/v1.3.0.html", "de": "Rekord-Linie, Freunde herausfordern, perfekte Landung", "en": "Record line, challenge friends, perfect landing", "big": true},
   {"v": "1.3.1", "n": "1.3.7", "date": "2026-12-31", "file": "games/v1.3.1.html", "de": "Polizei-Flucht, Lackierung BadRull, Rekord je Fahrzeug", "en": "Police chase, BadRull livery, record per vehicle", "big": false},
   {"v": "1.3.8", "date": "2026-12-31", "file": "games/v1.3.8.html", "de": "Polizeimotorräder ganz nah, Hubschrauber mit Suchlicht", "en": "Police motorcycles up close, helicopter with searchlight", "big": false},
-  {"v": "1.3.9", "date": "2026-12-31", "file": "games/v1.3.9.html", "de": "Blitzer, Polizei richtig abhängen, trägerer Hubschrauber", "en": "Speed cameras, really lose the police, slower helicopter", "big": false}
+  {"v": "1.3.9", "date": "2026-12-31", "file": "games/v1.3.9.html", "de": "Blitzer, Polizei richtig abhängen, trägerer Hubschrauber", "en": "Speed cameras, really lose the police, slower helicopter", "big": false},
+  {"v": "1.4.9", "date": "2026-12-31", "file": "games/v1.4.9.html", "de": "Polizei-Flucht mit Stufen, echte Tempos, 9 Stunt-Plätze", "en": "Police chase levels, real speeds, 9 stunt slots", "big": true}
 ]
