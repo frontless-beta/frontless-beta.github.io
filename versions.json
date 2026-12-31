@@ -38,5 +38,6 @@
   {"v": "1.4.10", "date": "2026-12-31", "file": "games/v1.4.10.html", "de": "Polizist auf dem E-Bike, lose Erde, echtere Sprünge", "en": "Police officer on an e-bike, loose dirt, better jumps", "big": false},
   {"v": "1.4.11", "date": "2026-12-31", "file": "games/v1.4.11.html", "de": "Läuft flüssiger, sieht genauso aus", "en": "Runs smoother, looks exactly the same", "big": false},
   {"v": "1.5.11", "date": "2026-12-31", "file": "games/v1.5.11.html", "de": "Death Wobble und Lenkungsdämpfer", "en": "Death wobble and steering damper", "big": true},
-  {"v": "1.5.12", "date": "2026-12-31", "file": "games/v1.5.12.html", "de": "Gabel, Schneemobil, Death Wobble, mehr Kraft fürs Kit", "en": "Fork, snowmobile, death wobble, more power for the kit", "big": false}
+  {"v": "1.5.12", "date": "2026-12-31", "file": "games/v1.5.12.html", "de": "Gabel, Schneemobil, Death Wobble, mehr Kraft fürs Kit", "en": "Fork, snowmobile, death wobble, more power for the kit", "big": false},
+  {"v": "1.6.13", "date": "2026-12-31", "file": "games/v1.6.13.html", "de": "Strand neu gemalt, Nagelsperren, echte Stürze", "en": "New beach look, spike strips, realistic crashes", "big": true}
 ]
