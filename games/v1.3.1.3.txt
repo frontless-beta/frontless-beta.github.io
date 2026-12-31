@@ -1,4 +1,5 @@
-wet)]},
+etall auf dem Boden dieser Map
+  mus(){const P=World.P;return World.tod==='moon'?[.60,.42]:P.snow?[.20,.13]:P.dirt?[.82,.60]:P.squeal?[.44,.27]:[.64*(1-.30*Wx.wet),.38*(1-.22*Wx.wet)]},
   crash(s,why,hit){
     if(s.crashed)return;
     const d=s.def,o=Kid.pose(d,s.lean,s.crouch,RiderIK.make(),s.tk,s.th),f=Kid.k,P={},back=s.th>.55,over=s.th<-.35,sc=isScooter(d),D3=(a,b,w)=>sqrt(max(0,a*a+b*b-2*a*b*cos(w/DEG)));
