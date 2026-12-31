@@ -26,5 +26,6 @@
   {"v": "1.0.2", "date": "2026-12-30", "file": "games/v1.0.2.html", "de": "Bikes und Scooter kommen im Karton, neuer Style-Knopf", "en": "Bikes and scooters come in a box, new style button", "big": false},
   {"v": "1.0.3", "date": "2026-12-30", "file": "games/v1.0.3.html", "de": "Eigener Hintergrund, neuer Prüfstand und Dualmotoren", "en": "Custom backgrounds, a new dyno and dual motors", "big": false},
   {"v": "1.1.0", "date": "2026-12-30", "file": "games/v1.1.0.html", "de": "Fünf neue Fahrzeuge, zwei davon exklusiv", "en": "Five new vehicles, two of them exclusive", "big": true},
-  {"v": "1.1.1", "date": "2026-12-30", "file": "games/v1.1.1.html", "de": "Neuer Simson-Sound und Fehler behoben", "en": "New Simson sound and bug fixes", "big": false}
+  {"v": "1.1.1", "date": "2026-12-30", "file": "games/v1.1.1.html", "de": "Neuer Simson-Sound und Fehler behoben", "en": "New Simson sound and bug fixes", "big": false},
+  {"v": "1.2.0", "date": "2026-12-31", "file": "games/v1.2.0.html", "de": "Neue Maps Neon City und Brazil Streets, Helme, Rakete", "en": "New maps Neon City and Brazil Streets, helmets, rocket", "big": true}
 ]
