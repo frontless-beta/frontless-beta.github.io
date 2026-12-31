@@ -25,11 +25,11 @@
   {"v": "1.0.1", "date": "2026-12-30", "file": "games/v1.0.1.html", "de": "Weniger Ruckeln, klassisches Design und Shop im Menü", "en": "Less stutter, the classic design and a shop button", "big": false},
   {"v": "1.0.2", "date": "2026-12-30", "file": "games/v1.0.2.html", "de": "Bikes und Scooter kommen im Karton, neuer Style-Knopf", "en": "Bikes and scooters come in a box, new style button", "big": false},
   {"v": "1.0.3", "date": "2026-12-30", "file": "games/v1.0.3.html", "de": "Eigener Hintergrund, neuer Prüfstand und Dualmotoren", "en": "Custom backgrounds, a new dyno and dual motors", "big": false},
-  {"v": "1.1.0", "date": "2026-12-30", "file": "games/v1.1.0.html", "de": "Fünf neue Fahrzeuge, zwei davon exklusiv", "en": "Five new vehicles, two of them exclusive", "big": true},
-  {"v": "1.1.1", "date": "2026-12-30", "file": "games/v1.1.1.html", "de": "Neuer Simson-Sound und Fehler behoben", "en": "New Simson sound and bug fixes", "big": false},
-  {"v": "1.2.0", "date": "2026-12-31", "file": "games/v1.2.0.html", "de": "Neue Maps Neon City und Brazil Streets, Helme, Rakete", "en": "New maps Neon City and Brazil Streets, helmets, rocket", "big": true},
-  {"v": "1.2.1", "date": "2026-12-31", "file": "games/v1.2.1.html", "de": "Bremsen im Wheelie holt dich leichter runter", "en": "Braking in a wheelie brings you down more easily", "big": false},
-  {"v": "1.2.2", "date": "2026-12-31", "file": "games/v1.2.2.html", "de": "Bremse im Wheelie etwas sanfter, Combo-Fehler behoben", "en": "Softer brake in wheelies, combo bug fixed", "big": false},
-  {"v": "1.3.0", "date": "2026-12-31", "file": "games/v1.3.0.html", "de": "Rekord-Linie, Freunde herausfordern, perfekte Landung", "en": "Record line, challenge friends, perfect landing", "big": true},
-  {"v": "1.3.1", "date": "2026-12-31", "file": "games/v1.3.1.html", "de": "Polizei-Flucht, Lackierung BadRull, Rekord je Fahrzeug", "en": "Police chase, BadRull livery, record per vehicle", "big": false}
+  {"v": "1.1.0", "n": "1.1.3", "date": "2026-12-30", "file": "games/v1.1.0.html", "de": "Fünf neue Fahrzeuge, zwei davon exklusiv", "en": "Five new vehicles, two of them exclusive", "big": true},
+  {"v": "1.1.1", "n": "1.1.4", "date": "2026-12-30", "file": "games/v1.1.1.html", "de": "Neuer Simson-Sound und Fehler behoben", "en": "New Simson sound and bug fixes", "big": false},
+  {"v": "1.2.0", "n": "1.2.4", "date": "2026-12-31", "file": "games/v1.2.0.html", "de": "Neue Maps Neon City und Brazil Streets, Helme, Rakete", "en": "New maps Neon City and Brazil Streets, helmets, rocket", "big": true},
+  {"v": "1.2.1", "n": "1.2.5", "date": "2026-12-31", "file": "games/v1.2.1.html", "de": "Bremsen im Wheelie holt dich leichter runter", "en": "Braking in a wheelie brings you down more easily", "big": false},
+  {"v": "1.2.2", "n": "1.2.6", "date": "2026-12-31", "file": "games/v1.2.2.html", "de": "Bremse im Wheelie etwas sanfter, Combo-Fehler behoben", "en": "Softer brake in wheelies, combo bug fixed", "big": false},
+  {"v": "1.3.0", "n": "1.3.6", "date": "2026-12-31", "file": "games/v1.3.0.html", "de": "Rekord-Linie, Freunde herausfordern, perfekte Landung", "en": "Record line, challenge friends, perfect landing", "big": true},
+  {"v": "1.3.1", "n": "1.3.7", "date": "2026-12-31", "file": "games/v1.3.1.html", "de": "Polizei-Flucht, Lackierung BadRull, Rekord je Fahrzeug", "en": "Police chase, BadRull livery, record per vehicle", "big": false}
 ]

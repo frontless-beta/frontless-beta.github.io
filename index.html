@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="d8f177fad2">
+<meta name="build" content="3e1204c511">
 <title>FRONTLESS</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -201,7 +201,8 @@ const root=document.documentElement,FS=!!root.requestFullscreen,readLang=()=>get
 let before=false,lang=readLang(),V=[],at=0,done=false,failed=false,cur=null,touch=matchMedia('(pointer:coarse)').matches,full=get('fbeta.full')?get('fbeta.full')==='1':touch;
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,INAPP=/musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(UA),APP=()=>!!navigator.standalone||matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches&&!document.fullscreenElement;
 const t=k=>T[lang][k],el=(n,s)=>{const e=document.createElement(n);if(s!=null)e.textContent=s;return e};
-const label=v=>'v'+v.v+(v.name?' '+v.name:''),ok=v=>v&&typeof v.file==='string'&&/^games\/[\w.-]+\.html$/.test(v.file),sub=i=>i===V.length-1&&!isFull(V[i])?t('newest'):kind(i);
+// „n“ ist die gezeigte Nummer, wenn sie anders ist als die innere „v“. An „v“ hängen Spielstände, Dateien und Patch Notes, deshalb bleibt „v“ immer gleich
+ const num=v=>v.n||v.v,label=v=>'v'+num(v)+(v.name?' '+v.name:''),ok=v=>v&&typeof v.file==='string'&&/^games\/[\w.-]+\.html$/.test(v.file),sub=i=>i===V.length-1&&!isFull(V[i])?t('newest'):kind(i);
 // Art des Updates: "big": true oder false in versions.json gilt immer. Ohne Angabe ist v2.0 die Vollversion und die erste Version nach v2.2 das große Update
 const isBig=i=>{const v=V[i];return !!v&&ok(v)&&(v.big!=null?!!v.big:/^\d+\.\d+\.0$/.test(v.v)||!!V[i-1]&&V[i-1].v==='2.2')},isMaj=v=>!!v&&(!!v.major||v.v==='2.0'||/^\d+\.0\.0$/.test(v.v)),isFull=v=>!!v&&(v.v==='1.0.0'||!!v.full),kind=i=>t(isFull(V[i])?'first':isMaj(V[i])?'major':isBig(i)?'big':'small');
 // Der Text unter dem Band ist immer kurz. Ein zu langer endet am letzten Satzzeichen vor 60 Zeichen
@@ -211,7 +212,7 @@ const CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
 
 function text(){root.lang=lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-l]')){e.setAttribute('aria-label',t(e.dataset.l));e.title=t(e.dataset.l)}
  const v=V[at];$('go').disabled=$('pick').disabled=!v;$('pName').textContent=v?label(v):done?t('choose'):'…';$('pSub').textContent=v?sub(at):'';const big=isBig(at);$('pick').classList.toggle('big',big);$('mid').classList.toggle('big',big);$('up').hidden=!v;$('up').firstChild.textContent=v?t(isFull(v)?'first':big?'big':isMaj(v)?'major':'tuned'):'';$('news').textContent=v?short(v[lang]||''):failed?t('err'):done?t('none'):'';
- $('list').setAttribute('aria-label',t('choose'));$('list').style.setProperty('--r',Math.ceil(V.length/2));$('list').classList.toggle('two',V.length>8);$('list').replaceChildren(...V.map((v,i)=>{const li=el('li'),s=el('span');li.id='o'+i;li.tabIndex=-1;li.setAttribute('role','option');li.setAttribute('aria-selected',i===at);const nb=el('b',v.name?'v'+v.v+' ':label(v));if(v.name){nb.className='nm';nb.append(el('i',v.name))}s.append(nb,...(ok(v)?[Object.assign(el('small',kind(i)),{className:'k'}),...(i===V.length-1?[el('small',t('newest'))]:[])]:[el('small',t('gone'))]));li.append(s);li.classList.toggle('big',isBig(i));li.insertAdjacentHTML('beforeend',CHECK);if(ok(v))li.onclick=()=>choose(i);else li.setAttribute('aria-disabled','true');return li}));
+ $('list').setAttribute('aria-label',t('choose'));$('list').style.setProperty('--r',Math.ceil(V.length/2));$('list').classList.toggle('two',V.length>8);$('list').replaceChildren(...V.map((v,i)=>{const li=el('li'),s=el('span');li.id='o'+i;li.tabIndex=-1;li.setAttribute('role','option');li.setAttribute('aria-selected',i===at);const nb=el('b',v.name?'v'+num(v)+' ':label(v));if(v.name){nb.className='nm';nb.append(el('i',v.name))}s.append(nb,...(ok(v)?[Object.assign(el('small',kind(i)),{className:'k'}),...(i===V.length-1?[el('small',t('newest'))]:[])]:[el('small',t('gone'))]));li.append(s);li.classList.toggle('big',isBig(i));li.insertAdjacentHTML('beforeend',CHECK);if(ok(v))li.onclick=()=>choose(i);else li.setAttribute('aria-disabled','true');return li}));
  for(const b of $('sLang').children)b.setAttribute('aria-pressed',b.dataset.v===lang);$('sFull').setAttribute('aria-checked',full);$('sFull').textContent=full?t('on'):t('off');$('fsRow').hidden=!FS||APP();$('howRow').hidden=FS||APP();$('bFull').hidden=APP();fsText();helpText();notes();$('go').textContent=t(v&&info(v)?'cont':'play');if(v&&info(v))$('pSub').textContent+=' · '+money(info(v));goOn();$('sSnd').setAttribute('aria-checked',snd());$('sSnd').textContent=snd()?t('on'):t('off');$('svT').textContent=t('save');design();dcText();$('bMove').hidden=!(v&&ok(v)&&older(at).length)}
 const fsText=()=>{const s=t(document.fullscreenElement?'fullOff':'full');$('bFull').lastElementChild.textContent=s};
 const SHARE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-3.500L16 7M7 10.500H5.500v10h13v-10H17"/></svg>',PLUS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M12 8.500v7M8.500 12h7"/></svg>';
@@ -308,7 +309,7 @@ let gas=null;const loadGas=()=>gas=gas||fetch('assets/gas.mp3').then(r=>r.ok?r.a
 const rev=()=>{if(!snd())return;try{const A=new(window.AudioContext||window.webkitAudioContext)();A.resume&&A.resume();loadGas().then(b=>{if(!b)return A.close();A.decodeAudioData(b.slice(0),d=>{const s=A.createBufferSource(),v=A.createGain();v.gain.value=.6;s.buffer=d;s.connect(v);v.connect(A.destination);s.onended=()=>A.close();s.start()},()=>A.close())})}catch(e){}};
 $('sSnd').onclick=()=>{put('fbeta.snd',snd()?'0':'1');text();rev()};
 // Fehler melden auf der Website: gleicher Weg wie im Spiel, Kategorie „Website“, dazu die gewählte Version
-{const D=$('rp'),X=$('rT'),G=$('rGo');let busy=false,last='';const say=k=>{$('rS').textContent=k?t(k):'';$('rS').hidden=!k},idle=()=>{busy=false;G.disabled=false;G.textContent=t('send')},ver=()=>V[at]?V[at].v:'';
+{const D=$('rp'),X=$('rT'),G=$('rGo');let busy=false,last='';const say=k=>{$('rS').textContent=k?t(k):'';$('rS').hidden=!k},idle=()=>{busy=false;G.disabled=false;G.textContent=t('send')},ver=()=>V[at]?num(V[at]):'';
 for(const b of document.querySelectorAll('[data-bug]'))b.onclick=()=>{if(!busy){idle();say()}$('rA').textContent=t('bugA').replace('{v}',ver()?'v'+ver():'Version');D.showModal();if(!touch)X.focus()};
 $('rX').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};X.oninput=()=>{if(!busy){idle();say()}};
 G.onclick=async()=>{if(busy)return;const what=X.value.trim();if(what.length<3){say('bugE');X.focus();return}if(what===last){say('bugD');return}
