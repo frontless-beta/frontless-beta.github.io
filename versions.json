@@ -28,5 +28,6 @@
   {"v": "1.1.0", "date": "2026-12-30", "file": "games/v1.1.0.html", "de": "Fünf neue Fahrzeuge, zwei davon exklusiv", "en": "Five new vehicles, two of them exclusive", "big": true},
   {"v": "1.1.1", "date": "2026-12-30", "file": "games/v1.1.1.html", "de": "Neuer Simson-Sound und Fehler behoben", "en": "New Simson sound and bug fixes", "big": false},
   {"v": "1.2.0", "date": "2026-12-31", "file": "games/v1.2.0.html", "de": "Neue Maps Neon City und Brazil Streets, Helme, Rakete", "en": "New maps Neon City and Brazil Streets, helmets, rocket", "big": true},
-  {"v": "1.2.1", "date": "2026-12-31", "file": "games/v1.2.1.html", "de": "Bremsen im Wheelie holt dich leichter runter", "en": "Braking in a wheelie brings you down more easily", "big": false}
+  {"v": "1.2.1", "date": "2026-12-31", "file": "games/v1.2.1.html", "de": "Bremsen im Wheelie holt dich leichter runter", "en": "Braking in a wheelie brings you down more easily", "big": false},
+  {"v": "1.2.2", "date": "2026-12-31", "file": "games/v1.2.2.html", "de": "Bremse im Wheelie etwas sanfter, Combo-Fehler behoben", "en": "Softer brake in wheelies, combo bug fixed", "big": false}
 ]
