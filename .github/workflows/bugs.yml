@@ -49,6 +49,7 @@ jobs:
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           THREAD: '1587613930593714370'
+          ROLE: '1587607333125496892'
         run: |
           cat > bugs.mjs <<'JS'
           import crypto from 'node:crypto';
@@ -105,10 +106,11 @@ jobs:
             };
           };
           const wait = ms => new Promise(r => setTimeout(r, ms));
+          // Über jedem Bericht steht die Rolle „ingame bug reports“. Pingen darf nur der erste eines Durchgangs, sonst käme bei vielen Berichten auf einmal ein Ping nach dem anderen
           // true = angekommen, false = Discord will genau diesen Bericht nicht, null = später nochmal
-          const post = async em => {
+          const post = async (em, ping) => {
             for (let i = 0; i < 4; i++) {
-              let r; try { r = await fetch(`${HOOK}?wait=true&thread_id=${E.THREAD}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ embeds: [em], allowed_mentions: { parse: [] } }), signal: AbortSignal.timeout(15000) }) } catch { await wait(3000); continue }
+              let r; try { r = await fetch(`${HOOK}?wait=true&thread_id=${E.THREAD}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `<@&${E.ROLE}>`, embeds: [em], allowed_mentions: ping ? { roles: [E.ROLE] } : { parse: [] } }), signal: AbortSignal.timeout(15000) }) } catch { await wait(3000); continue }
               if (r.ok) return true;
               const j = await r.json().catch(() => ({}));
               if (r.status === 429) await wait((j.retry_after || 2) * 1000 + 500);
@@ -117,10 +119,10 @@ jobs:
             }
             return null;
           };
-          let sent = 0, changed = false;
+          let sent = 0, changed = false, pinged = false;
           for (const [h, e] of [...fresh].sort((a, b) => a[1].created_at - b[1].created_at)) {
             let em = null; try { em = embed(open(e.content), e.created_at) } catch {}
-            if (em) { if (sent >= MAX) break; if (await post(em) === null) break; sent++; await wait(700) }
+            if (em) { if (sent >= MAX) break; const ok = await post(em, !pinged); if (ok === null) break; pinged ||= ok; sent++; await wait(700) }
             seen.push([h, e.created_at]); changed = true;
           }
           console.log('New', fresh.size, 'posted', sent);
