@@ -9,9 +9,9 @@ if(ID==='0.7'||ID==='0.8')try{const o=localStorage.getItem(KEY);if(o!==null&&loc
 try{for(const f of['getItem','setItem','removeItem']){const org=Storage.prototype[f];Storage.prototype[f]=function(k,...a){k=String(k);return org.call(this,k.startsWith('wheelieBridge')?k+'@'+ID:k,...a)}}}catch(e){}
 // Meldung „in einem anderen Tab offen“ nur für dieselbe Version
 const guard=()=>addEventListener('storage',e=>{if(e.key===OWN){e.stopImmediatePropagation();dispatchEvent(new StorageEvent('storage',{key:KEY,oldValue:e.oldValue,newValue:e.newValue}))}else if(e.key===KEY&&e.isTrusted)e.stopImmediatePropagation()});
-(async()=>{const N=3,S=10537750,m=document.getElementById('m');let de=false,n=0;try{de=localStorage.getItem('frontless.lang')==='de'}catch(e){}
+(async()=>{const N=3,S=10523510,m=document.getElementById('m');let de=false,n=0;try{de=localStorage.getItem('frontless.lang')==='de'}catch(e){}
 const show=()=>{const p=Math.min(100,Math.round(n/S*100));m.textContent=(de?'v1.7.16 lädt… ':'Loading v1.7.16… ')+p+' %';document.getElementById('f').style.width=p+'%'};show();
-try{const p=await Promise.all(Array.from({length:N},async(_,i)=>{const r=await fetch('v1.7.16.'+(i+1)+'.txt?9bba9fa9');if(!r.ok)throw 0;const R=r.body.getReader(),c=[];for(;;){const x=await R.read();if(x.done)break;c.push(x.value);n+=x.value.length;show()}return c}));
+try{const p=await Promise.all(Array.from({length:N},async(_,i)=>{const r=await fetch('v1.7.16.'+(i+1)+'.txt?d93f4639');if(!r.ok)throw 0;const R=r.body.getReader(),c=[];for(;;){const x=await R.read();if(x.done)break;c.push(x.value);n+=x.value.length;show()}return c}));
 const h=await new Blob(p.flat()).text();document.open();guard();document.write(h);document.close()}
 catch(e){document.getElementById('b').remove();m.textContent=de?'Das Spiel wurde nicht geladen. Prüf deine Verbindung und öffne die Version neu.':'The game did not load. Check your connection and open this version again.'}})();
 </script></body></html>
