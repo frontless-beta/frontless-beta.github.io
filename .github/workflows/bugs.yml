@@ -1,6 +1,7 @@
-# Holt die Fehlerberichte aus dem Spiel ab und postet sie im Discord (Thread „ingame-bug-reports“ in #versions).
+# Holt die Fehlerberichte aus dem Spiel ab und postet sie im Discord in #ingame-bug-reports.
 # Der Knopf „Senden“ im Spiel legt sie verschlüsselt in offene Postfächer (assets/bug.js), dieser Job schaut alle paar Minuten nach.
-# Er nutzt dieselbe geheime Webhook-Adresse wie discord.yml (DISCORD_WEBHOOK).
+# Dafür hat der Kanal eine eigene geheime Webhook-Adresse (BUG_WEBHOOK). Fehlt sie oder gibt es sie nicht mehr, landen die Berichte wie früher im Thread „ingame-bug-reports“ in #versions.
+# DISCORD_WEBHOOK wird weiter gebraucht: Daraus entsteht der Schlüssel, mit dem die Berichte lesbar werden.
 #
 # Takt: GitHub startet Zeitpläne (schedule) in neuen Projekten oft erst nach Stunden. Deshalb startet sich der Job selbst wieder:
 # „next“ wartet in der Umgebung „pause“ (Settings > Environments, Wait timer 5 Minuten, kostet keine Rechenzeit) und ruft dann diesen Job neu auf.
@@ -48,6 +49,7 @@ jobs:
         id: run
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          BUG_WEBHOOK: ${{ secrets.BUG_WEBHOOK }}
           THREAD: '1587613930593714370'
           ROLE: '1587607333125496892'
         run: |
@@ -58,6 +60,10 @@ jobs:
           const RELAYS = (E.RELAYS || 'wss://nos.lol wss://relay.primal.net wss://relay.nostr.net wss://relay.snort.social').split(' ');
           const HOOK = (E.WEBHOOK || '').trim();
           if (!HOOK) { console.log('Secret DISCORD_WEBHOOK is missing'); process.exit(1) }
+
+          const BUG = (E.BUG_WEBHOOK || '').trim(), OLD = `${HOOK}?wait=true&thread_id=${E.THREAD}`;
+          let url = /^https?:\/\/\S+\/webhooks\/\d+\/[\w-]+$/.test(BUG) ? BUG + '?wait=true' : OLD;
+          console.log(url === OLD ? 'Posting to the old thread' : 'Posting to the bug report channel');
 
           // Der Schlüssel entsteht aus dem Secret, es gibt kein zweites Geheimnis. PUBLIC KEY darf jeder sehen und steht in assets/bug.js.
           // Ändert sich das Secret, ändert sich auch der Schlüssel: dann den neuen PUBLIC KEY aus dem Protokoll in assets/bug.js eintragen
@@ -110,11 +116,12 @@ jobs:
           // true = angekommen, false = Discord will genau diesen Bericht nicht, null = später nochmal
           const post = async (em, ping) => {
             for (let i = 0; i < 4; i++) {
-              let r; try { r = await fetch(`${HOOK}?wait=true&thread_id=${E.THREAD}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `<@&${E.ROLE}>`, embeds: [em], allowed_mentions: ping ? { roles: [E.ROLE] } : { parse: [] } }), signal: AbortSignal.timeout(15000) }) } catch { await wait(3000); continue }
+              let r; try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `<@&${E.ROLE}>`, embeds: [em], allowed_mentions: ping ? { roles: [E.ROLE] } : { parse: [] } }), signal: AbortSignal.timeout(15000) }) } catch { await wait(3000); continue }
               if (r.ok) return true;
               const j = await r.json().catch(() => ({}));
               if (r.status === 429) await wait((j.retry_after || 2) * 1000 + 500);
               else if (r.status >= 500) await wait(3000);
+              else if ((r.status === 401 || r.status === 404) && url !== OLD) { console.log('BUG_WEBHOOK does not work', r.status); url = OLD }
               else { console.log('Discord said', r.status, j.code, String(j.message).slice(0, 100)); return r.status === 400 && j.code === 50035 ? false : null }
             }
             return null;

@@ -149,7 +149,7 @@ jobs:
                       em['title'] = f'FRONTLESS v{n}'
                       em['url'] = SITE + '/'
                       em['description'] = f"**{kind}** · {v.get('en', '')}\n\n{text}".strip()
-                      em['thumbnail'] = {'url': SITE + '/assets/icon-512.png'}
+                      em['thumbnail'] = {'url': SITE + '/assets/icon-512.png?2'}
                   if i == len(parts) - 1:
                       em['description'] += f'\n\n**[▶ Play v{n}]({SITE}/)**'
                   body = {'embeds': [em], 'allowed_mentions': {'parse': []}}
