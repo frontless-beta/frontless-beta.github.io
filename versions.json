@@ -40,5 +40,6 @@
   {"v": "1.5.11", "date": "2026-12-31", "file": "games/v1.5.11.html", "de": "Death Wobble und Lenkungsdämpfer", "en": "Death wobble and steering damper", "big": true},
   {"v": "1.5.12", "date": "2026-12-31", "file": "games/v1.5.12.html", "de": "Gabel, Schneemobil, Death Wobble, mehr Kraft fürs Kit", "en": "Fork, snowmobile, death wobble, more power for the kit", "big": false},
   {"v": "1.6.13", "date": "2026-12-31", "file": "games/v1.6.13.html", "de": "Strand neu gemalt, Nagelsperren, echte Stürze", "en": "New beach look, spike strips, realistic crashes", "big": true},
-  {"v": "1.6.14", "date": "2026-12-31", "file": "games/v1.6.14.html", "de": "Death Wobble: Warnschild und Übung im Tutorial", "en": "Death wobble: warning sign and tutorial exercise", "big": false}
+  {"v": "1.6.14", "date": "2026-12-31", "file": "games/v1.6.14.html", "de": "Death Wobble: Warnschild und Übung im Tutorial", "en": "Death wobble: warning sign and tutorial exercise", "big": false},
+  {"v": "1.6.15", "date": "2026-12-31", "file": "games/v1.6.15.html", "de": "Polizei nie mehr unsichtbar, Sperren mit Pfeil", "en": "Police never invisible again, roadblock arrows", "big": false}
 ]
