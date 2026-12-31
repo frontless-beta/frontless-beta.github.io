@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="3e7beb183a">
+<meta name="build" content="d8f177fad2">
 <title>FRONTLESS</title>
 <meta name="description" content="Launcher for FRONTLESS, the wheelie and stunt game with motorbikes, e-bikes and e-scooters. Pick a version and play it in your browser on PC or phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -25,6 +25,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1,p,ul{margin:0;padding:0}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--accent-ink)}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
+/* Am Handy lässt sich nur markieren, was zum Tippen oder Kopieren da ist */
+@media(pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}}
 /* Doppeltippen soll nicht zoomen */
 html{touch-action:manipulation}
 /* Der Launcher füllt immer das ganze Fenster. Auf großen Bildschirmen wächst alles mit (--z kommt aus dem Skript) */
@@ -270,6 +272,13 @@ const fit=()=>{if(!cur)return;let a=[0,0];try{const o=edge(document),i=edge($('f
 let zEnd=0,zT=[];const VM=document.querySelector('meta[name=viewport]'),VC='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover',unzoom=()=>{const v=window.visualViewport;if(!touch||!v||!(v.scale>1.02))return;if(!navigator.standalone&&$('game').hidden&&Date.now()>zEnd)return;
 const n=Date.now();zT=zT.filter(x=>n-x<10000);if(zT.length>7)return;zT.push(n);VM.content=VC.replace(/scale=1/g,'scale=.99');setTimeout(()=>{VM.content=VC;scrollTo(0,0)},80)};
 if(navigator.standalone)document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+// iPhone: Doppelt tippen und den Finger liegen lassen öffnet die Textlupe, auch wo man nichts markieren kann (WebKit-Fehler 296492). Dagegen hilft nur, die zweite Berührung abzufangen. Den Klick, der dabei wegfällt, holt touchend nach.
+// Dieselben Funktionen hängen an der Website und am Spiel im Rahmen. Doppeltes Anmelden schadet nicht, der Browser zählt sie nur einmal
+let lpTap=null,lpNow=null;const lpText=e=>{if(!e||!e.closest)return false;if(e.closest('input,textarea,select,[contenteditable]'))return true;const c=e.ownerDocument.defaultView.getComputedStyle(e),u=c.webkitUserSelect||c.userSelect;return u==='text'||u==='all'},
+lpStart=e=>{const q=e.changedTouches[0],n=performance.now();if(e.touches.length>1){lpNow=lpTap=null;return}lpNow={x:q.clientX,y:q.clientY,t:n,e:e.target,p:false};if(lpTap&&n-lpTap.t<450&&Math.hypot(q.clientX-lpTap.x,q.clientY-lpTap.y)<60&&e.cancelable&&!lpText(e.target)){e.preventDefault();lpNow.p=true}},
+lpEnd=e=>{const L=lpNow,q=e.changedTouches[0],n=performance.now();lpNow=null;if(!L)return;const still=Math.hypot(q.clientX-L.x,q.clientY-L.y)<12;lpTap=still&&n-L.t<350?{x:q.clientX,y:q.clientY,t:n}:null;
+ if(L.p&&still&&n-L.t<700)setTimeout(()=>{if(L.e.isConnected)L.e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:L.e.ownerDocument.defaultView,detail:1,clientX:q.clientX,clientY:q.clientY}))})},lpOff=()=>{lpNow=lpTap=null},
+noLupe=d=>{if(!IOS)return;d.addEventListener('touchstart',lpStart,{capture:true,passive:false});d.addEventListener('touchend',lpEnd,{capture:true,passive:true});d.addEventListener('touchcancel',lpOff,{capture:true,passive:true})};noLupe(document);
 let hold=false;const tall=()=>{const W=innerWidth,H=innerHeight,S=Math.min(screen.width,screen.height),q=hold=!!(IOS&&navigator.standalone&&W>H&&S-H<=90&&(hold||S>H+1));root.classList.toggle('tall',q);if(q)root.style.setProperty('--vh',S+'px');if(IOS&&navigator.standalone&&(scrollX||scrollY))scrollTo(0,0)},
 nach=()=>{zEnd=Date.now()+6000;for(const ms of[0,120,400,900,1800,3200])setTimeout(()=>{unzoom();tall();fit()},ms)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,nach);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nach()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{setTimeout(tall,80);setTimeout(unzoom,250)});addEventListener('scroll',()=>{if(root.classList.contains('tall')&&(scrollX||scrollY))scrollTo(0,0)},{passive:true});tall();nach();
 // Große Bildschirme: Schrift, Knöpfe und Bilder wachsen mit dem Fenster. Handys bleiben bei 1
@@ -364,7 +373,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)'),clip=$('clip'),high=mat
 function film(){const on=ready&&!cur&&!document.hidden&&!$('home').hidden&&!calm.matches&&FBT.t.c!==0;FW.on(ready&&!cur&&!document.hidden&&!$('home').hidden&&!calm.matches&&nyYear());if(!on){clip.pause();return}if(clip.dataset.r!==reel()){clip.dataset.r=reel();clip.poster=reel()+'.webp';clip.src=reel()+'.mp4'}if(clip.paused){const p=clip.play();if(p)p.catch(()=>{})}}
 document.addEventListener('visibilitychange',film);calm.addEventListener('change',film);high.addEventListener('change',()=>{clip.poster=reel()+'.webp';film()});setInterval(film,20000);addEventListener('pointerup',()=>film());if(!(navigator.connection&&navigator.connection.saveData)){const go=()=>{ready=true;film();if(snd())loadGas()};if(document.readyState==='complete')go();else addEventListener('load',go)}
 // Das Spiel geht am Handy selbst ins Vollbild. Damit das Vollbild beim Verlassen bleibt, geht stattdessen die ganze Seite ins Vollbild
-$('fr').onload=()=>{if(!cur)return;$('fr').style.visibility='';try{const d=$('fr').contentDocument,P=$('fr').contentWindow.Element.prototype;if(FS){P.requestFullscreen=()=>document.fullscreenElement?Promise.resolve():goFull();d.exitFullscreen=()=>document.fullscreenElement?document.exitFullscreen():Promise.resolve();Object.defineProperty(d,'fullscreenElement',{configurable:true,get:()=>document.fullscreenElement?d.documentElement:null})}}catch(e){}focusGame();fit();bugs();setTimeout(()=>{fit();bugs()},2500)};
+$('fr').onload=()=>{if(!cur)return;$('fr').style.visibility='';try{noLupe($('fr').contentDocument)}catch(e){}try{const d=$('fr').contentDocument,P=$('fr').contentWindow.Element.prototype;if(FS){P.requestFullscreen=()=>document.fullscreenElement?Promise.resolve():goFull();d.exitFullscreen=()=>document.fullscreenElement?document.exitFullscreen():Promise.resolve();Object.defineProperty(d,'fullscreenElement',{configurable:true,get:()=>document.fullscreenElement?d.documentElement:null})}}catch(e){}focusGame();fit();bugs();setTimeout(()=>{fit();bugs()},2500)};
 $('help').addEventListener('close',()=>{if(cur)focusGame()});
 // Zurück geht es über „Zur Website“ in den Spiel-Einstellungen oder mit der Zurück-Geste
 const leave=()=>{if(!cur)return;cur=null;if(!before)fsOff();$('game').hidden=true;$('app').inert=false;go2('about:blank');lang=readLang();text();film();$('go').focus()};
