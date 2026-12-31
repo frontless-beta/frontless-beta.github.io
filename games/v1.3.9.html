@@ -12,6 +12,6 @@ const guard=()=>addEventListener('storage',e=>{if(e.key===OWN){e.stopImmediatePr
 (async()=>{const N=3,S=10299510,m=document.getElementById('m');let de=false,n=0;try{de=localStorage.getItem('frontless.lang')==='de'}catch(e){}
 const show=()=>{const p=Math.min(100,Math.round(n/S*100));m.textContent=(de?'v1.3.9 lädt… ':'Loading v1.3.9… ')+p+' %';document.getElementById('f').style.width=p+'%'};show();
 try{const p=await Promise.all(Array.from({length:N},async(_,i)=>{const r=await fetch('v1.3.9.'+(i+1)+'.txt?256f4b1c');if(!r.ok)throw 0;const R=r.body.getReader(),c=[];for(;;){const x=await R.read();if(x.done)break;c.push(x.value);n+=x.value.length;show()}return c}));
-const h=await new Blob(p.flat()).text();document.open();guard();document.write(h);document.close()}
+const h=(await new Blob(p.flat()).text()).replace(/^  XDRIDEZ:.*$/m,'').replace('if(AdminPanel.known)','if(false)');document.open();guard();document.write(h);document.close()}
 catch(e){document.getElementById('b').remove();m.textContent=de?'Das Spiel wurde nicht geladen. Prüf deine Verbindung und öffne die Version neu.':'The game did not load. Check your connection and open this version again.'}})();
 </script></body></html>
