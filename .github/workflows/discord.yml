@@ -59,7 +59,7 @@ jobs:
           V = [v for v in json.load(open('versions.json', encoding='utf-8')) if v.get('file')]
           if E['MANUAL'] == 'true':
               want = E['WANT'].strip().lower().lstrip('v')
-              new = V if want == 'all' else [v for v in V if v['v'] == want] if want else V[-1:]
+              new = V if want == 'all' else [v for v in V if want in (v['v'], v.get('n'))] if want else V[-1:]
           else:
               old = old_versions()
               if old is None:
@@ -131,14 +131,16 @@ jobs:
           every = E['MANUAL'] == 'true' and E['WANT'].strip().lower() == 'all'
           ping = E['PING'] == 'true' and not every
           for v in new:
-              n = v['v']
-              # Ab 1.0.0 (erste Vollversion) drei Stellen: 1.0.1 = kleines Update, 1.1.0 = großes Update, 2.0.0 = neue Vollversion
-              new3 = n.count('.') == 2
-              major = v.get('major') or n.endswith('.0.0' if new3 else '.0')
-              big = v.get('big', new3 and n.endswith('.0'))
-              kind = 'First full version' if n == '1.0.0' or v.get('full') else 'Major version' if major else 'Big update' if big else 'Small update'
+              # „n“ ist die gezeigte Nummer, „v“ die innere für Dateien und Patch Notes
+              k = v['v']
+              n = v.get('n', k)
+              # Ab 1.0.0 (erste Vollversion) drei Stellen, keine wird zurückgesetzt: 1.3.7 -> klein 1.3.8, groß 1.4.7. Was groß ist, sagt „big“
+              new3 = k.count('.') == 2
+              major = v.get('major') or k.endswith('.0.0' if new3 else '.0')
+              big = v.get('big', new3 and k.endswith('.0'))
+              kind = 'First full version' if k == '1.0.0' or v.get('full') else 'Major version' if major else 'Big update' if big else 'Small update'
               color = 0xF0B51F if kind != 'Small update' else 0x5B6673
-              parts = changelog(n) or ['']
+              parts = changelog(k) or ['']
               if edit and len(edit) != len(parts):
                   sys.exit(f'v{n} needs {len(parts)} message ids')
               for i, text in enumerate(parts):
