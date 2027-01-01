@@ -1,0 +1,657 @@
+passiert (Höchstgeschwindigkeit), hilft ein anderer Text weiter
+    if(i>0&&i<5){this.f=up?0:s.th<.18&&s.cmd.lean<-.5&&s.cmd.throttle>.5?this.f+dt:max(0,this.f-dt*.3);const q=this.help?!up&&this.f>.2:this.f>2;if(q!==this.help){this.help=q;this.render()}}
+    this.h=i===0?(s.vx>3.2?this.h+dt:0):i===1?(up?this.h+dt:0):i===2?(up?this.h+dt:0):i===3?(up&&s.tk.wh==='one'?this.h+dt:0):i===4?(up&&s.cmd.brake>.2?1:this.h===1&&s.front.on?2:this.h):(s.front.on&&!s.rear.on&&s.th<-.07?this.h+dt:0);
+    if(this.h>=[.3,.35,1.8,.6,2,.12][i]){this.ok=.001;AudioEngine.event({t:'trick'});this.render()}
+  }
+};
+/* Hinweis im Startmenü: dieses Fahrzeug hat etwas zum Umstellen, das man sonst nur in den Einstellungen findet */
+/* ============================================================
+ *  >>> HIER DEN LINK ZUR ANDROID-APK EINTRAGEN <<<
+ *  Zum Beispiel: const APK_LINK='https://meine-seite.de/frontless.apk';
+ *  Solange hier nichts steht, zeigt der Knopf „Kommt bald“ und lädt nichts herunter.
+ *  Sobald ein Link drinsteht, wird daraus von selbst ein echter Download-Knopf.
+ * ============================================================ */
+const APK_LINK='';
+/* ---------- GERÄTEAUSWAHL ----------
+ * Kommt beim allerersten Öffnen, danach nur noch über die Einstellungen. pc | ios | android */
+const Dev={
+  LIST:[['pc','Windows / PC', L_('Läuft direkt im Browser'),'<rect x="2.500" y="4" width="19" height="12.500" rx="1.600"/><path d="M8.500 20.500h7M12 16.500v4"/>'],['ios','iOS', L_('iPhone und iPad'),'<rect x="6.500" y="2.500" width="11" height="19" rx="2.600"/><path d="M10.300 5h3.400M10.500 19h3"/>'],['android','Android', L_('Handy und Tablet'),'<path d="M4.500 16.500a7.500 7.500 0 0 1 15 0zM7.700 10.200 5.900 7.100M16.300 10.200l1.800-3.100M4.500 16.500v2.300h15v-2.300"/><path d="M9 13.600h.1M15 13.600h.1"/>']],
+  page:'pick',
+  get coarse(){return matchMedia('(pointer:coarse)').matches},
+  guess(){const u=navigator.userAgent||'';if(/Android/i.test(u))return'android';if(/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)return'ios';return'pc'},
+  // Vom Home-Bildschirm gestartet: dann ist alles schon eingerichtet
+  get app(){return!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement},
+  touch(d=Store.get('dev','')){const t=navigator.maxTouchPoints>0;return d==='pc'?t&&!matchMedia('(any-pointer:fine)').matches:d==='ios'||d==='android'?t||this.coarse:this.coarse},
+  init(){
+    $('devModal').addEventListener('pointerdown',e=>{if(e.target.id==='devModal'&&Store.get('dev',''))this.close()});$('devClose').addEventListener('click',()=>this.close());
+    if(!Store.get('dev','')){if(this.app)this.set(this.guess());else this.open()}HD.apply();
+  },
+  open(p='pick'){this.page=p;this.render();Modal.show($('devModal'))},
+  close(){if(!Store.get('dev',''))this.set(this.guess());Modal.hide($('devModal'));Settings.sync()},
+  // Kommt nur im Hauptmenü und nie über ein anderes Fenster
+  set(d){
+    const old=Store.get('dev','');Store.set('dev',d);const T=this.touch(d),B=document.body.classList;B.toggle('touch',T);Phone.turn();
+    // Bildschirmknöpfe passend zum Gerät, außer der Spieler hat sie selbst eingestellt
+    if(old!==d&&(!old||Store.get('analog',null)===null))B.toggle('analog',Store.get('analog',T));Input.clear();Pads.apply();Main.resize();
+  },
+  pick(d){this.set(d);AudioEngine.ui();if(d==='pc')this.close();else{this.page=d;this.render()}},
+  render(){
+    const b=$('devBody'),P=Phone,first=!Store.get('dev',''),cur=Store.get('dev','')||this.guess();b.textContent='';$('devClose').hidden=first;$('devT').textContent=this.page==='ios'? L_('FRONTLESS auf iPhone und iPad'):this.page==='android'? L_('FRONTLESS auf Android'): L_('Auf welchem Gerät spielst du?');
+    if(this.page==='pick'){
+      const g=P.el('div','devGrid');for(const [id,n,t,i] of this.LIST){const on=id===cur,x=P.el('button','devCard'+(on?' on':''),'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+i+'</svg><b></b><small></small><em></em>');x.dataset.dev=id;x.querySelector('b').textContent=n;x.querySelector('small').textContent=t;x.querySelector('em').textContent=on?(first? L_('Erkannt'): L_('Ausgewählt')):'';x.addEventListener('click',()=>this.pick(id));g.append(x)}
+      b.append(g,P.el('p','devNote', L_('Du kannst das später in den Einstellungen ändern.')));return;
+    }
+    if(this.page==='ios'){
+      const S=[[ L_('Öffne das Spiel in Safari.'),'<circle cx="60" cy="40" r="27" fill="#2f7ae5"/><circle cx="60" cy="40" r="27" fill="none" stroke="#dfe9f5" stroke-width="3"/><path d="M73 27 64 45l-9-9z" fill="#ff5a50"/><path d="M47 53l9-17 8 9z" fill="#f4f6f7"/>'],
+        [ L_('Tipp auf die drei Punkte neben der Adresse, dann auf Teilen.'),'<rect x="8" y="30" width="76" height="22" rx="11" fill="#2c333a"/><rect x="20" y="38" width="46" height="6" rx="3" fill="#7f8990"/><circle cx="101" cy="41" r="14" fill="#f0b51f"/><g fill="#15191d"><circle cx="95" cy="41" r="2.300"/><circle cx="101" cy="41" r="2.300"/><circle cx="107" cy="41" r="2.300"/></g><g stroke="#e9ecec" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M95 21V6M90 10.500 95 5.500l5 5M89 14h-3v12h18V14h-3"/></g>'],
+        [ L_('Wähle „Zum Home-Bildschirm“.'),'<rect x="8" y="24" width="104" height="32" rx="7" fill="#2c333a"/><rect x="17" y="31" width="18" height="18" rx="4.500" fill="none" stroke="#f0b51f" stroke-width="2.600"/><path d="M26 35.500v9M21.500 40h9" stroke="#f0b51f" stroke-width="2.600" stroke-linecap="round"/><rect x="44" y="37" width="56" height="6" rx="3" fill="#dfe4e7"/>'],
+        [ L_('Lass „Als Web-App öffnen“ an und tipp auf „Hinzufügen“.'),'<rect x="8" y="10" width="104" height="60" rx="8" fill="#2c333a"/><rect x="74" y="17" width="31" height="13" rx="6.500" fill="#f0b51f"/><path d="M83 23.500h13" stroke="#15191d" stroke-width="2.600" stroke-linecap="round"/><rect x="17" y="47" width="44" height="6" rx="3" fill="#dfe4e7"/><rect x="77" y="42" width="28" height="16" rx="8" fill="#38c172"/><circle cx="97" cy="50" r="6.500" fill="#fff"/>'],
+        [ L_('Starte das Spiel ab jetzt über das neue Symbol.'),'<rect x="22" y="2" width="76" height="76" rx="12" fill="#20262c"/><g fill="#454d55"><rect x="30" y="10" width="16" height="16" rx="4"/><rect x="52" y="10" width="16" height="16" rx="4"/><rect x="74" y="10" width="16" height="16" rx="4"/><rect x="30" y="32" width="16" height="16" rx="4"/><rect x="74" y="32" width="16" height="16" rx="4"/></g><rect x="49" y="29" width="22" height="22" rx="5.500" fill="#f0b51f"/><path d="M54 46 65 34" stroke="#15191d" stroke-width="3.400" stroke-linecap="round"/><circle cx="55" cy="45" r="3.400" fill="none" stroke="#15191d" stroke-width="2.200"/>']];
+      const g=P.el('ol','devSteps');S.forEach(([t,p],i)=>{const x=P.el('li','','<svg viewBox="0 0 120 80" aria-hidden="true">'+p+'</svg><span><b>'+(i+1)+'</b><i></i></span>');x.querySelector('i').textContent=t;g.append(x)});b.append(g);
+      b.append(P.el('p','devNote', L_('Auf dem iPad und in älteren iOS-Versionen siehst du das Teilen-Symbol direkt in der Leiste.')));
+      b.append(P.el('p','devNote hi', L_('Mach das am besten vor dem ersten Spielen: Safari und die App auf dem Home-Bildschirm können getrennte Spielstände haben. Einen alten Spielstand nimmst du in den Einstellungen unter „Spielstand“ mit.')));
+      if(location.protocol==='file:')b.append(P.el('p','devNote', L_('Gerade ist das Spiel als Datei geöffnet. Zum Home-Bildschirm geht es nur, wenn du es über eine Internetadresse in Safari öffnest.')));
+    }else{
+      const x=P.el('button','devApk'),l=P.el('span','', L_('APK herunterladen'));x.type='button';x.id='apkBtn';x.append(l);if(!APK_LINK)x.append(P.el('em','', L_('Kommt bald')));x.addEventListener('click',()=>{if(APK_LINK)location.href=APK_LINK;else{const h=$('apkHint');h.textContent= L_('Die Android-App ist noch in Arbeit.');h.classList.remove('on');void h.offsetWidth;h.classList.add('on')}});
+      const h=P.el('p','devNote');h.id='apkHint';h.setAttribute('role','status');b.append(x,h,P.el('p','devNote', L_('Du kannst bis dahin ganz normal im Browser spielen.')));
+    }
+    const f=P.el('div','devFoot');f.append(P.btn('', L_('Zurück'),()=>{this.page='pick';this.render()}),P.btn('pri', L_('Im Browser spielen'),()=>this.close()));b.append(f);
+  }
+};
+const CarTip={
+  seen:new Set(),t:0,
+  init(){$('carTip').addEventListener('click',()=>{this.hide();Settings.open('ctrl')})},
+  hide(){clearTimeout(this.t);$('carTip').classList.remove('show')},
+  show(id=Store.get('car','pedelec')){
+    this.hide();const car=VehicleRegistry.get(id);if(!car||Game.mode!=='menu'||!Phone.ownsBike(id)||Paket.packed(id)||this.seen.has(id))return;const d=driveInfo(id).can,a=car.hasAbs;if(!a&&!d)return;
+    this.seen.add(id);$('ctT').textContent=a&&d? L_('ABS und Antrieb kannst du hier umstellen'):a? L_('ABS kannst du hier ausschalten'): L_('Antrieb kannst du hier umstellen');this.t=setTimeout(()=>{$('carTip').classList.add('show');this.t=setTimeout(()=>this.hide(),7000)},350);
+  }
+};
+/* ---------- FENSTER IM STARTMENÜ: STUNTS UND MAPS ---------- */
+/* Startmenü: große Wörter rechts, das Fahrzeug steht in der freien Fläche links davon. Unter jedem Wort steht klein, was drin ist oder was gerade wartet */
+const Menu={
+  l:0,r:0,b:1e4,n:0,T:{},D:{gGarageBtn: L_('Tuning und Farben'),gStuntM: L_('Tricks kaufen und ausrüsten'),gShopBtn: L_('Fahrzeuge'),gStyle: L_('Kleidung und Helme'),gPhoneBtn: L_('Jobs und Trick-Buch')},
+  // Freie Fläche fürs Fahrzeug in Pixeln vom Bildrand
+  box(){
+    if(!(this.n-->0)||this.w!==innerWidth){this.n=20;this.w=innerWidth;const a=$('gPrevBike'),b=$('gNextBike');if(a&&a.offsetWidth){const x=View.on&&View.ox||0;this.l=a.getBoundingClientRect().left+x+18;this.r=max(0,World.W-x-b.getBoundingClientRect().right+18);this.b=$('mBike').getBoundingClientRect().top+4;this.fit()}}return this;
+  },
+  // Lange Namen werden kleiner statt abgeschnitten, sehr schmal fällt das Gewicht weg
+  fit(){
+    const e=$('gName'),s=$('gStats'),i=$('gInfo'),pb=$('gPhoneBtn'),pl=HD.old&&pb&&pb.offsetWidth?pb.getBoundingClientRect().left-i.getBoundingClientRect().left-9:9e3,k=e.textContent+'|'+innerWidth+'|'+innerHeight+'|'+s.textContent+'|'+round(pl);if(k===this.fk||!i.clientWidth)return;this.fk=k;e.style.fontSize='';s.classList.remove('nar');
+    // Name und Werte stehen in einer Zeile. Passt es nicht, wird der Name kleiner, dann fällt das Gewicht weg. Auf schmalen Bildschirmen stehen die Werte darunter
+    const w=min(i.clientWidth,pl),eng=getComputedStyle(i).flexDirection==='column',fs=parseFloat(getComputedStyle(e).fontSize),g=parseFloat(getComputedStyle(i).columnGap)||14,nw=e.scrollWidth,sw=()=>s.scrollWidth;
+    if(eng){if(sw()>w)s.classList.add('nar');if(nw>w)e.style.fontSize=max(15,floor(fs*w/nw*10-2)/10)+'px';return}
+    let q=(w-g-sw())/nw;if(q<.72){s.classList.add('nar');q=(w-g-sw())/nw}if(q<1)e.style.fontSize=max(16,floor(fs*q*10-2)/10)+'px';
+  },
+  // Weiche dunkle Fläche nur ganz oben und unten hinter Kopfzeile und Fahrzeugname. Rechts bleibt das Bild frei. Wird ins Bild gemalt, damit sie am iPhone bis ganz an den Rand geht. Im hellen Design ist sie hell
+  shade(g){
+    const W=World.W,H=World.H,d=!document.documentElement.classList.contains('hell'),k=[W,H,d,round(this.r),Design.key].join(),Q=(Design.fl||[12,16,20]).map(x=>round(x)).join();
+    if(k!==this.sk&&W>0&&H>0){this.sk=k;const c=this.sc=World.canvas(W/4,H/4),w=c.width,h=c.height,q=c.getContext('2d'),L=(x0,y0,x1,y1,S)=>{const e=q.createLinearGradient(x0,y0,x1,y1);for(const [o,a] of S)e.addColorStop(o,(d?'rgba('+Q+',':'rgba(238,242,245,')+a+')');q.fillStyle=e;q.fillRect(0,0,w,h)};
+      const t=min(h*.24,27);L(0,0,0,t,[[0,d?.50:.80],[1,0]]);L(0,h,0,h-min(h*.27,33),[[0,d?.66:.88],[.5,d?.36:.6],[1,0]])}
+    if(this.sc)g.drawImage(this.sc,0,0,W,H);
+  },
+  /* Karte vom Handy über dem Fahrzeugnamen: Belohnungen zum Abholen, sonst die neue Totenkopf-Aufgabe, sonst der Job, bei dem man am weitesten ist */
+  jobs(){
+    const e=$('gJobs');if(!e||!gameState.save.challenges)return;const L=Lohn.L,n=L.length,s=Skull.cur(),c=Challenges.naechste(1)[0],sk=!n&&!s.ok&&!s.seen,w=n?[ L_('Im Handy'),n===1? L_('1 Belohnung abholen'):n+ L_(' Belohnungen abholen'),fmtCr(Lohn.sum()[0]),-1]:sk?[ L_('Totenkopf-Aufgabe'),Skull.text(s.j),fmtCr(Skull.CASH),-1]:c?[c.prog>0? L_('Dein Job im Handy'): L_('Neuer Job im Handy'),Challenges.text(c),fmtCr(c.reward),c.prog>0?c.prog/c.target:-1]:null;
+    e.hidden=!w;if(!w)return;const k=w.join('|');e.classList.toggle('lohn',n>0);if(k===this.jk)return;if(n>(this.jn||0)){e.classList.remove('neu');void e.offsetWidth;e.classList.add('neu')}this.jk=k;this.jn=n;
+    const q=e.children,t=q[1].children;q[0].innerHTML=sk?Skull.SVG:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M9.300 11.800l2 2 3.500-4"/></svg>';t[0].textContent=w[0];t[1].textContent=w[1];t[2].hidden=w[3]<0;t[2].style.display=w[3]<0?'none':'';t[2].firstChild.style.width=(clamp(w[3])*100).toFixed(1)+'%';q[2].textContent=w[2];
+  },
+  // Kleiner Text unter dem Wort: was gerade wartet, sonst was drin ist
+  sub(id,t){const e=$(id);if(!e)return;this.T[id]=t;e.classList.toggle('neuD',!!t);const m=e.querySelector('small');if(!m)return;const v=t||this.D[id]||'';if(m.textContent!==v)m.textContent=v;m.classList.toggle('neu',!!t)},
+  gar(){this.sub('gGarageBtn',this.T.gGar||'');this.sub('gStuntM',$('gStuntBtn').classList.contains('hasDot')? L_('Neuer Stunt'):'')},
+  sync(){
+    const c=Stage.cur,q=c?MAP_META[c].name: L_('Wechselt');HUD.txt('mMapV',q);Wx.label();$('gMapBtn').setAttribute('aria-label','Map: '+q);$('gWxBtn').setAttribute('aria-label', L_('Wetter')+': '+$('mWxV').textContent);
+    this.sub('gShopBtn','');this.gar();
+  }
+};
+/* ---------- WAS IST NEU ----------
+ * Die Neuerungen dieser Version, dieselben Texte wie auf der Website */
+const NEWS={"new": [[["Jobs: Belohnung abholen", "Ist ein Job geschafft, liegen Geld und RP im Handy bei den Jobs. Dort holst du sie einzeln oder alle auf einmal ab. Sie verfallen nie. Das gilt auch für Totenkopf, Tages-Challenge und Tagesbonus."], ["Jobs: collect your reward", "When a job is done, the cash and RP wait in the jobs on your phone. Collect them one by one or all at once. They never expire. This also goes for the skull job, daily challenge and daily bonus."]], [["Nachricht beim Fahren", "Sobald ein Job geschafft ist, kommt oben eine Nachricht wie am Handy. Tipp drauf, dann hält die Fahrt an und du kannst abholen."], ["Notification while riding", "As soon as a job is done, a phone notification drops in at the top. Tap it to pause the ride and collect."]], [["Jobs in der Pause", "Das Pausenmenü hat jetzt einen eigenen Knopf für die Jobs und zeigt, wie viel dort liegt."], ["Jobs in the pause menu", "The pause menu now has its own jobs button and shows how much is waiting."]], [["Jobs im Hauptmenü", "Oben rechts zeigt das Handy deinen nächsten Job oder wie viel du abholen kannst. Am Handy-Knopf steht die Anzahl."], ["Jobs in the main menu", "At the top right your phone shows your next job or how much you can collect. The phone button shows the number."]]], "better": [[["Handy", "Die Startseite zeigt nur noch die Uhr, deine Jobs, das Trick-Buch, den Chat und VESK, falls einer verbaut ist. Die Jobs haben lauter gleiche, kurze Zeilen."], ["Phone", "The home screen only shows the clock, your jobs, the trick book, chat and VESK if one is installed. Jobs are short rows that all look the same."]], [["Shop", "Links groß das Fahrzeug mit PS, Tempo und Gewicht und einem Knopf, rechts alle als Bild mit Preis. Oben rechts im Hauptmenü steht jetzt Shop dran."], ["Shop", "On the left your pick with power, speed, weight and one button, on the right every vehicle as a picture with its price. The button in the main menu now says Shop."]], [["Stunts", "Gleicher Aufbau wie der Shop, über den ganzen Bildschirm. Ein Haken zeigt, was ausgerüstet ist."], ["Stunts", "Same layout as the shop, full screen. A check mark shows what is equipped."]]], "fixed": [], "removed": [[["Aus dem Handy raus", "Shop, Style, Stunts, Maps und Einstellungen stehen schon im Hauptmenü. Bank und Sperrbildschirm gibt es nicht mehr."], ["Gone from the phone", "Shop, style, stunts, maps and settings are already in the main menu. The bank and the lock screen are gone."]]]};
+const News={
+  init(){this.sync();const b=$('gVer');if(b)b.addEventListener('click',()=>this.open());this.size()},
+  sync(){const b=$('gVer'),n=Store.get('news','')!==Bug.V;if(!b)return;b.classList.toggle('neu',n);b.textContent=n? L_('Neu in v')+Bug.V:'v'+Bug.V;b.setAttribute('aria-label', L_('Was ist neu in v')+Bug.V)},
+  size(){const b=$('oSize');if(b)b.setAttribute('aria-label', L_('Größe des Fahrers: ')+(Kid.want? L_('Kind'): L_('Erwachsener')))},
+  open(){
+    const b=$('newsB'),k=LANG==='de'?0:1;AudioEngine.init();AudioEngine.ui();HUD.txt('newsT', L_('Neu in v')+Bug.V);b.textContent='';
+    for(const [g,t] of[['new', L_('Neu')],['better', L_('Besser')],['fixed', L_('Repariert')],['removed', L_('Entfernt')]]){if(!NEWS[g].length)continue;b.append(Phone.el('h3','',t));for(const x of NEWS[g]){const a=Phone.el('article'),q=Phone.el('b'),p=Phone.el('p');q.textContent=x[k][0];p.textContent=x[k][1];a.append(q,p);b.append(a)}}
+    b.scrollTop=0;Modal.show($('newsModal'));Store.set('news',Bug.V);Store.save();this.sync();
+  }
+};
+const Pick={
+  kind:'stunts',tab:'trick',
+  get isOpen(){return!$('pickModal').hidden},
+  init(){
+    $('pickClose').addEventListener('click',()=>Modal.hide($('pickModal')));$('pickModal').addEventListener('pointerdown',e=>{if(e.target.id==='pickModal')Modal.back()});
+    $('gStuntBtn').addEventListener('click',()=>this.open('stunts'));$('gStuntM').addEventListener('click',()=>this.open('stunts'));$('oMap').addEventListener('click',()=>this.open('maps'));$('oSize').addEventListener('click',()=>{AudioEngine.init();AudioEngine.ui();Kid.set(!Kid.want);Game.refreshFromGarage();News.size()});News.init();$('gMapBtn').addEventListener('click',()=>this.open('maps'));$('gWxBtn').addEventListener('click',()=>{AudioEngine.init();Wx.open()});Wx.button();$('gRank').addEventListener('click',()=>{Phone.jbT='heute';Phone.rkO=true;Phone.open('jobs');requestAnimationFrame(()=>{const e=document.querySelector('#phBody .jbTop');if(e)$('phBody').scrollTop+=e.getBoundingClientRect().top-$('phBody').getBoundingClientRect().top-($('phSeg').hidden?60:4)})});$('gFlame').addEventListener('click',()=>Streak.openM());$('gStyle').addEventListener('click',()=>{AudioEngine.init();Phone.open('style')});$('gSpot').addEventListener('click',()=>Stage.toggle());$('gCred').addEventListener('click',()=>{AudioEngine.init();Phone.open('bank')});Kid.init();
+  },
+  open(kind){this.kind=kind;Phone._stK='';Phone.tkB=null;Phone.tkS='';Phone.tkY=-1;if(Phone.isOpen)Phone.close();AudioEngine.init();Modal.show($('pickModal'));this.render()},
+  render(keep){
+    const b=$('pickBody'),t=keep?b.scrollTop:0;b.textContent='';$('pickSeg').textContent='';$('pickModal').classList.toggle('st',this.kind==='stunts');HUD.txt('pickT',this.kind==='maps'?'Maps':'Stunts');$('pickCred').hidden=this.kind==='maps';this[this.kind](b);b.scrollTop=t;HUD.credits();Dots.sync();
+  },
+  stunts(b){
+    const P=Phone,K=this.tab==='trick'?P.stK:'feature';$('pickSeg').append(P.seg([['bike','Bikes'],['esc','E-Scooter'],['feature','Extras']],K,v=>{this.tab=v==='feature'?v:'trick';if(v!=='feature')P._stK=v;P.tkS='';P.tkY=-1;AudioEngine.ui();this.render()}));
+    if(this.tab==='trick'){P.partsTricks(b);Dots.seen('trick')}else P.partsExtras(b);
+  },
+  maps(b){
+    const P=Phone,pin=Stage.cur;b.append(P.seg([['maps','Map'],['wx', L_('Wetter')]],'maps',v=>{if(v==='wx'){Modal.hide($('pickModal'));Wx.open()}}));Settings.row(b, L_('Map wechselt von allein'), L_('Alle 10 Sekunden. Du fährst auf der, die gerade zu sehen ist.'),Settings.sw( L_('Map wechselt von allein'),Stage.auto,v=>{Stage.choose(v?'':World.tod);this.render(true)}));
+    const g=P.el('div','grid mapGrid');
+    for(const [k,m] of Object.entries(MAP_META)){
+      const on=pin===k,c=P.el('button','card mapC'+(on?' on':''),'<img src="'+m.pic+'" alt="" width="400" height="200"><div><h3>'+m.name+'</h3><div class="sub">'+m.txt+'</div></div>');
+      c.dataset.map=k;c.setAttribute('aria-pressed',String(on));c.addEventListener('click',()=>{Stage.choose(k);AudioEngine.ui();Modal.hide($('pickModal'));HUD.toast('Map: '+m.name,'ok')});g.append(c);
+    }
+    b.append(g);
+  }
+};
+/* ---------- HINWEISPUNKTE ----------
+ * Ein kleiner Punkt zeigt, wo etwas Neues wartet: neue Aufträge, gelieferte Teile, ein Stunt, den du dir gerade leisten kannst. Nach dem Ansehen ist er weg. */
+const Dots={
+  get jobs(){const c=Challenges.st();return!!c&&Array.isArray(c.list)&&(c.list.some(x=>!x.read)||Skull.due)},
+  get parts(){return Paket.list.length>0},
+  // Teile fürs aktuelle Fahrzeug, die man sich leisten kann und noch nicht gesehen hat
+  tuneNew(){
+    const id=Phone.curCarId();if(!Phone.ownsBike(id))return[];const s=Store.get('dotTu',[]),I=Phone.getInstalled(id)||{};
+    return PARTS_CATALOG.filter(p=>!s.includes(id+':'+p.id)&&I[p.cat]!==p.id&&partFits(p,id)&&!Phone.owns(p.id)&&!Phone.pending(p.id)&&(Rules.price('part',p.id)||1e9)<=Game.credits);
+  },
+  // Einmal pro Fahrzeug und Spielstart: ein passendes neues Teil kurz zeigen, das nicht das ganze Geld kostet
+  hint(){
+    const id=Phone.curCarId();if((this.hs||(this.hs=new Set())).has(id))return;const L=this.tuneNew();if(!L.length)return;this.hs.add(id);const c=p=>Rules.price('part',p.id),S=L.sort((a,b)=>c(b)-c(a)),p=S.find(p=>c(p)<=Game.credits*.6)||S[S.length-1];
+    HUD.toast( L_('Neu für dich: ')+p.name+', '+fmtCr(c(p)),'info',{pic:()=>Phone.pic('part',p.id)});
+  },
+  get trick(){const s=Store.get('dotSeen',[]);return TRICK_ALL.some(t=>!Unlock.hasTrick(t)&&(Rules.price('trick',t)||1e9)<=Game.credits&&!s.includes(t))},
+  // Kleidung, die man sich gerade leisten kann und noch nicht gesehen hat
+  styleNew(){const s=Store.get('dotSt',[]);return Object.keys(GEAR).filter(id=>{if(GEAR[id].ch||s.includes(id)||Wallet.owns('style',id))return false;const p=Rules.price('style',id);return p>0&&p<=Game.credits})},
+  get style(){return this.styleNew().length>0},
+  seen(k){if(k==='tune'){const id=Phone.curCarId(),n=this.tuneNew().map(p=>id+':'+p.id);if(n.length)Store.set('dotTu',[...Store.get('dotTu',[]),...n].slice(-900))}if(k==='style'){const n=this.styleNew();if(n.length)Store.set('dotSt',[...Store.get('dotSt',[]),...n])}if(k==='trick'){const s=Store.get('dotSeen',[]),n=TRICK_ALL.filter(t=>(Rules.price('trick',t)||1e9)<=Game.credits&&!s.includes(t));if(n.length)Store.set('dotSeen',[...s,...n])}},
+  set(el,on){if(el)el.classList.toggle('hasDot',!!on)},
+  sync(){
+    if(!Phone.st||!gameState.save.challenges)return;{const j=this.jobs,n=Lohn.L.length,e=$('gPhoneBtn');Menu.sub('gPhoneBtn',n?n===1? L_('1 Belohnung abholen'):n+ L_(' Belohnungen abholen'):j?Skull.due? L_('Totenkopf wartet'): L_('Neue Jobs'):'');if(n)e.dataset.n=n;else delete e.dataset.n;Menu.jobs()}this.set(document.querySelector('.app[data-app="jobs"]'),this.jobs);{const n=this.tuneNew().length,d=this.parts;Menu.T.gGar=d? L_('Paket ist da'):n?n===1? L_('1 neues Teil'):n+ L_(' neue Teile'):''}{const q=this.trick;this.set($('gStuntBtn'),q)}{const y=this.style;Menu.sub('gStyle',y? L_('Neue Kleidung'):'');Menu.gar();this.set(document.querySelector('.app[data-app="style"]'),y)}
+  }
+};
+
+/* ---------- 11 GARAGE & MENU CONTROLLER ---------- */
+const Garage={
+  init(){
+    const on=(id,fn)=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.currentTarget.blur();AudioEngine.init();fn()})};
+    on('bPause',()=>Game.togglePause());
+    on('crGo',()=>Game.reset());on('crMenu',()=>this.open());
+    on('pmResume',()=>Game.setPaused(false));on('pmRestart',()=>{Game.setPaused(false);Game.reset()});on('pmSet',()=>Settings.open());on('pmJobs',()=>{AudioEngine.ui();Phone.jobs()});on('pmMenu',()=>{Game.setPaused(false);this.open()});on('pmBug',()=>Bug.open());Bug.init();
+    on('gPrevBike',()=>this.stepCar(-1));on('gNextBike',()=>this.stepCar(1));
+    on('gStartBtn',()=>this.tryStart());on('gPhoneBtn',()=>Phone.open('home'));on('gJobs',()=>{Phone.jbT=Lohn.L.length||Skull.due?'heute':String((Challenges.naechste(1)[0]||{lv:0}).lv);Phone.open('jobs')});Melder.init();for(const id of['gShopBtn','oShop'])on(id,()=>{Phone.vSel='';Phone.vY=-1;Phone.cat='';Phone.open('bikes')});on('gGarageBtn',()=>Workshop.open());on('gGearBtn',()=>Settings.open());
+    gameState.ui.camMode=clamp(Store.get('cam',0)|0,0,2);this.sync();
+  },
+  warmed:new Set(),
+  warm(ms=500){
+    clearTimeout(this.wt);if(Game.mode!=='menu')return;
+    this.wt=setTimeout(()=>{
+      if(Game.mode!=='menu')return;if(document.hidden||Phone.isOpen||Workshop.isOpen||performance.now()-(this.tapT||0)<140)return this.warm(150);const calm=performance.now()-(this.tapT||0)>700,D=this.dir||1;if(calm&&VehicleRenderer.trim())return this.warm(60);
+      const L=VehicleRegistry.list,i=max(0,L.findIndex(v=>v.id===Store.get('car','pedelec'))),R=VehicleRenderer;
+      for(const o of calm?[D,2*D,-D,3*D,-2*D]:[D,2*D]){
+        const v=L[(i+o+L.length)%L.length],W=this.warmed,k=n=>v.id+n,did=n=>{W.add(k(n));this.warm(calm?90:34)};
+        if(!W.has(k('a'))){try{const st=TuningSystem.getCarState(v.id),d=TuningSystem.buildEffectiveDef(v,st.perf,st.design),ok=R.ready(d);if(ok||(this.wn=(this.wn||0)+1)>40){this.wn=0;RiderIK.tables(d);const wb=d.frontAxle.x-d.rearAxle.x;R.flat(()=>R.standTop(d,.445*wb,isScooter(d)?.46*wb:0));did('a')}else this.warm(60)}catch(_){did('a')}return}
+        for(const z of['b','d'])if(!W.has(k(z))){const S=R.slice={n:0};try{R.flat(()=>Thumb.draw(World.canvas(300,200),v.id,0,World.ppm*(Main.dpr||1)))}finally{R.slice=null}if(S.more)this.warm(calm?90:30);else did(z);return}
+        const c=AudioEngine.ctx;if(calm&&v.powertrain.ice&&c&&c.state==='running'&&o===D&&!W.has(k('c'))){AudioEngine.engSet(v.id);W.add(k('c'));this.warm(900);return}
+      }
+    },ms);
+  },
+  stepCar(dir){this.tapT=performance.now();this.dir=dir;
+    const list=VehicleRegistry.list,cur=Store.get('car','pedelec');
+    let i=list.findIndex(v=>v.id===cur);if(i<0)i=0;
+    this.selectCar(list[(i+dir+list.length)%list.length].id);
+  },
+  selectCar(id){
+    const next=VehicleRegistry.get(id);if(!next)return;
+    AudioEngine.duck();Store.set('car',next.id);
+    VehicleRenderer.look(next.id);Nur.sync();Game.start();this.sync();CarTip.show(next.id);this.warm(150);
+    if(typeof Calibrator!=='undefined'&&Calibrator.open)Calibrator.sync();
+  },
+  // Hauptknopf: eigenes Fahrzeug fährt los, ein fremdes wird mit einem Klick gekauft
+  tryStart(){
+    if(Netz.an&&Phone.ownsBike(Store.get('car','pedelec'))){Netz.open();return}
+    const id=Store.get('car','pedelec');
+    if(!Phone.ownsBike(id)){Phone.buy('bike',id);return}
+    if(Paket.packed(id)){Paket.showBike(id);return}if(TuneMax.sperrt(id))return;
+    if(document.body.classList.contains('touch'))this.lockLandscape(true);
+    this.close();
+  },
+  toggleSuspDebug(force){
+    Config.SUSP_DEBUG=force===undefined?!Config.SUSP_DEBUG:!!force;
+    this.syncSuspDebug();
+    HUD.toast(Config.SUSP_DEBUG? L_('Debug-Linien an'): L_('Debug-Linien aus'),'info');
+  },
+  syncSuspDebug(){const b=$('calDebugBtn');if(b)b.setAttribute('aria-pressed',String(!!Config.SUSP_DEBUG))},
+  toggleAbs(){
+    const id=Store.get('car','pedelec'),base=VehicleRegistry.get(id);if(!base||!base.hasAbs||!Phone.ownsBike(id))return;
+    const cs=TuningSystem.getCarState(id),next=cs.perf.abs===false;
+    cs.perf.abs=next;TuningSystem.saveCarState(id,cs);Game.refreshFromGarage();
+    HUD.toast(next? L_('ABS an'): L_('ABS aus'),next?'ok':'warn');AudioEngine.init();
+  },
+  toggleDrive(){
+    const id=Store.get('car','pedelec'),di=driveInfo(id);
+    if(!di.can){if(di.why)HUD.toast(di.why,'warn');return}
+    const c=Phone.getInstalled(id).controller;let next;
+    if(c){next={'2wd':'rwd',rwd:'fwd',fwd:'2wd'}[di.split];Phone.setCtrlTune(id,c,{split:next})}
+    else{const cs=TuningSystem.getCarState(id);cs.perf.drive=di.split==='2wd'?1:2;next=cs.perf.drive===2?'2wd':'rwd';TuningSystem.saveCarState(id,cs)}
+    Game.refreshFromGarage();HUD.toast(next==='2wd'?'2WD / Dual':next==='rwd'?'RWD':'FWD','ok');
+  },
+  setCam(v){gameState.ui.camMode=v;Store.set('cam',v)},
+  cycleCam(){this.setCam(((gameState.ui.camMode||0)+1)%3);HUD.toast( L_('Kamera: ')+['Normal', L_('Nah'), L_('Weit')][gameState.ui.camMode])},
+  async lockLandscape(full){
+    // Drehsperre geht nur im Vollbild und nicht auf jedem Gerät (z. B. iPhone) – dann greift das Hinweis-Overlay
+    try{if(full&&!document.fullscreenElement)await document.documentElement.requestFullscreen?.()}catch(_){}
+    try{await screen.orientation?.lock?.('landscape')}catch(_){}
+  },
+  async toggleFull(){
+    try{if(document.fullscreenElement){await document.exitFullscreen();return}}catch(_){}
+    this.lockLandscape(true);
+  },
+  syncMenu(){
+    const id=Store.get('car','pedelec'),car=VehicleRegistry.get(id),own=Phone.ownsBike(id),p=Phone.bikePrice(id)||0,miss=max(0,p-Game.credits),st=TuningSystem.getCarState(id);
+    const d=Game.def&&Game.def.id===id?Game.def:TuningSystem.buildEffectiveDef(car,st.perf,st.design);
+    BikeLvl.show();Netz.knopf();Menu.sync();Menu.n=0;if(!this._bl){this._bl=1;$('gLvl').addEventListener('click',()=>{AudioEngine.ui();Workshop.sel='frame1';Workshop.open('color');const e=document.querySelector('.blBox');if(e)(e.previousElementSibling||e).scrollIntoView({block:'start'})})}HUD.txt('gName',car.name);HUD.txt('gsPower',psNum(d.powerW||d.powertrain.maxPowerW));HUD.txt('gsSpeed',String(d.topSpeedKmh));HUD.txt('gsWeight',String(round(d.massKg||d.physics.mass)));{const r=round((Store.get('best',{})[id]||{}).dist||0);HUD.txt('gsRec',String(r));$('gRec').hidden=!(r>0)}Cop.menu();
+    const b=$('gStartBtn');HUD.txt('gStartBtn',own?Paket.packed(id)? L_('Auspacken'):TuneMax.an(id)?TuneMax.uhr(id):Netz.an? L_('Zum Raum'): L_('Losfahren'): L_('Kaufen'));b.classList.toggle('no',!own&&miss>0||own&&TuneMax.an(id));b.setAttribute('aria-label',own? L_('Losfahren'):car.name+ L_(' für ')+fmtCr(p)+ L_(' kaufen'));
+    const lk=!own&&Rank.locked(id);if(lk){HUD.txt('gStartBtn', L_('Ab ')+Rank.L[Rank.need(id)][1]);b.classList.add('no');b.setAttribute('aria-label',car.name+': '+Rank.why(id))}
+    const has=lk&&Phone.hasBike(id);$('gPrice').hidden=own;$('mNav').classList.toggle('preis',!own);HUD.txt('gPriceV',has? L_('Gehört dir'):fmtCr(p));HUD.txt('gMiss',lk? L_('Rang zu niedrig'):miss? L_('Dir fehlen ')+fmtCr(miss):'');
+    if(!own&&Exkl.is(id)){const o=Exkl.open(id);HUD.txt('gStartBtn',o? L_('Gratis abholen'): L_('Exklusiv'));b.classList.toggle('no',!o);b.setAttribute('aria-label',car.name+': '+Exkl.why(id));HUD.txt('gPriceV',o? L_('Gratis'):Exkl.short(id));HUD.txt('gMiss','')}
+  },
+  // Kurzer Gasstoß auf dem Ständer: Hinterrad dreht hoch und läuft aus
+  spin(){Game.s.rev=.75;if(AudioEngine.ctx&&AudioEngine.ctx.currentTime>4)AudioEngine.selbst=true;AudioEngine.init();if(AudioEngine.ctx&&AudioEngine.kind)AudioEngine.blipT=AudioEngine.ctx.currentTime+.02},
+  sync(){this.syncSuspDebug();HUD.credits();this.syncMenu();Settings.sync()},
+  open(){
+    if(Game.mode==='menu')return;
+    Daily.end();Cop.end();Netz.aus();Wob.aus();$('crash').hidden=true;Modal.clear();Phone.close();
+    if(Game.s&&!Game.s.crashed)Game.bankCombo();Game.endWheelie();Game.mode='menu';Game.paused=false;Input.clear();Input.zero();
+    World.cam.panX=World.cam.panY=0;World.cam.pan=false;World.cam.gZoom=1;AudioEngine.scene(true);document.body.classList.add('menu');Stage.reset();$('coach').hidden=true;Coach.mark([]);
+    Game.start();this.sync();if(typeof Phone!=='undefined')Phone.pushLater();clearTimeout(this.hT);this.hT=setTimeout(()=>{if(Game.mode==='menu'&&!Workshop.isOpen&&!Phone.isOpen&&!Modal.openEl&&!Streak.open)Dots.hint()},1600);Netz.nach();
+  },
+  close(){
+    Workshop.close();
+    const id=Store.get('car','pedelec');
+    if(typeof Phone!=='undefined'&&!Phone.ownsBike(id)){Store.set('car','pedelec');}
+    if(typeof Calibrator!=='undefined')Calibrator.toggle(false);
+    Phone.close();
+    Modal.clear();
+    AudioEngine.init();document.body.classList.remove('menu');
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    const rauh=World.P.dirt||World.P.space||World.P.snow;
+    Game.mode='ride';Game.paused=false;Input.clear();Input.zero();Game.start();
+    AudioEngine.scene(true);World.cam.zoom=min(World.cam.zoom,1.12);CarTip.hide();if(rauh||Cop.on||Netz.f)Coach.hide();else Coach.start();Pads.apply();
+  }
+};
+
+/* ---------- 11b F9 ANKER-KALIBRIERER (NUR GARAGE) ---------- */
+const Calibrator={
+  open:false,sel:'seatPos',drag:false,
+  keys:[
+    {k:'rearAxle',l:'RearAxle',c:'#ff4444'},
+    {k:'frontAxle',l:'FrontAxle',c:'#ff7733'},
+    {k:'wheelRadius',l:'WheelR',c:'#ffcc00'},
+    {k:'seatPos',l:'Seat',c:'#00ff88'},
+    {k:'footpegPos',l:'Footpeg',c:'#ffe033'},
+    {k:'handlebarPos',l: L_('Lenker'),c:'#00ccff'},
+    {k:'tailScrapePos',l:'Tail',c:'#ff5588'},
+    {k:'forkTop',l:'ForkTop',c:'#3a86ff'},
+    {k:'swingarmPivot',l:'SwingPiv',c:'#00f5d4'},
+    {k:'shockTopPivot',l:'ShockTop',c:'#ffbe0b'},
+    {k:'shockBottomPivot',l:'ShockBot',c:'#ffd166'},
+    {k:'headlight',l: L_('Scheinw.'),c:'#ffffff'},
+    {k:'taillight',l: L_('Rückl.'),c:'#ff2244'},
+    {k:'fit',l:'Sprite',c:'#4fd6c0'}
+  ],
+  init(){
+    // Lade gespeicherte Kalibrierungen (über Store mit try/catch)
+    const ov=Store.get('calOverrides',{});
+    for(const id in ov){
+      const d=VehicleRegistry.list.find(x=>x.id===id);
+      if(d)this.applyToDef(d,ov[id]);
+    }
+    const box=$('calBtns');if(!box)return;
+    box.textContent='';
+    for(const it of this.keys){
+      const b=document.createElement('button');
+      b.textContent=it.l;b.dataset.k=it.k;b.style.borderLeft='3px solid '+it.c;
+      b.addEventListener('click',()=>{this.sel=it.k;this.sync()});
+      box.append(b);
+    }
+    const db=$('calDebugBtn');if(db)db.addEventListener('click',()=>Garage.toggleSuspDebug());
+    if($('calCopy'))$('calCopy').addEventListener('click',()=>this.copy());
+    if($('calReset'))$('calReset').addEventListener('click',()=>this.reset());
+    if($('calClose'))$('calClose').addEventListener('click',()=>this.toggle(false));
+  },
+  syncPivots(d){
+    if(!d)return;
+    const pv=SuspensionKinematics.getPivots(d);
+    pv.rearAxleRest={x:+d.rearAxle.x,y:+d.rearAxle.y};
+    pv.frontAxleRest={x:+d.frontAxle.x,y:+d.frontAxle.y};
+    if(d.forkTop)pv.forkCrownPivot={x:+d.forkTop.x,y:+d.forkTop.y};
+    if(!d.pivots)d.pivots=pv;
+  },
+  isPivotKey(k){return k==='swingarmPivot'||k==='shockTopPivot'||k==='shockBottomPivot'},
+  applyToDef(d,o){
+    if(!o||typeof o!=='object')return;
+    // Nur endliche Zahlen übernehmen – sonst würde ein defekter Save die Physik mit NaN füllen
+    const okNum=v=>v&&typeof v==='object'&&Object.values(v).every(q=>typeof q!=='number'||Number.isFinite(q)),okPt=v=>okNum(v)&&Number.isFinite(+v.x)&&Number.isFinite(+v.y);
+    o=Object.assign({},o);for(const k of Object.keys(o))if(o[k]&&k!=='pivots'&&(k==='wheelRadius'?!(o[k].rear>.05&&o[k].front>.05):k==='customImageFit'?!okNum(o[k]):!okPt(o[k])))delete o[k];
+    if(o.pivots){const pv={};for(const k in o.pivots)if(okPt(o.pivots[k]))pv[k]=o.pivots[k];o.pivots=pv}
+    for(const k of['frontAxle','seatPos','footpegPos','footpegPos2','handlebarPos','tailScrapePos','forkTop','headlight','taillight']){
+      if(o[k])d[k]={x:+o[k].x,y:+o[k].y};
+    }
+    if(o.wheelRadius)d.wheelRadius={rear:+o.wheelRadius.rear,front:+o.wheelRadius.front};
+    if(o.customImageFit&&d.customImageFit)d.customImageFit=Object.assign({},d.customImageFit,o.customImageFit);
+    if(o.pivots&&d.pivots){
+      for(const pk of['swingarmPivot','shockTopPivot','shockBottomPivot','forkCrownPivot','rearAxleRest','frontAxleRest']){
+        if(o.pivots[pk])d.pivots[pk]={x:+o.pivots[pk].x,y:+o.pivots[pk].y};
+      }
+    }
+    this.syncPivots(d);
+  },
+  toggle(force){
+    const _cp=$('calPanel');if(!_cp)return;if(Game.mode!=='menu'){this.open=false;_cp.hidden=true;return}
+    this.open=force===undefined?!this.open:!!force;
+    _cp.hidden=!this.open;
+    if(this.open)this.sync();
+  },
+  curDef(){return VehicleRegistry.get(Store.get('car','pedelec'))},
+  saveCurrent(d){
+    const all=Store.get('calOverrides',{});
+    all[d.id]={
+      frontAxle:d.frontAxle,wheelRadius:d.wheelRadius,seatPos:d.seatPos,
+      footpegPos:d.footpegPos,footpegPos2:d.footpegPos2,handlebarPos:d.handlebarPos,
+      tailScrapePos:d.tailScrapePos,forkTop:d.forkTop,headlight:d.headlight,
+      taillight:d.taillight,customImageFit:d.customImageFit||null,pivots:d.pivots||null
+    };
+    this.syncPivots(d);
+    Store.set('calOverrides',all);
+    Game.refreshFromGarage();
+    this.sync();
+  },
+  nudge(dx,dy){
+    const d=this.curDef(),k=this.sel;
+    if(k==='wheelRadius'){
+      const dr=round((dy!==0?dy:dx)*1000)/1000;
+      const nr=clamp(+(d.wheelRadius.rear+dr).toFixed(3),.12,.48);
+      d.wheelRadius={rear:nr,front:nr};
+    }else if(k==='rearAxle'){
+      // Origin (0,0) bleibt stabil; Sprite + restliche Anker verschieben sich relativ!
+      if(d.customImageFit){d.customImageFit.x0=+(d.customImageFit.x0-dx).toFixed(4);d.customImageFit.y0=+(d.customImageFit.y0-dy).toFixed(4)}
+      d.frontAxle={x:+(d.frontAxle.x-dx).toFixed(3),y:+(d.frontAxle.y-dy).toFixed(3)};
+    }else if(k==='fit'){
+      if(d.customImageFit){d.customImageFit.x0=+(d.customImageFit.x0+dx).toFixed(4);d.customImageFit.y0=+(d.customImageFit.y0+dy).toFixed(4)}
+    }else if(this.isPivotKey(k)){
+      const pv=SuspensionKinematics.getPivots(d);
+      if(pv[k])pv[k]={x:+(pv[k].x+dx).toFixed(3),y:+(pv[k].y+dy).toFixed(3)};
+      d.pivots=pv;
+    }else if(d[k]){
+      d[k]={x:+(d[k].x+dx).toFixed(3),y:+(d[k].y+dy).toFixed(3)};
+    }
+    this.syncPivots(d);
+    this.saveCurrent(d);
+  },
+  screenToLocal(clientX,clientY){
+    const s=Game.s,W=World;if(!s)return null;clientX+=View.ox;
+    const wx=(clientX-(W.W*W.cam.look+W.cam.ox))/W.ppm+W.cam.x;
+    const wy=(W.groundY+W.cam.oy-clientY)/W.ppm;
+    const dx=wx-s.x,dy=wy-s.y,c=cos(-s.th),sn=sin(-s.th);
+    return{x:+(dx*c-dy*sn+s.cx).toFixed(3),y:+(dx*sn+dy*c+s.cy).toFixed(3)};
+  },
+  setFromPointer(clientX,clientY){
+    const p=this.screenToLocal(clientX,clientY);if(!p)return;
+    const d=this.curDef(),k=this.sel;
+    if(k==='wheelRadius'){
+      const dist=clamp(hypot(p.x-d.rearAxle.x,p.y-d.rearAxle.y),.12,.48);
+      d.wheelRadius={rear:+dist.toFixed(3),front:+dist.toFixed(3)};
+    }else if(k==='rearAxle'){
+      if(d.customImageFit){d.customImageFit.x0=+(d.customImageFit.x0-p.x).toFixed(4);d.customImageFit.y0=+(d.customImageFit.y0-p.y).toFixed(4)}
+    }else if(k==='fit'){
+      if(d.customImageFit){d.customImageFit.x0=+(p.x-d.customImageFit.w*.5).toFixed(4);d.customImageFit.y0=+(p.y-d.customImageFit.h*.5).toFixed(4)}
+    }else if(k==='frontAxle'){
+      d.frontAxle={x:clamp(p.x,.75,1.75),y:0};
+    }else if(this.isPivotKey(k)){
+      const pv=SuspensionKinematics.getPivots(d);
+      pv[k]={x:p.x,y:p.y};d.pivots=pv;
+    }else{
+      d[k]={x:p.x,y:p.y};
+    }
+    this.syncPivots(d);
+    this.saveCurrent(d);
+  },
+  reset(){
+    const d=this.curDef(),o=d._orig;if(!o)return;
+    this.applyToDef(d,o);
+    const all=Store.get('calOverrides',{});delete all[d.id];Store.set('calOverrides',all);
+    Game.refreshFromGarage();this.sync();
+    HUD.pop( L_('Anker zurückgesetzt'),d.name,'good');
+  },
+  exportText(d){
+    return JSON.stringify({
+      id:d.id,
+      rearAxle:d.rearAxle,frontAxle:d.frontAxle,wheelRadius:d.wheelRadius,
+      seatPos:d.seatPos,footpegPos:d.footpegPos,footpegPos2:d.footpegPos2,
+      handlebarPos:d.handlebarPos,tailScrapePos:d.tailScrapePos,
+      forkTop:d.forkTop,headlight:d.headlight,taillight:d.taillight,
+      pivots:d.pivots||null,
+      customImageFit:d.customImageFit||null
+    },null,2);
+  },
+  copy(){
+    const txt=this.exportText(this.curDef());
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(()=>HUD.pop( L_('Anker kopiert'), L_('JSON in Zwischenablage'),'good')).catch(()=>this.fallbackCopy(txt));
+    }else this.fallbackCopy(txt);
+  },
+  fallbackCopy(txt){
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;left:-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');HUD.pop( L_('Anker kopiert'), L_('JSON in Zwischenablage'),'good')}catch(_){HUD.pop( L_('Kopie fehlgeschlagen'), L_('Bitte Konsole prüfen'),'fail');console.log(txt)}
+    ta.remove();
+  },
+  sync(){
+    const d=this.curDef(),k=this.sel;
+    document.querySelectorAll('#calBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+    let txt=d.name+' · '+k+'\n';
+    if(k==='wheelRadius')txt+='rear: '+d.wheelRadius.rear.toFixed(3)+' m  front: '+d.wheelRadius.front.toFixed(3)+' m';
+    else if(k==='fit'&&d.customImageFit)txt+='x0: '+d.customImageFit.x0.toFixed(4)+'  y0: '+d.customImageFit.y0.toFixed(4)+'  w: '+d.customImageFit.w.toFixed(3)+'  h: '+d.customImageFit.h.toFixed(3);
+    else if(this.isPivotKey(k)){const pv=SuspensionKinematics.getPivots(d);txt+=pv[k]?('x: '+pv[k].x.toFixed(3)+' m  y: '+pv[k].y.toFixed(3)+' m'): L_('(nicht definiert)')}
+    else if(d[k])txt+='x: '+d[k].x.toFixed(3)+' m  y: '+d[k].y.toFixed(3)+' m';
+    else txt+= L_('(nicht definiert)');
+    const _cr=$('calRead');if(_cr)_cr.textContent=txt;
+  },
+  draw(g,d,v){
+    if(!this.open||Game.mode!=='menu')return;
+    const W=World,m=W.ppm,pulse=1+.18*sin(Game.t*7);
+    g.save();
+    g.translate(W.sx(v.x),W.sy(v.y));g.scale(m,-m);g.rotate(v.th);g.translate(-v.cx,-v.cy);
+    if(d.customImageFit&&this.sel==='fit'){
+      const f=d.customImageFit;g.strokeStyle='#4fd6c0';g.lineWidth=2/m;g.setLineDash([8/m,6/m]);
+      g.strokeRect(f.x0,f.y0,f.w,f.h);g.setLineDash([]);
+    }
+    for(const it of this.keys){
+      let p=null;
+      if(it.k==='wheelRadius'){
+        g.strokeStyle=this.sel==='wheelRadius'?'#ffcc00':'rgba(255,204,0,.45)';
+        g.lineWidth=(this.sel==='wheelRadius'?2.5:1.2)/m;
+        g.beginPath();g.arc(d.rearAxle.x,d.rearAxle.y,d.wheelRadius.rear,0,TAU);g.stroke();
+        g.beginPath();g.arc(d.frontAxle.x,d.frontAxle.y,d.wheelRadius.front,0,TAU);g.stroke();
+        continue;
+      }else if(it.k==='fit')continue;
+      else if(this.isPivotKey(it.k)){const pv=SuspensionKinematics.getPivots(d);p=pv[it.k]}
+      else p=d[it.k];
+      if(!p)continue;
+      const act=it.k===this.sel,r=(act?.034*pulse:.020);
+      g.strokeStyle='rgba(0,0,0,.85)';g.lineWidth=3.5/m;
+      g.beginPath();g.moveTo(p.x-r,p.y);g.lineTo(p.x+r,p.y);g.moveTo(p.x,p.y-r);g.lineTo(p.x,p.y+r);g.stroke();
+      g.strokeStyle=it.c;g.lineWidth=1.8/m;
+      g.beginPath();g.moveTo(p.x-r,p.y);g.lineTo(p.x+r,p.y);g.moveTo(p.x,p.y-r);g.lineTo(p.x,p.y+r);g.stroke();
+      if(act){g.beginPath();g.arc(p.x,p.y,r*.8,0,TAU);g.stroke()}
+    }
+    g.restore();
+  }
+};
+
+/* Auf welcher Seite sitzt die Aussparung? iOS meldet links und rechts immer den gleichen Rand, auch auf der Seite ohne Kamera. In der Werkstatt blieb dort ein leerer Streifen */
+const Notch={set(){let a=0;try{a=(parent.orientation!==undefined?parent.orientation:window.orientation)||0}catch(_){a=window.orientation||0}const e=document.documentElement.classList,q=/iPhone/.test(navigator.userAgent)&&innerWidth>innerHeight;e.toggle('nL',q&&a===90);e.toggle('nR',q&&a===-90)}};
+/* ---------- TEMPO-GEFÜHL ----------
+ * Alles hängt am echten Tempo und an der echten Beschleunigung, nichts läuft nach festem Muster. Abschaltbar unter Grafik > Kamera, bei reduzierter Bewegung von selbst aus.
+ * lag = wie weit das Fahrzeug der Kamera beim Gasgeben davonzieht (beim Bremsen holt sie es ein), rum = Vibration, hit = etwas ist gerade dicht vorbeigeflogen */
+Object.assign(World,{
+  /* ---- Gefälle ----
+   * tl = Neigung im Bild (rad), blendet beim Losfahren ein. slant dreht alles, was auf der Straße steht, um den Punkt unter dem Fahrzeug.
+   * Dabei wird das Bild kurz breiter gerechnet, damit an den gedrehten Ecken nichts fehlt */
+  tl:0,
+  slant(g,fn){
+    const t=this.tl;if(!(abs(t)>.0006)){fn();return}const c=this.cam,W=this.W,l=c.look,E=ceil(this.H*sin(abs(t))+W*(1-cos(t))+10),PX=W*l+c.ox,PY=this.groundY+c.oy;
+    g.save();g.translate(PX,PY);g.rotate(t);g.translate(-PX-E,-PY);this.W=W+2*E;c.look=(W*l+E)/this.W;try{fn()}finally{this.W=W;c.look=l;g.restore()}
+  },
+  // Häuser und Lücken werden einmal gemalt und dann wie Kulissen gestellt. Höchstens eine neue je Bild im Voraus
+  haus(k,now){
+    const P=Math.round(min(172,this.base*1.15*this.q)),K=P+this.tod+(Fx.toon?'t':'');if(this.hk!==K){this.hk=K;this.hm=new Map()}let c=this.hm.get(k);if(c||!now)return c;const L=k<0,w=L?6.6:SC.BH[k].w,up=5.2,dn=1.5,pad=.18;c=this.canvas((w+2*pad)*P,(up+dn)*P);const g=c.getContext('2d',Fx.toon?{willReadFrequently:true}:undefined);g.setTransform(P,0,0,P,pad*P,up*P);g.lineCap='round';g.lineJoin='round';L?SC.bluecke(g,-1-k):SC.casa(g,k);if(Fx.toon)c=Toon.pic(c,{n:7,soft:.30,k:.55,r:2,full:1});c.m=[w+2*pad,up+dn,pad,up];this.hm.set(k,c);return c;
+  }
+});
+const Tempo={
+  lag:0,lagV:0,ax:0,pv:0,t:0,rum:0,hit:0,v:0,o:0,sp:{},
+  get on(){return Store.get('tempoFx',true)!==false&&!World.calm},
+  F:1.85,
+  reset(){this.lag=this.lagV=this.ax=this.rum=this.hit=0;this.pv=0;this.i0=undefined},
+  step(dt,s,c){
+    if(this.s!==s){this.s=s;this.reset();this.pv=s.vx}
+    const v=this.v=abs(s.vx),W=World,on=this.on&&!s.crashed;if(dt<=0)return;this.t+=dt;
+    const a=clamp((s.vx-this.pv)/dt,-30,30);this.pv=s.vx;this.ax+=(a-this.ax)*(1-exp(-dt*7));
+    // Feder zwischen Fahrzeug und Kamera, in Bildbreiten
+    const q=this.ax,want=on?(q>0?.078*(1-exp(-q/5.2)):-.062*(1-exp(q/7))):0;this.lagV+=((want-this.lag)*16-this.lagV*7.2)*dt;this.lag+=this.lagV*dt;
+    // Vibration: rauer Boden, mehr Tempo, mehr Kraft. Rollt das Rad nicht auf der Straße, ist es ruhig
+    const gr=(s.rear.on?.7:0)+(s.front.on?.3:0),d=W.P.dirt?2.1:W.P.snow?.8:W.P.space?.5:1,n=.72+.38*sin(this.t*2.3)*sin(this.t*5.1+1),r=on?(.30*smooth(6,20,v)+.75*smooth(16,45,v)+1.05*smooth(38,95,v))*gr*d*n:0;this.rum+=(r-this.rum)*(1-exp(-dt*6));
+    const A=this.rum*W.u*.95,t=this.t;c.ox+=this.lag*W.W+A*.55*(sin(t*83)+.6*sin(t*127+1.7));c.oy+=A*(sin(t*97+.6)+.55*sin(t*61+2.1)+.35*sin(t*139));this.hit*=exp(-dt*13);
+  },
+  // Kleine Bilder für den Vordergrund, einmal gemalt und in drei Stufen waagerecht verwischt
+  pic(k,b){
+    const P=World.P,key=k+b+World.tod+(Fx.toon?'t':'');let c=this.sp[key];if(c)return c;const S=World.u*1.15*min(2,World.dpr||1),w=ceil((150+[0,60,150][b])*S),h=ceil(130*S),x0=w/2,m=World.canvas(ceil(150*S),h),g=m.getContext('2d'),n=P.night,D=(P.amb&&P.amb.length===3?P.amb:[1,1,1]).map(v=>clamp(v*(n?.62:1),.25,1.1)),C=(r,q,z)=>'rgb('+[r*D[0],q*D[1],z*D[2]].map(v=>round(clamp(v,0,255))).join()+')';g.setTransform(S,0,0,S,75*S,h);g.lineCap='round';
+    if(k==='g'||k==='h'){const G={desert:[[150,128,74],[176,150,92]],mx:[[92,96,46],[118,112,58]],autumn:[[150,108,44],[176,132,58]],sunset:[[86,84,52],[116,104,62]],noon:[[118,130,66],[148,156,84]]}[World.tod]||[[70,104,46],[98,134,62]];for(let i=0;i<34;i++){const a=(hash(i*3.1+(k==='h'?9:0))-.5)*1.5,l=34+64*hash(i*5.7+(k==='h'?4:0)),x=(hash(i*1.9)-.5)*66,q=G[i%2];g.strokeStyle=C(q[0],q[1],q[2]);g.lineWidth=3.4+2.4*hash(i);g.beginPath();g.moveTo(x,4);g.quadraticCurveTo(x+a*10,-l*.6,x+a*42,-l);g.stroke()}}
+    else if(k==='p'){const s=P.snow;g.fillStyle=s?C(230,96,24):C(236,238,238);g.beginPath();g.moveTo(-9,6);g.lineTo(-8,-104);g.lineTo(8,-112);g.lineTo(9,6);g.closePath();g.fill();g.fillStyle=C(26,28,32);if(s)for(const y of[-92,-56,-20])g.fillRect(-9,y,18,16);else{g.fillRect(-9,-92,18,26);g.fillStyle=n?'#ffcf7a':'#f4a02a';g.fillRect(-5,-87,10,16)}}
+    else if(k==='b'){g.fillStyle=C(58,64,72);g.beginPath();g.roundRect?g.roundRect(-13,-88,26,96,9):g.rect(-13,-88,26,96);g.fill();g.fillStyle=n||P.indoor?'#ffd98a':C(240,242,244);g.fillRect(-13,-72,26,10);g.fillStyle='rgba(255,255,255,.14)';g.fillRect(-9,-84,5,88)}
+    else{g.fillStyle=C(104,102,100);g.beginPath();g.ellipse(0,0,52,34,0,PI,TAU);g.fill();g.fillStyle=C(136,134,130);g.beginPath();g.ellipse(-10,-6,30,20,0,PI,TAU);g.fill()}
+    c=World.canvas(w,h);const x=c.getContext('2d'),N=[1,22,44][b],L=[0,50,132][b]*S;x.globalCompositeOperation='lighter';for(let i=0;i<N;i++){x.globalAlpha=1/N;x.drawImage(m,x0-m.width/2+(N===1?0:(i/(N-1)-.5)*L),0)}
+    c.S=S;this.sp[key]=c;return c;
+  },
+  // Striche auf der Fahrbahn: so lang wie der Weg in einem 40stel einer Sekunde
+  road(g){
+    const v=this.v;if(!this.on||Game.mode!=='ride'||v<9||Fx.v.blur<1)return;const W=World,m=W.ppm,gy=W.groundY+W.cam.oy,k=smooth(9,42,v),l=min(2.6,v/38)*m,dirt=!!W.P.dirt,yF=gy-(dirt?.02:.44)*m,h=(dirt?.44:.72)*m,q=Fx.v.blur>1?.62:1.1;
+    g.save();g.lineCap='butt';for(const [z,c] of[[0,W.P.snow?'rgba(120,140,160,':'rgba(255,255,255,'],[1,W.P.snow?'rgba(90,110,130,':'rgba(0,0,0,']]){g.strokeStyle=c+((z?.17:.11)*k).toFixed(3)+')';g.lineWidth=max(1,.017*m);g.beginPath();W.each(q,3,(x,i)=>{if((i&1)!==z)return;const y=yF+hash(i*3.7)*h,X=W.sx(x+hash(i*1.3)*q);g.moveTo(X,y);g.lineTo(X+l*(.5+.8*hash(i*7.1)),y)});g.stroke()}g.restore();
+  },
+  front(g){
+    const W=World,v=this.v;if(!this.on||Game.mode!=='ride'||v<4){this.i0=undefined;return}
+    const m=W.ppm*this.F,al=smooth(4.5,13,v),city=/downtown|tunnel|factory|gym|neon|brazil/.test(W.tod)||W.P.indoor,moon=W.P.space,o=W.cam.x*m-W.W*W.cam.look-W.cam.ox,k=W.uH*.0031*[1,1.22,.82][gameState.ui.camMode||0],b=Fx.v.blur<1?0:v<15?0:v<34?1:2,H=W.H,y0=H+W.cam.oy*1.6+10*k;
+    // Dichte: Gras alle paar Meter, Pfosten in festem Abstand. Der feste Abstand gibt den Takt, den man hört und sieht
+    const put=(p,x,s)=>{const c=this.pic(p,b),z=k*s/(c.S)*1;g.drawImage(c,x-c.width*z/2,y0-c.height*z,c.width*z,c.height*z)};
+    g.save();g.globalAlpha=al*(b===2?.92:.96);
+    if(!city&&!W.P.snow){const st=2.6*m;for(let i=floor((o-160*k)/st);i<=floor((o+W.W+160*k)/st);i++){const q=hash(i*3.3);if(q>(moon?.22:.60))continue;put(moon?'r':q<.3?'g':'h',i*st-o+hash(i)*st*.6,(moon?.55:.52)+.34*hash(i*5.1))}}
+    const sp=(city?9:14)*m,n0=floor(o/sp),n1=floor((o+W.W)/sp);if(!moon&&W.tod!=='gym')for(let i=n0-1;i<=n1+1;i++)put(city?'b':'p',i*sp-o+sp*.5,.66);
+    // Pfosten fliegt am Fahrer vorbei: kurzer Luftstoß im Ton
+    const p=floor((o+W.W*W.cam.look)/sp+.5);if(this.i0!==undefined&&p!==this.i0&&!moon)this.hit=1;this.i0=p;g.restore();
+    // Luft: feine Striche, erst ab etwa 90 km/h, oben und unten, nicht vor dem Fahrer
+    if(!Fx.toon&&Fx.v.part>0&&!moon){const q=smooth(24,72,v);if(q>.02){const t=this.t;g.save();g.lineCap='round';g.strokeStyle=W.P.night||W.P.indoor?'rgba(196,214,255,1)':'rgba(255,255,255,1)';for(let i=0;i<14;i++){const f=(t*(1.6+1.3*hash(i*3))*(.6+v/60)+hash(i*7))%1.3,e=floor(t*(1.6+1.3*hash(i*3))*(.6+v/60)+hash(i*7)),u=hash(i*5+e*3.1),y=H*(u<.6?.05+.32*u:.70+.36*(u-.6)),x=W.W*(1.12-f*1.2),l=W.W*(.05+.16*hash(i))*(.4+.8*q);g.globalAlpha=(.05+.13*hash(i*2.3))*q;g.lineWidth=max(1,W.uH*(.0016+.0022*hash(i*4)));g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y);g.stroke()}g.restore()}}
+    // Tunnelblick: Der Rand wird ab etwa 110 km/h dunkler
+    if(!Fx.toon&&Fx.v.blur>0){const q=smooth(30,95,v);if(q>.02){const w=W.W+'x'+H;if(this.vk!==w){this.vk=w;const c=this.vc=W.canvas(96,54),x=c.getContext('2d'),G=x.createRadialGradient(40,29,20,48,29,62);G.addColorStop(0,'rgba(6,9,14,0)');G.addColorStop(.55,'rgba(6,9,14,.12)');G.addColorStop(1,'rgba(6,9,14,.72)');x.fillStyle=G;x.fillRect(0,0,96,54)}g.save();g.globalAlpha=.62*q;g.imageSmoothingEnabled=true;g.drawImage(this.vc,0,0,W.W,H);g.restore()}}
+  }
+};
+const Main={
+  gfx(v){if(v!==undefined)Fx.setPreset(v);return Fx.preset},
+  cv:$('game'),g:null,last:0,
+  resize(){
+    const H=View.H,W=View.W;if(W<2||H<2||!this.cv)return;World.uH=innerHeight;
+    if(!Fx.v)Fx.apply(true);const q=Fx.v.res,D=min(devicePixelRatio||1,3),ec=Fx.v.eco,mx=Fx.v.max,dpr=clamp((ec?(D>1?1.5:1):mx?max(D,1.5):D*[.5,.75,1][q])*(Fx.v.scale||1),.5,3),c=this.cv;
+    const k=min(1,sqrt((ec?1.3e6:mx?9.5e6:[2.2e6,3.6e6,7e6][q])/(W*H*dpr*dpr)));this.dpr=dpr*k;c.width=round(W*this.dpr);c.height=round(H*this.dpr);World.resize(W,H,this.dpr);
+  },
+  // Zwei Tabs würden sich gegenseitig Credits und Käufe überschreiben: nur der zuletzt geöffnete speichert
+  tabGuard(){
+    addEventListener('storage',e=>{
+      if(e.key!==Config.STORE||e.newValue===null||Store.locked)return;
+      Store.locked=true;Game.setPaused(true);Input.clear();
+      const m=Phone.el('div','modal', L_('<div class="sheet" style="padding:22px;gap:12px"><b style="font:700 24px/1.15 var(--cond)">Das Spiel ist in einem anderen Tab offen</b><span style="font-size:15px;line-height:1.45;color:var(--muted)">Hier wird nichts mehr gespeichert, damit dein Geld und deine Käufe stimmen.</span></div>')),x=Phone.el('button','go', L_('Hier weiterspielen'));
+      m.style.zIndex='95';m.setAttribute('role','alertdialog');x.addEventListener('click',()=>location.reload());m.firstChild.append(x);document.body.append(m);x.focus();
+    });
+    Store.set('tab',Date.now()+'-'+random().toString(36).slice(2)); // meldet diesen Tab bei allen anderen als neuesten an
+  },
+  draw(v){
+    if(!World.bg||!World.road||!World.W||!World.H||BauUI.offen||Halle.offen)return;
+    const g=this.g;g.setTransform(this.dpr,0,0,this.dpr,0,0);
+    if(Game.mode==='menu'){if(Workshop.isOpen)World.workshopBackdrop(g);else Stage.draw(g)}
+    else if(Fx.v.eco){ // Cartoon: die Umgebung gröber rechnen, Fahrzeug und Figur kommen danach scharf darüber
+      const q=this.dpr*World.lowQ(),w=ceil(World.W*q),h=ceil(World.H*q),c=this.lo||(this.lo=document.createElement('canvas')),x=this.lx||(this.lx=c.getContext('2d',{alpha:false}));
+      if(c.width!==w||c.height!==h){c.width=w;c.height=h}x.setTransform(q,0,0,q,0,0);x.imageSmoothingQuality='low';World.backdrop(x,Game.t);World.slant(x,()=>{World.bridge(x,Game.t);Lit.ground(x)});Lit.trail(x);Toon.speed(x,World.W,World.groundY,abs(World.vRef||0),Game.t);Wx.back(x);g.drawImage(c,0,0,w/q,h/q);
+    }else{World.backdrop(g,Game.t);World.slant(g,()=>{World.bridge(g,Game.t);Tempo.road(g);Lit.ground(g)});Lit.trail(g);Lit.scene(g);Wx.back(g)}
+    World.slant(g,()=>{Wx.fan(g,v);Kick.line(g);Cop.draw(g);Netz.male(g);if(TuneMax.zeigt(Game.def)){if(Stage.k&&TuneMax.an(Game.def.id))Stage.k=Stage.to=0;TuneMax.hinten(g,Game.def,v);VehicleRenderer.draw(g,Game.def,v,false);TuneMax.vorn(g,Game.def,v)}else VehicleRenderer.draw(g,Game.def,v,false);
+    if(typeof Calibrator!=='undefined')Calibrator.draw(g,Game.def,v);
+    Debris.draw(g);World.drawParts(g);if(Game.mode==='ride'){Sparks.light(g);Sparks.draw(g);if(World.P.traf)Traffic.front(g);}});if(!Workshop.isOpen){if(Game.mode==='ride'||Wx.fix)Wx.front(g);if(World.P.snow)Snow.fall(g,1)}
+    Tempo.front(g);Kick.glow(g);Cop.glow(g);Netz.namen(g);
+    if(Game.mode==='menu'&&!Workshop.isOpen)Menu.shade(g);if(View.on)View.edge(g);
+    if(Game.slow<.9&&Game.cine){const h=World.H*.055;g.fillStyle='rgba(6,10,14,.85)';g.fillRect(0,0,World.W,h);g.fillRect(0,World.H-h,World.W,h)}
+  },
+  // Nur Handys/Tablets: am PC darf das Fenster schmal sein
+  portrait(){
+    // Nur Handy und Tablet bitten ums Drehen. Am PC darf das Fenster auch schmal sein, sonst verdeckt der Hinweis alles
+    const p=innerHeight>innerWidth&&document.body.classList.contains('touch')&&matchMedia('(pointer:coarse)').matches;
+    if(p!==gameState.ui.portrait){gameState.ui.portrait=p;document.body.classList.toggle('portrait',p);Input.clear();AudioEngine.scene(!p&&!Game.paused)}
+    return p;
+  },
+  // Genau eine Schleife: ein neuer Start ersetzt den offenen Frame, statt eine zweite Schleife zu öffnen
+  loop(){cancelAnimationFrame(this.raf);this.raf=requestAnimationFrame(t=>this.tick(t))},
+  tick(now){
+    this.loop();this.frames=(this.frames||0)+1;
+    if(innerWidth>=2&&innerHeight>=2&&(World.H!==View.H||World.W!==View.W||World.uH!==innerHeight||!World.bg))this.resize();
+    let dt=(now-this.last)/1000;this.last=now;if(!(dt>0)||!World.bg)return;
+    Fx.tick(dt,now);Bug.tick(now);
+    dt=min(dt,Config.MAX_FRAME);
+    Phone.tick(now);
+    if(this.portrait())return; // Hochformat: Spiel steht, Overlay ist sichtbar
+    Pads.sync();const v=Game.frame(dt);Netz.takt(dt,v);this.draw(v);
+    if(Game.mode==='ride'){HUD.update(Game.s);HUD.ride();HUD.fps(now);if(!Game.paused&&!Phone.isOpen)AudioEngine.update(dt,Game.s,Game.slow,Game.t)}
+    else AudioEngine.update(dt,Game.s,1,Game.t);
+  },
+  init(){
+    if(!this.cv)return;
+    this.g=this.cv.getContext('2d',{alpha:false});
+    // Handy oder Tablet? Gefragt wird nach dem Haupt-Zeigegerät, nicht nach der Fensterbreite: Laptops mit Touchscreen und 125 % Zoom galten sonst als Handy
+    const T=Dev.touch();
+    if(T)document.body.classList.add('touch');
+    if(Store.get('analog',T))document.body.classList.add('analog');
+    World.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const _qp=new URLSearchParams(location.search);
+    Config.SUSP_DEBUG=DEBUG;
+    const _qb=_qp.get('bike');if(_qb&&VehicleRegistry.list.some(b=>b.id===_qb))Store.set('car',_qb);
+    if(!TOD[World.tod])World.tod='noon';
+    this.resize();World.setTod(Stage.pin||World.tod);if(Nur.map)Nur.on=1;
+    {const w=v=>Exkl.is(v.id)?1e12+Exkl.L.indexOf(v.id):Rank.rang(v.id)*1e8+(Rules.price('bike',v.id)||0);VehicleRegistry.list.sort((a,b)=>w(a)-w(b))}Phone.init();try{Design.apply()}catch(e){console.warn("Design",e)}Challenges.init();HUD.init();View.init();Kb.init();Tap.init();Slots.init();Keys.init();Input.init();Pads.init();Look.apply();Calibrator.init();Workshop.init();Settings.init();Chat.init();AdminPanel.init();Coach.init();Kick.init();Duell.init();Cop.init();Netz.init();BauUI.init();Halle.init();if(Store.zurueck){Store.save();setTimeout(()=>HUD.toast( L_('Die Supermoto 700 gibt es nicht mehr. Du bekommst %m zurück.').replace('%m',fmtCr(Store.zurueck)),'ok'),1600)}$('duClose').addEventListener('click',()=>Modal.hide($('duModal')));CarTip.init();setTimeout(()=>{if(!Modal.openEl)CarTip.show()},900);Pick.init();Garage.init();Game.start();setTimeout(()=>Garage.warm(),1500);Garage.sync();this.tabGuard();if(_qp.get('autostart')!=='1')Dev.init();
+    if(_qp.get('autostart')==='1')Garage.close();
+    AudioEngine.session();AudioEngine.scene(true);
+    let rz,suspT=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{this.resize();HUD.tk=''},60)});
+    const nach=()=>{Notch.set();if(World.uH!==innerHeight||World.W!==View.W)this.resize();Pads.sk='';Pads.sync()};Notch.set();addEventListener('orientationchange',()=>{for(const t of[60,250,700,1500])setTimeout(nach,t)});addEventListener('pageshow',()=>setTimeout(nach,300));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(nach,120));
+    document.addEventListener('visibilitychange',()=>{
+      this.last=performance.now();const c=AudioEngine.ctx;clearTimeout(suspT);
+      AudioEngine.silent();
+      if(document.hidden){
+        Input.clear();Game.setPaused(true);Challenges.flush();
+        if(c&&AudioEngine.n&&AudioEngine.n.master){
+          const g=AudioEngine.n.master.gain,t=c.currentTime;
+          g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.04);
+          suspT=setTimeout(()=>{if(document.hidden)c.suspend().catch(()=>{})},55);
+        }else if(c)c.suspend().catch(()=>{});
+      }else if(c){
+        AudioEngine.check=true;AudioEngine.lastT=-1;AudioEngine.wake();
+      }
+    });
+    this.last=performance.now();this.loop();setTimeout(()=>AudioEngine.load(),60);
+    setTimeout(()=>{const cur=Store.get('car','pedelec');for(const v of VehicleRegistry.list)if(v.id===cur||!v.art2)for(const k of['customImage','customRearWheel','customFrontWheel','customSwingarm','customForkLower','customWheelOverlay'])if(v[k])VehicleRenderer.img(v[k])},120);
+  }
+};
+Main.init();
+window.WHEELIE={Netz,Bau,BT,Halle,HA,Traffic,Rank,Wx,Debris,Daily,Bug,Toon,View,RollSnd,EngSynth,CHARS,Flow,OUTFITS,Sparks,Act,OW,Kid,Dirt,Coach,CarTip,Pick,Dots,Stage,PEDAL,GEAR,Gear,COSMO,Cosmo,MotoArt,SCR,Settings,Chat,CHAT_CODES,AdminPanel,SaveTool,Vesc,Mech,Fx,Lit,Dev,Thumb,VehicleRegistry,Keys,Pads,HUDX:HUD,TOD,SCENES,MAP_META,Rules,Wallet,Unlock,TRICK_SET,Slots,Fit,STAND,SEAT,KUBAR,BODIES,HANDS,HANDS_OK,TrickLayers,comboOk,comboName,fmtCr,fmtPS,psNum,isLocked,partFits,migratePart,TUNING_MATRIX,Workshop,partById,gameState,Challenges,driveInfo,TRICK_POSES,TRICKS,Config,VehicleRegistry,SuspensionKinematics,ThrottleRig,TuningSystem,BRAKE_LAYOUTS,WHEELIE_BARS,PARTS_CATALOG,Phone,isScooter,Physics,AudioEngine,World,VehicleRenderer,ClothSim,RiderIK,Calibrator,Garage,Game,Input,Store,Main,Modal,HUD};
+/* TONQUELLEN (alle CC0, freesound.org, über den Datensatz ESC-50 von Karol J. Piczak)
+ * Wind: „roaring wind“ 117773 und „winter wind 01a“ 117504 von klangfabrik. Brandung: „sea waves atmo“ 208810 von monotraum. Schritte: „Fotsteg på asfalt“ 94343 von Ryding.
+ * Klicks: „Mouse clicks and scroll wheel“ 146877 von tgfcoder, „mouseclicks“ 192068 von OliGon. Blech: „Open a can“ 215635 von edhutschek, „open_can“ 147343 von fuzzpapi.
+ * Rattern: „Analog Timer“ 209698 von EagleStealthTeam. Schrauber: „Vacuum cleaner“ 231551 von MrAuralization.
+ * MOTOREN (alle CC0, freesound.org). Aerox und Kickstart: „moped-start-go-return-stop“ 127592 von ahnoj. Speedfight 2: „Gilera Runner SP50“ 140384 von lovretta. Jetforce: „Aprilia SR-50“ 591372 von dif1891.
+ * YZ125: „Motocross bike starting and ticking over“ (Yamaha DTR 125) 175964 von kristian321. 300 EXC: „motorbike crm 250 cc onboard ride pullaway“ 148868 von martian.
+ * 250 SX-F und KX450: „motorcycle dirt bike motocross start idle, rev, stop, kick start“ 450034 von kyles, Standgas der KX450: „Suzuki DRZ with starts and passages in the forest“ 671044 von Flares.fr.
+ * GSX-R und H2R: „hayabusa1“ 49326 und „hayabusa2“ 49327 von Heigh-hoo. RSV4 und MTT: dieselben Zündungen im Takt eines V4, Standgas und Start aus „Ducati Panigale V4“ 584115 von rsn267. */
+</script>
+</body>
+</html>
