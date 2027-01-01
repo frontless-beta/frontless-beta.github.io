@@ -1,0 +1,363 @@
+kBottomPivot',l:'ShockBot',c:'#ffd166'},
+    {k:'headlight',l: L_('Scheinw.'),c:'#ffffff'},
+    {k:'taillight',l: L_('Rückl.'),c:'#ff2244'},
+    {k:'fit',l:'Sprite',c:'#4fd6c0'}
+  ],
+  init(){
+    // Lade gespeicherte Kalibrierungen (über Store mit try/catch)
+    const ov=Store.get('calOverrides',{});
+    for(const id in ov){
+      const d=VehicleRegistry.list.find(x=>x.id===id);
+      if(d)this.applyToDef(d,ov[id]);
+    }
+    const box=$('calBtns');if(!box)return;
+    box.textContent='';
+    for(const it of this.keys){
+      const b=document.createElement('button');
+      b.textContent=it.l;b.dataset.k=it.k;b.style.borderLeft='3px solid '+it.c;
+      b.addEventListener('click',()=>{this.sel=it.k;this.sync()});
+      box.append(b);
+    }
+    const db=$('calDebugBtn');if(db)db.addEventListener('click',()=>Garage.toggleSuspDebug());
+    if($('calCopy'))$('calCopy').addEventListener('click',()=>this.copy());
+    if($('calReset'))$('calReset').addEventListener('click',()=>this.reset());
+    if($('calClose'))$('calClose').addEventListener('click',()=>this.toggle(false));
+  },
+  syncPivots(d){
+    if(!d)return;
+    const pv=SuspensionKinematics.getPivots(d);
+    pv.rearAxleRest={x:+d.rearAxle.x,y:+d.rearAxle.y};
+    pv.frontAxleRest={x:+d.frontAxle.x,y:+d.frontAxle.y};
+    if(d.forkTop)pv.forkCrownPivot={x:+d.forkTop.x,y:+d.forkTop.y};
+    if(!d.pivots)d.pivots=pv;
+  },
+  isPivotKey(k){return k==='swingarmPivot'||k==='shockTopPivot'||k==='shockBottomPivot'},
+  applyToDef(d,o){
+    if(!o||typeof o!=='object')return;
+    // Nur endliche Zahlen übernehmen – sonst würde ein defekter Save die Physik mit NaN füllen
+    const okNum=v=>v&&typeof v==='object'&&Object.values(v).every(q=>typeof q!=='number'||Number.isFinite(q)),okPt=v=>okNum(v)&&Number.isFinite(+v.x)&&Number.isFinite(+v.y);
+    o=Object.assign({},o);for(const k of Object.keys(o))if(o[k]&&k!=='pivots'&&(k==='wheelRadius'?!(o[k].rear>.05&&o[k].front>.05):k==='customImageFit'?!okNum(o[k]):!okPt(o[k])))delete o[k];
+    if(o.pivots){const pv={};for(const k in o.pivots)if(okPt(o.pivots[k]))pv[k]=o.pivots[k];o.pivots=pv}
+    for(const k of['frontAxle','seatPos','footpegPos','footpegPos2','handlebarPos','tailScrapePos','forkTop','headlight','taillight']){
+      if(o[k])d[k]={x:+o[k].x,y:+o[k].y};
+    }
+    if(o.wheelRadius)d.wheelRadius={rear:+o.wheelRadius.rear,front:+o.wheelRadius.front};
+    if(o.customImageFit&&d.customImageFit)d.customImageFit=Object.assign({},d.customImageFit,o.customImageFit);
+    if(o.pivots&&d.pivots){
+      for(const pk of['swingarmPivot','shockTopPivot','shockBottomPivot','forkCrownPivot','rearAxleRest','frontAxleRest']){
+        if(o.pivots[pk])d.pivots[pk]={x:+o.pivots[pk].x,y:+o.pivots[pk].y};
+      }
+    }
+    this.syncPivots(d);
+  },
+  toggle(force){
+    const _cp=$('calPanel');if(!_cp)return;if(Game.mode!=='menu'){this.open=false;_cp.hidden=true;return}
+    this.open=force===undefined?!this.open:!!force;
+    _cp.hidden=!this.open;
+    if(this.open)this.sync();
+  },
+  curDef(){return VehicleRegistry.get(Store.get('car','pedelec'))},
+  saveCurrent(d){
+    const all=Store.get('calOverrides',{});
+    all[d.id]={
+      frontAxle:d.frontAxle,wheelRadius:d.wheelRadius,seatPos:d.seatPos,
+      footpegPos:d.footpegPos,footpegPos2:d.footpegPos2,handlebarPos:d.handlebarPos,
+      tailScrapePos:d.tailScrapePos,forkTop:d.forkTop,headlight:d.headlight,
+      taillight:d.taillight,customImageFit:d.customImageFit||null,pivots:d.pivots||null
+    };
+    this.syncPivots(d);
+    Store.set('calOverrides',all);
+    Game.refreshFromGarage();
+    this.sync();
+  },
+  nudge(dx,dy){
+    const d=this.curDef(),k=this.sel;
+    if(k==='wheelRadius'){
+      const dr=round((dy!==0?dy:dx)*1000)/1000;
+      const nr=clamp(+(d.wheelRadius.rear+dr).toFixed(3),.12,.48);
+      d.wheelRadius={rear:nr,front:nr};
+    }else if(k==='rearAxle'){
+      // Origin (0,0) bleibt stabil; Sprite + restliche Anker verschieben sich relativ!
+      if(d.customImageFit){d.customImageFit.x0=+(d.customImageFit.x0-dx).toFixed(4);d.customImageFit.y0=+(d.customImageFit.y0-dy).toFixed(4)}
+      d.frontAxle={x:+(d.frontAxle.x-dx).toFixed(3),y:+(d.frontAxle.y-dy).toFixed(3)};
+    }else if(k==='fit'){
+      if(d.customImageFit){d.customImageFit.x0=+(d.customImageFit.x0+dx).toFixed(4);d.customImageFit.y0=+(d.customImageFit.y0+dy).toFixed(4)}
+    }else if(this.isPivotKey(k)){
+      const pv=SuspensionKinematics.getPivots(d);
+      if(pv[k])pv[k]={x:+(pv[k].x+dx).toFixed(3),y:+(pv[k].y+dy).toFixed(3)};
+      d.pivots=pv;
+    }else if(d[k]){
+      d[k]={x:+(d[k].x+dx).toFixed(3),y:+(d[k].y+dy).toFixed(3)};
+    }
+    this.syncPivots(d);
+    this.saveCurrent(d);
+  },
+  screenToLocal(clientX,clientY){
+    const s=Game.s,W=World;if(!s)return null;clientX+=View.ox;
+    const wx=(clientX-(W.W*W.cam.look+W.cam.ox))/W.ppm+W.cam.x;
+    const wy=(W.groundY+W.cam.oy-clientY)/W.ppm;
+    const dx=wx-s.x,dy=wy-s.y,c=cos(-s.th),sn=sin(-s.th);
+    return{x:+(dx*c-dy*sn+s.cx).toFixed(3),y:+(dx*sn+dy*c+s.cy).toFixed(3)};
+  },
+  setFromPointer(clientX,clientY){
+    const p=this.screenToLocal(clientX,clientY);if(!p)return;
+    const d=this.curDef(),k=this.sel;
+    if(k==='wheelRadius'){
+      const dist=clamp(hypot(p.x-d.rearAxle.x,p.y-d.rearAxle.y),.12,.48);
+      d.wheelRadius={rear:+dist.toFixed(3),front:+dist.toFixed(3)};
+    }else if(k==='rearAxle'){
+      if(d.customImageFit){d.customImageFit.x0=+(d.customImageFit.x0-p.x).toFixed(4);d.customImageFit.y0=+(d.customImageFit.y0-p.y).toFixed(4)}
+    }else if(k==='fit'){
+      if(d.customImageFit){d.customImageFit.x0=+(p.x-d.customImageFit.w*.5).toFixed(4);d.customImageFit.y0=+(p.y-d.customImageFit.h*.5).toFixed(4)}
+    }else if(k==='frontAxle'){
+      d.frontAxle={x:clamp(p.x,.75,1.75),y:0};
+    }else if(this.isPivotKey(k)){
+      const pv=SuspensionKinematics.getPivots(d);
+      pv[k]={x:p.x,y:p.y};d.pivots=pv;
+    }else{
+      d[k]={x:p.x,y:p.y};
+    }
+    this.syncPivots(d);
+    this.saveCurrent(d);
+  },
+  reset(){
+    const d=this.curDef(),o=d._orig;if(!o)return;
+    this.applyToDef(d,o);
+    const all=Store.get('calOverrides',{});delete all[d.id];Store.set('calOverrides',all);
+    Game.refreshFromGarage();this.sync();
+    HUD.pop( L_('Anker zurückgesetzt'),d.name,'good');
+  },
+  exportText(d){
+    return JSON.stringify({
+      id:d.id,
+      rearAxle:d.rearAxle,frontAxle:d.frontAxle,wheelRadius:d.wheelRadius,
+      seatPos:d.seatPos,footpegPos:d.footpegPos,footpegPos2:d.footpegPos2,
+      handlebarPos:d.handlebarPos,tailScrapePos:d.tailScrapePos,
+      forkTop:d.forkTop,headlight:d.headlight,taillight:d.taillight,
+      pivots:d.pivots||null,
+      customImageFit:d.customImageFit||null
+    },null,2);
+  },
+  copy(){
+    const txt=this.exportText(this.curDef());
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(()=>HUD.pop( L_('Anker kopiert'), L_('JSON in Zwischenablage'),'good')).catch(()=>this.fallbackCopy(txt));
+    }else this.fallbackCopy(txt);
+  },
+  fallbackCopy(txt){
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;left:-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');HUD.pop( L_('Anker kopiert'), L_('JSON in Zwischenablage'),'good')}catch(_){HUD.pop( L_('Kopie fehlgeschlagen'), L_('Bitte Konsole prüfen'),'fail');console.log(txt)}
+    ta.remove();
+  },
+  sync(){
+    const d=this.curDef(),k=this.sel;
+    document.querySelectorAll('#calBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+    let txt=d.name+' · '+k+'\n';
+    if(k==='wheelRadius')txt+='rear: '+d.wheelRadius.rear.toFixed(3)+' m  front: '+d.wheelRadius.front.toFixed(3)+' m';
+    else if(k==='fit'&&d.customImageFit)txt+='x0: '+d.customImageFit.x0.toFixed(4)+'  y0: '+d.customImageFit.y0.toFixed(4)+'  w: '+d.customImageFit.w.toFixed(3)+'  h: '+d.customImageFit.h.toFixed(3);
+    else if(this.isPivotKey(k)){const pv=SuspensionKinematics.getPivots(d);txt+=pv[k]?('x: '+pv[k].x.toFixed(3)+' m  y: '+pv[k].y.toFixed(3)+' m'): L_('(nicht definiert)')}
+    else if(d[k])txt+='x: '+d[k].x.toFixed(3)+' m  y: '+d[k].y.toFixed(3)+' m';
+    else txt+= L_('(nicht definiert)');
+    const _cr=$('calRead');if(_cr)_cr.textContent=txt;
+  },
+  draw(g,d,v){
+    if(!this.open||Game.mode!=='menu')return;
+    const W=World,m=W.ppm,pulse=1+.18*sin(Game.t*7);
+    g.save();
+    g.translate(W.sx(v.x),W.sy(v.y));g.scale(m,-m);g.rotate(v.th);g.translate(-v.cx,-v.cy);
+    if(d.customImageFit&&this.sel==='fit'){
+      const f=d.customImageFit;g.strokeStyle='#4fd6c0';g.lineWidth=2/m;g.setLineDash([8/m,6/m]);
+      g.strokeRect(f.x0,f.y0,f.w,f.h);g.setLineDash([]);
+    }
+    for(const it of this.keys){
+      let p=null;
+      if(it.k==='wheelRadius'){
+        g.strokeStyle=this.sel==='wheelRadius'?'#ffcc00':'rgba(255,204,0,.45)';
+        g.lineWidth=(this.sel==='wheelRadius'?2.5:1.2)/m;
+        g.beginPath();g.arc(d.rearAxle.x,d.rearAxle.y,d.wheelRadius.rear,0,TAU);g.stroke();
+        g.beginPath();g.arc(d.frontAxle.x,d.frontAxle.y,d.wheelRadius.front,0,TAU);g.stroke();
+        continue;
+      }else if(it.k==='fit')continue;
+      else if(this.isPivotKey(it.k)){const pv=SuspensionKinematics.getPivots(d);p=pv[it.k]}
+      else p=d[it.k];
+      if(!p)continue;
+      const act=it.k===this.sel,r=(act?.034*pulse:.020);
+      g.strokeStyle='rgba(0,0,0,.85)';g.lineWidth=3.5/m;
+      g.beginPath();g.moveTo(p.x-r,p.y);g.lineTo(p.x+r,p.y);g.moveTo(p.x,p.y-r);g.lineTo(p.x,p.y+r);g.stroke();
+      g.strokeStyle=it.c;g.lineWidth=1.8/m;
+      g.beginPath();g.moveTo(p.x-r,p.y);g.lineTo(p.x+r,p.y);g.moveTo(p.x,p.y-r);g.lineTo(p.x,p.y+r);g.stroke();
+      if(act){g.beginPath();g.arc(p.x,p.y,r*.8,0,TAU);g.stroke()}
+    }
+    g.restore();
+  }
+};
+
+/* Auf welcher Seite sitzt die Aussparung? iOS meldet links und rechts immer den gleichen Rand, auch auf der Seite ohne Kamera. In der Werkstatt blieb dort ein leerer Streifen */
+const Notch={set(){let a=0;try{a=(parent.orientation!==undefined?parent.orientation:window.orientation)||0}catch(_){a=window.orientation||0}const e=document.documentElement.classList,q=/iPhone/.test(navigator.userAgent)&&innerWidth>innerHeight;e.toggle('nL',q&&a===90);e.toggle('nR',q&&a===-90)}};
+/* ---------- TEMPO-GEFÜHL ----------
+ * Alles hängt am echten Tempo und an der echten Beschleunigung, nichts läuft nach festem Muster. Abschaltbar unter Grafik > Kamera, bei reduzierter Bewegung von selbst aus.
+ * lag = wie weit das Fahrzeug der Kamera beim Gasgeben davonzieht (beim Bremsen holt sie es ein), rum = Vibration, hit = etwas ist gerade dicht vorbeigeflogen */
+Object.assign(World,{
+  /* ---- Gefälle ----
+   * tl = Neigung im Bild (rad), blendet beim Losfahren ein. slant dreht alles, was auf der Straße steht, um den Punkt unter dem Fahrzeug.
+   * Dabei wird das Bild kurz breiter gerechnet, damit an den gedrehten Ecken nichts fehlt */
+  tl:0,
+  slant(g,fn){
+    const t=this.tl;if(!(abs(t)>.0006)){fn();return}const c=this.cam,W=this.W,l=c.look,E=ceil(this.H*sin(abs(t))+W*(1-cos(t))+10),PX=W*l+c.ox,PY=this.groundY+c.oy;
+    g.save();g.translate(PX,PY);g.rotate(t);g.translate(-PX-E,-PY);this.W=W+2*E;c.look=(W*l+E)/this.W;try{fn()}finally{this.W=W;c.look=l;g.restore()}
+  },
+  // Häuser und Lücken werden einmal gemalt und dann wie Kulissen gestellt. Höchstens eine neue je Bild im Voraus
+  haus(k,now){
+    const P=Math.round(min(172,this.base*1.15*this.q)),K=P+this.tod+(Fx.toon?'t':'');if(this.hk!==K){this.hk=K;this.hm=new Map()}let c=this.hm.get(k);if(c||!now)return c;const L=k<0,w=L?6.6:SC.BH[k].w,up=5.2,dn=1.5,pad=.18;c=this.canvas((w+2*pad)*P,(up+dn)*P);const g=c.getContext('2d',Fx.toon?{willReadFrequently:true}:undefined);g.setTransform(P,0,0,P,pad*P,up*P);g.lineCap='round';g.lineJoin='round';L?SC.bluecke(g,-1-k):SC.casa(g,k);if(Fx.toon)c=Toon.pic(c,{n:7,soft:.30,k:.55,r:2,full:1});c.m=[w+2*pad,up+dn,pad,up];this.hm.set(k,c);return c;
+  }
+});
+const Tempo={
+  lag:0,lagV:0,ax:0,pv:0,t:0,rum:0,hit:0,v:0,o:0,sp:{},
+  get on(){return Store.get('tempoFx',true)!==false&&!World.calm},
+  F:1.85,
+  reset(){this.lag=this.lagV=this.ax=this.rum=this.hit=0;this.pv=0;this.i0=undefined},
+  step(dt,s,c){
+    if(this.s!==s){this.s=s;this.reset();this.pv=s.vx}
+    const v=this.v=abs(s.vx),W=World,on=this.on&&!s.crashed;if(dt<=0)return;this.t+=dt;
+    const a=clamp((s.vx-this.pv)/dt,-30,30);this.pv=s.vx;this.ax+=(a-this.ax)*(1-exp(-dt*7));
+    // Feder zwischen Fahrzeug und Kamera, in Bildbreiten
+    const q=this.ax,want=on?(q>0?.078*(1-exp(-q/5.2)):-.062*(1-exp(q/7))):0;this.lagV+=((want-this.lag)*16-this.lagV*7.2)*dt;this.lag+=this.lagV*dt;
+    // Vibration: rauer Boden, mehr Tempo, mehr Kraft. Rollt das Rad nicht auf der Straße, ist es ruhig
+    const gr=(s.rear.on?.7:0)+(s.front.on?.3:0),d=W.P.dirt?2.1:W.P.snow?.8:W.P.space?.5:1,n=.72+.38*sin(this.t*2.3)*sin(this.t*5.1+1),r=on?(.30*smooth(6,20,v)+.75*smooth(16,45,v)+1.05*smooth(38,95,v))*gr*d*n:0;this.rum+=(r-this.rum)*(1-exp(-dt*6));
+    const A=this.rum*W.u*.95,t=this.t;c.ox+=this.lag*W.W+A*.55*(sin(t*83)+.6*sin(t*127+1.7));c.oy+=A*(sin(t*97+.6)+.55*sin(t*61+2.1)+.35*sin(t*139));this.hit*=exp(-dt*13);
+  },
+  // Kleine Bilder für den Vordergrund, einmal gemalt und in drei Stufen waagerecht verwischt
+  pic(k,b){
+    const P=World.P,key=k+b+World.tod+(Fx.toon?'t':'');let c=this.sp[key];if(c)return c;const S=World.u*1.15*min(2,World.dpr||1),w=ceil((150+[0,60,150][b])*S),h=ceil(130*S),x0=w/2,m=World.canvas(ceil(150*S),h),g=m.getContext('2d'),n=P.night,D=(P.amb&&P.amb.length===3?P.amb:[1,1,1]).map(v=>clamp(v*(n?.62:1),.25,1.1)),C=(r,q,z)=>'rgb('+[r*D[0],q*D[1],z*D[2]].map(v=>round(clamp(v,0,255))).join()+')';g.setTransform(S,0,0,S,75*S,h);g.lineCap='round';
+    if(k==='g'||k==='h'){const G={desert:[[150,128,74],[176,150,92]],mx:[[92,96,46],[118,112,58]],autumn:[[150,108,44],[176,132,58]],sunset:[[86,84,52],[116,104,62]],noon:[[118,130,66],[148,156,84]]}[World.tod]||[[70,104,46],[98,134,62]];for(let i=0;i<34;i++){const a=(hash(i*3.1+(k==='h'?9:0))-.5)*1.5,l=34+64*hash(i*5.7+(k==='h'?4:0)),x=(hash(i*1.9)-.5)*66,q=G[i%2];g.strokeStyle=C(q[0],q[1],q[2]);g.lineWidth=3.4+2.4*hash(i);g.beginPath();g.moveTo(x,4);g.quadraticCurveTo(x+a*10,-l*.6,x+a*42,-l);g.stroke()}}
+    else if(k==='p'){const s=P.snow;g.fillStyle=s?C(230,96,24):C(236,238,238);g.beginPath();g.moveTo(-9,6);g.lineTo(-8,-104);g.lineTo(8,-112);g.lineTo(9,6);g.closePath();g.fill();g.fillStyle=C(26,28,32);if(s)for(const y of[-92,-56,-20])g.fillRect(-9,y,18,16);else{g.fillRect(-9,-92,18,26);g.fillStyle=n?'#ffcf7a':'#f4a02a';g.fillRect(-5,-87,10,16)}}
+    else if(k==='b'){g.fillStyle=C(58,64,72);g.beginPath();g.roundRect?g.roundRect(-13,-88,26,96,9):g.rect(-13,-88,26,96);g.fill();g.fillStyle=n||P.indoor?'#ffd98a':C(240,242,244);g.fillRect(-13,-72,26,10);g.fillStyle='rgba(255,255,255,.14)';g.fillRect(-9,-84,5,88)}
+    else{g.fillStyle=C(104,102,100);g.beginPath();g.ellipse(0,0,52,34,0,PI,TAU);g.fill();g.fillStyle=C(136,134,130);g.beginPath();g.ellipse(-10,-6,30,20,0,PI,TAU);g.fill()}
+    c=World.canvas(w,h);const x=c.getContext('2d'),N=[1,22,44][b],L=[0,50,132][b]*S;x.globalCompositeOperation='lighter';for(let i=0;i<N;i++){x.globalAlpha=1/N;x.drawImage(m,x0-m.width/2+(N===1?0:(i/(N-1)-.5)*L),0)}
+    c.S=S;this.sp[key]=c;return c;
+  },
+  // Striche auf der Fahrbahn: so lang wie der Weg in einem 40stel einer Sekunde
+  road(g){
+    const v=this.v;if(!this.on||Game.mode!=='ride'||v<9||Fx.v.blur<1)return;const W=World,m=W.ppm,gy=W.groundY+W.cam.oy,k=smooth(9,42,v),l=min(2.6,v/38)*m,dirt=!!W.P.dirt,yF=gy-(dirt?.02:.44)*m,h=(dirt?.44:.72)*m,q=Fx.v.blur>1?.62:1.1;
+    g.save();g.lineCap='butt';for(const [z,c] of[[0,W.P.snow?'rgba(120,140,160,':'rgba(255,255,255,'],[1,W.P.snow?'rgba(90,110,130,':'rgba(0,0,0,']]){g.strokeStyle=c+((z?.17:.11)*k).toFixed(3)+')';g.lineWidth=max(1,.017*m);g.beginPath();W.each(q,3,(x,i)=>{if((i&1)!==z)return;const y=yF+hash(i*3.7)*h,X=W.sx(x+hash(i*1.3)*q);g.moveTo(X,y);g.lineTo(X+l*(.5+.8*hash(i*7.1)),y)});g.stroke()}g.restore();
+  },
+  front(g){
+    const W=World,v=this.v;if(!this.on||Game.mode!=='ride'||v<4){this.i0=undefined;return}
+    const m=W.ppm*this.F,al=smooth(4.5,13,v),city=/downtown|tunnel|factory|gym|neon|brazil/.test(W.tod)||W.P.indoor,moon=W.P.space,o=W.cam.x*m-W.W*W.cam.look-W.cam.ox,k=W.uH*.0031*[1,1.22,.82][gameState.ui.camMode||0],b=Fx.v.blur<1?0:v<15?0:v<34?1:2,H=W.H,y0=H+W.cam.oy*1.6+10*k;
+    // Dichte: Gras alle paar Meter, Pfosten in festem Abstand. Der feste Abstand gibt den Takt, den man hört und sieht
+    const put=(p,x,s)=>{const c=this.pic(p,b),z=k*s/(c.S)*1;g.drawImage(c,x-c.width*z/2,y0-c.height*z,c.width*z,c.height*z)};
+    g.save();g.globalAlpha=al*(b===2?.92:.96);
+    if(!city&&!W.P.snow){const st=2.6*m;for(let i=floor((o-160*k)/st);i<=floor((o+W.W+160*k)/st);i++){const q=hash(i*3.3);if(q>(moon?.22:.60))continue;put(moon?'r':q<.3?'g':'h',i*st-o+hash(i)*st*.6,(moon?.55:.52)+.34*hash(i*5.1))}}
+    const sp=(city?9:14)*m,n0=floor(o/sp),n1=floor((o+W.W)/sp);if(!moon&&W.tod!=='gym')for(let i=n0-1;i<=n1+1;i++)put(city?'b':'p',i*sp-o+sp*.5,.66);
+    // Pfosten fliegt am Fahrer vorbei: kurzer Luftstoß im Ton
+    const p=floor((o+W.W*W.cam.look)/sp+.5);if(this.i0!==undefined&&p!==this.i0&&!moon)this.hit=1;this.i0=p;g.restore();
+    // Luft: feine Striche, erst ab etwa 90 km/h, oben und unten, nicht vor dem Fahrer
+    if(!Fx.toon&&Fx.v.part>0&&!moon){const q=smooth(24,72,v);if(q>.02){const t=this.t;g.save();g.lineCap='round';g.strokeStyle=W.P.night||W.P.indoor?'rgba(196,214,255,1)':'rgba(255,255,255,1)';for(let i=0;i<14;i++){const f=(t*(1.6+1.3*hash(i*3))*(.6+v/60)+hash(i*7))%1.3,e=floor(t*(1.6+1.3*hash(i*3))*(.6+v/60)+hash(i*7)),u=hash(i*5+e*3.1),y=H*(u<.6?.05+.32*u:.70+.36*(u-.6)),x=W.W*(1.12-f*1.2),l=W.W*(.05+.16*hash(i))*(.4+.8*q);g.globalAlpha=(.05+.13*hash(i*2.3))*q;g.lineWidth=max(1,W.uH*(.0016+.0022*hash(i*4)));g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y);g.stroke()}g.restore()}}
+    // Tunnelblick: Der Rand wird ab etwa 110 km/h dunkler
+    if(!Fx.toon&&Fx.v.blur>0){const q=smooth(30,95,v);if(q>.02){const w=W.W+'x'+H;if(this.vk!==w){this.vk=w;const c=this.vc=W.canvas(96,54),x=c.getContext('2d'),G=x.createRadialGradient(40,29,20,48,29,62);G.addColorStop(0,'rgba(6,9,14,0)');G.addColorStop(.55,'rgba(6,9,14,.12)');G.addColorStop(1,'rgba(6,9,14,.72)');x.fillStyle=G;x.fillRect(0,0,96,54)}g.save();g.globalAlpha=.62*q;g.imageSmoothingEnabled=true;g.drawImage(this.vc,0,0,W.W,H);g.restore()}}
+  }
+};
+const Main={
+  gfx(v){if(v!==undefined)Fx.setPreset(v);return Fx.preset},
+  cv:$('game'),g:null,last:0,
+  resize(){
+    const H=View.H,W=View.W;if(W<2||H<2||!this.cv)return;World.uH=innerHeight;
+    if(!Fx.v)Fx.apply(true);const q=Fx.v.res,D=min(devicePixelRatio||1,3),ec=Fx.v.eco,mx=Fx.v.max,dpr=clamp((ec?(D>1?1.5:1):mx?max(D,1.5):D*[.5,.75,1][q])*(Fx.v.scale||1),.5,3),c=this.cv;
+    const k=min(1,sqrt((ec?1.3e6:mx?9.5e6:[2.2e6,3.6e6,7e6][q])/(W*H*dpr*dpr)));this.dpr=dpr*k;c.width=round(W*this.dpr);c.height=round(H*this.dpr);World.resize(W,H,this.dpr);
+  },
+  // Zwei Tabs würden sich gegenseitig Credits und Käufe überschreiben: nur der zuletzt geöffnete speichert
+  tabGuard(){
+    addEventListener('storage',e=>{
+      if(e.key!==Config.STORE||e.newValue===null||Store.locked)return;
+      Store.locked=true;Game.setPaused(true);Input.clear();
+      const m=Phone.el('div','modal', L_('<div class="sheet" style="padding:22px;gap:12px"><b style="font:700 24px/1.15 var(--cond)">Das Spiel ist in einem anderen Tab offen</b><span style="font-size:15px;line-height:1.45;color:var(--muted)">Hier wird nichts mehr gespeichert, damit dein Geld und deine Käufe stimmen.</span></div>')),x=Phone.el('button','go', L_('Hier weiterspielen'));
+      m.style.zIndex='95';m.setAttribute('role','alertdialog');x.addEventListener('click',()=>location.reload());m.firstChild.append(x);document.body.append(m);x.focus();
+    });
+    Store.set('tab',Date.now()+'-'+random().toString(36).slice(2)); // meldet diesen Tab bei allen anderen als neuesten an
+  },
+  draw(v){
+    if(!World.bg||!World.road||!World.W||!World.H||BauUI.offen||Halle.offen)return;
+    const g=this.g;g.setTransform(this.dpr,0,0,this.dpr,0,0);
+    if(Game.mode==='menu'){if(Workshop.isOpen)World.workshopBackdrop(g);else Stage.draw(g)}
+    else if(Fx.v.eco){ // Cartoon: die Umgebung gröber rechnen, Fahrzeug und Figur kommen danach scharf darüber
+      const q=this.dpr*World.lowQ(),w=ceil(World.W*q),h=ceil(World.H*q),c=this.lo||(this.lo=document.createElement('canvas')),x=this.lx||(this.lx=c.getContext('2d',{alpha:false}));
+      if(c.width!==w||c.height!==h){c.width=w;c.height=h}x.setTransform(q,0,0,q,0,0);x.imageSmoothingQuality='low';World.backdrop(x,Game.t);World.slant(x,()=>{World.bridge(x,Game.t);Lit.ground(x)});Lit.trail(x);Toon.speed(x,World.W,World.groundY,abs(World.vRef||0),Game.t);Wx.back(x);g.drawImage(c,0,0,w/q,h/q);
+    }else{World.backdrop(g,Game.t);World.slant(g,()=>{World.bridge(g,Game.t);Tempo.road(g);Lit.ground(g)});Lit.trail(g);Lit.scene(g);Wx.back(g)}
+    World.slant(g,()=>{Wx.fan(g,v);Kick.line(g);Cop.draw(g);Netz.male(g);if(TuneMax.zeigt(Game.def)){if(Stage.k&&TuneMax.an(Game.def.id))Stage.k=Stage.to=0;TuneMax.hinten(g,Game.def,v);VehicleRenderer.draw(g,Game.def,v,false);TuneMax.vorn(g,Game.def,v)}else VehicleRenderer.draw(g,Game.def,v,false);
+    if(typeof Calibrator!=='undefined')Calibrator.draw(g,Game.def,v);
+    Debris.draw(g);World.drawParts(g);if(Game.mode==='ride'){Sparks.light(g);Sparks.draw(g);if(World.P.traf)Traffic.front(g);}});if(!Workshop.isOpen){if(Game.mode==='ride'||Wx.fix)Wx.front(g);if(World.P.snow)Snow.fall(g,1)}
+    Tempo.front(g);Kick.glow(g);Cop.glow(g);Netz.namen(g);
+    if(Game.mode==='menu'&&!Workshop.isOpen)Menu.shade(g);if(View.on)View.edge(g);
+    if(Game.slow<.9&&Game.cine){const h=World.H*.055;g.fillStyle='rgba(6,10,14,.85)';g.fillRect(0,0,World.W,h);g.fillRect(0,World.H-h,World.W,h)}
+  },
+  // Nur Handys/Tablets: am PC darf das Fenster schmal sein
+  portrait(){
+    // Nur Handy und Tablet bitten ums Drehen. Am PC darf das Fenster auch schmal sein, sonst verdeckt der Hinweis alles
+    const p=innerHeight>innerWidth&&document.body.classList.contains('touch')&&matchMedia('(pointer:coarse)').matches;
+    if(p!==gameState.ui.portrait){gameState.ui.portrait=p;document.body.classList.toggle('portrait',p);Input.clear();AudioEngine.scene(!p&&!Game.paused)}
+    return p;
+  },
+  // Genau eine Schleife: ein neuer Start ersetzt den offenen Frame, statt eine zweite Schleife zu öffnen
+  loop(){cancelAnimationFrame(this.raf);this.raf=requestAnimationFrame(t=>this.tick(t))},
+  tick(now){
+    this.loop();this.frames=(this.frames||0)+1;
+    if(innerWidth>=2&&innerHeight>=2&&(World.H!==View.H||World.W!==View.W||World.uH!==innerHeight||!World.bg))this.resize();
+    let dt=(now-this.last)/1000;this.last=now;if(!(dt>0)||!World.bg)return;
+    Fx.tick(dt,now);Bug.tick(now);
+    dt=min(dt,Config.MAX_FRAME);
+    Phone.tick(now);
+    if(this.portrait())return; // Hochformat: Spiel steht, Overlay ist sichtbar
+    Pads.sync();const v=Game.frame(dt);Netz.takt(dt,v);this.draw(v);
+    if(Game.mode==='ride'){HUD.update(Game.s);HUD.ride();HUD.fps(now);if(!Game.paused&&!Phone.isOpen)AudioEngine.update(dt,Game.s,Game.slow,Game.t)}
+    else AudioEngine.update(dt,Game.s,1,Game.t);
+  },
+  init(){
+    if(!this.cv)return;
+    this.g=this.cv.getContext('2d',{alpha:false});
+    // Handy oder Tablet? Gefragt wird nach dem Haupt-Zeigegerät, nicht nach der Fensterbreite: Laptops mit Touchscreen und 125 % Zoom galten sonst als Handy
+    const T=Dev.touch();
+    if(T)document.body.classList.add('touch');
+    if(Store.get('analog',T))document.body.classList.add('analog');
+    World.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const _qp=new URLSearchParams(location.search);
+    Config.SUSP_DEBUG=DEBUG;
+    const _qb=_qp.get('bike');if(_qb&&VehicleRegistry.list.some(b=>b.id===_qb))Store.set('car',_qb);
+    if(!TOD[World.tod])World.tod='noon';
+    this.resize();World.setTod(Stage.pin||World.tod);if(Nur.map)Nur.on=1;
+    {const w=v=>Exkl.is(v.id)?1e12+Exkl.L.indexOf(v.id):Rank.rang(v.id)*1e8+(Rules.price('bike',v.id)||0);VehicleRegistry.list.sort((a,b)=>w(a)-w(b))}Phone.init();try{Design.apply()}catch(e){console.warn("Design",e)}Challenges.init();HUD.init();View.init();Kb.init();Tap.init();Slots.init();Keys.init();Input.init();Pads.init();Look.apply();Calibrator.init();Workshop.init();Settings.init();Chat.init();AdminPanel.init();Coach.init();Kick.init();Duell.init();Cop.init();Netz.init();BauUI.init();Halle.init();if(Store.zurueck){Store.save();setTimeout(()=>HUD.toast( L_('Die Supermoto 700 gibt es nicht mehr. Du bekommst %m zurück.').replace('%m',fmtCr(Store.zurueck)),'ok'),1600)}$('duClose').addEventListener('click',()=>Modal.hide($('duModal')));CarTip.init();setTimeout(()=>{if(!Modal.openEl)CarTip.show()},900);Pick.init();Garage.init();Game.start();setTimeout(()=>Garage.warm(),1500);Garage.sync();this.tabGuard();if(_qp.get('autostart')!=='1')Dev.init();
+    if(_qp.get('autostart')==='1')Garage.close();
+    AudioEngine.session();AudioEngine.scene(true);
+    let rz,suspT=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{this.resize();HUD.tk=''},60)});
+    const nach=()=>{Notch.set();if(World.uH!==innerHeight||World.W!==View.W)this.resize();Pads.sk='';Pads.sync()};Notch.set();addEventListener('orientationchange',()=>{for(const t of[60,250,700,1500])setTimeout(nach,t)});addEventListener('pageshow',()=>setTimeout(nach,300));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(nach,120));
+    document.addEventListener('visibilitychange',()=>{
+      this.last=performance.now();const c=AudioEngine.ctx;clearTimeout(suspT);
+      AudioEngine.silent();
+      if(document.hidden){
+        Input.clear();Game.setPaused(true);Challenges.flush();
+        if(c&&AudioEngine.n&&AudioEngine.n.master){
+          const g=AudioEngine.n.master.gain,t=c.currentTime;
+          g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.04);
+          suspT=setTimeout(()=>{if(document.hidden)c.suspend().catch(()=>{})},55);
+        }else if(c)c.suspend().catch(()=>{});
+      }else if(c){
+        AudioEngine.check=true;AudioEngine.lastT=-1;AudioEngine.wake();
+      }
+    });
+    this.last=performance.now();this.loop();setTimeout(()=>AudioEngine.load(),60);
+    setTimeout(()=>{const cur=Store.get('car','pedelec');for(const v of VehicleRegistry.list)if(v.id===cur||!v.art2)for(const k of['customImage','customRearWheel','customFrontWheel','customSwingarm','customForkLower','customWheelOverlay'])if(v[k])VehicleRenderer.img(v[k])},120);
+  }
+};
+Main.init();
+window.WHEELIE={Netz,Bau,BT,Halle,HA,Traffic,Rank,Wx,Debris,Daily,Bug,Toon,View,RollSnd,EngSynth,CHARS,Flow,OUTFITS,Sparks,Act,OW,Kid,Dirt,Coach,CarTip,Pick,Dots,Stage,PEDAL,GEAR,Gear,COSMO,Cosmo,MotoArt,SCR,Settings,Chat,CHAT_CODES,AdminPanel,SaveTool,Vesc,Mech,Fx,Lit,Dev,Thumb,VehicleRegistry,Keys,Pads,HUDX:HUD,TOD,SCENES,MAP_META,Rules,Wallet,Unlock,TRICK_SET,Slots,Fit,STAND,SEAT,KUBAR,BODIES,HANDS,HANDS_OK,TrickLayers,comboOk,comboName,fmtCr,fmtPS,psNum,isLocked,partFits,migratePart,TUNING_MATRIX,Workshop,partById,gameState,Challenges,driveInfo,TRICK_POSES,TRICKS,Config,VehicleRegistry,SuspensionKinematics,ThrottleRig,TuningSystem,BRAKE_LAYOUTS,WHEELIE_BARS,PARTS_CATALOG,Phone,isScooter,Physics,AudioEngine,World,VehicleRenderer,ClothSim,RiderIK,Calibrator,Garage,Game,Input,Store,Main,Modal,HUD};
+/* TONQUELLEN (alle CC0, freesound.org, über den Datensatz ESC-50 von Karol J. Piczak)
+ * Wind: „roaring wind“ 117773 und „winter wind 01a“ 117504 von klangfabrik. Brandung: „sea waves atmo“ 208810 von monotraum. Schritte: „Fotsteg på asfalt“ 94343 von Ryding.
+ * Klicks: „Mouse clicks and scroll wheel“ 146877 von tgfcoder, „mouseclicks“ 192068 von OliGon. Blech: „Open a can“ 215635 von edhutschek, „open_can“ 147343 von fuzzpapi.
+ * Rattern: „Analog Timer“ 209698 von EagleStealthTeam. Schrauber: „Vacuum cleaner“ 231551 von MrAuralization.
+ * MOTOREN (alle CC0, freesound.org). Aerox und Kickstart: „moped-start-go-return-stop“ 127592 von ahnoj. Speedfight 2: „Gilera Runner SP50“ 140384 von lovretta. Jetforce: „Aprilia SR-50“ 591372 von dif1891.
+ * YZ125: „Motocross bike starting and ticking over“ (Yamaha DTR 125) 175964 von kristian321. 300 EXC: „motorbike crm 250 cc onboard ride pullaway“ 148868 von martian.
+ * 250 SX-F und KX450: „motorcycle dirt bike motocross start idle, rev, stop, kick start“ 450034 von kyles, Standgas der KX450: „Suzuki DRZ with starts and passages in the forest“ 671044 von Flares.fr.
+ * GSX-R und H2R: „hayabusa1“ 49326 und „hayabusa2“ 49327 von Heigh-hoo. RSV4 und MTT: dieselben Zündungen im Takt eines V4, Standgas und Start aus „Ducati Panigale V4“ 584115 von rsn267. */
+</script>
+</body>
+</html>
