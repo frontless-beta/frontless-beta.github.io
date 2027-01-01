@@ -47,5 +47,6 @@
   {"v": "1.9.18", "date": "2027-01-01", "file": "games/v1.9.18.html", "de": "Bau dein eigenes Bike aus Einzelteilen", "en": "Build your own bike from single parts", "big": true},
   {"v": "1.10.19", "date": "2027-01-01", "file": "games/v1.10.19.html", "de": "Deine eigene Halle für alle deine Bikes, zum Ausbauen", "en": "Your own hall for all your bikes, and you can expand it", "big": true},
   {"v": "1.10.20", "date": "2027-01-01", "file": "games/v1.10.20.html", "de": "Neue Stunts: Hand Drag und Knee Swap, Front Hook mit links", "en": "New stunts: Hand Drag and Knee Swap, left-foot Front Hook", "big": false},
-  {"v": "1.11.21", "date": "2027-01-01", "file": "games/v1.11.21.html", "de": "Neues Handy, Jobs zum Abholen, Shop und Stunts schlichter", "en": "New phone, collect job rewards, simpler shop and stunts", "big": true}
+  {"v": "1.11.21", "date": "2027-01-01", "file": "games/v1.11.21.html", "de": "Neues Handy, Jobs zum Abholen, Shop und Stunts schlichter", "en": "New phone, collect job rewards, simpler shop and stunts", "big": true},
+  {"v": "1.11.22", "date": "2027-01-01", "file": "games/v1.11.22.html", "de": "Altes Handy und VESK-App zurück, Job-Anzeige kleiner", "en": "Old phone and VESK app are back, smaller job display", "big": false}
 ]
