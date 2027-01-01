@@ -43,5 +43,9 @@
   {"v": "1.6.14", "date": "2026-12-31", "file": "games/v1.6.14.html", "de": "Death Wobble: Warnschild und Übung im Tutorial", "en": "Death wobble: warning sign and tutorial exercise", "big": false},
   {"v": "1.6.15", "date": "2026-12-31", "file": "games/v1.6.15.html", "de": "Polizei nie mehr unsichtbar, Sperren mit Pfeil", "en": "Police never invisible again, roadblock arrows", "big": false},
   {"v": "1.7.16", "date": "2026-12-31", "file": "games/v1.7.16.html", "de": "Tune Max und alle Pakete auf einmal auspacken", "en": "Tune Max and unpack all packages at once", "big": true},
-  {"v": "1.8.17", "date": "2027-01-01", "file": "games/v1.8.17.html", "de": "Mit Freunden fahren: Räume, Wheelie-Battle und Rennen", "en": "Ride with friends: rooms, wheelie battles and races", "big": true}
+  {"v": "1.8.17", "date": "2027-01-01", "file": "games/v1.8.17.html", "de": "Mit Freunden fahren: Räume, Wheelie-Battle und Rennen", "en": "Ride with friends: rooms, wheelie battles and races", "big": true},
+  {"v": "1.9.18", "date": "2027-01-01", "file": "games/v1.9.18.html", "de": "Bau dein eigenes Bike aus Einzelteilen", "en": "Build your own bike from single parts", "big": true},
+  {"v": "1.10.19", "date": "2027-01-01", "file": "games/v1.10.19.html", "de": "Deine eigene Halle für alle deine Bikes, zum Ausbauen", "en": "Your own hall for all your bikes, and you can expand it", "big": true},
+  {"v": "1.10.20", "date": "2027-01-01", "file": "games/v1.10.20.html", "de": "Neue Stunts: Hand Drag und Knee Swap, Front Hook mit links", "en": "New stunts: Hand Drag and Knee Swap, left-foot Front Hook", "big": false},
+  {"v": "1.11.21", "date": "2027-01-01", "file": "games/v1.11.21.html", "de": "Neues Handy, Jobs zum Abholen, Shop und Stunts schlichter", "en": "New phone, collect job rewards, simpler shop and stunts", "big": true}
 ]
