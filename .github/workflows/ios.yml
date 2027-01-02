@@ -1,0 +1,57 @@
+# Baut bei jeder neuen Version die iPhone-App (FRONTLESS.ipa) und trägt sie in die AltStore-Quelle ios/apps.json ein.
+# Die App enthält das komplette Spiel. Der Code liegt in ios/, gebaut wird auf einem Mac von GitHub. Die Datei ist nicht signiert, das macht AltStore auf dem iPhone.
+name: iPhone app
+on:
+  push:
+    branches: [main]
+    paths: [versions.json, ios/App.swift, ios/Info.plist, ios/build.sh, ios/source.py, ios/icon-1024.png, .github/workflows/ios.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: ios-app
+  cancel-in-progress: false
+jobs:
+  app:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: ios
+      - name: Put the game together
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          show = lambda f: subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, check=True).stdout
+          v = [x for x in json.loads(show('versions.json')) if x.get('file')][-1]['v']
+          l = show(f'games/v{v}.html').decode()
+          n, size, h = int(re.search(r'const N=(\d+)', l)[1]), int(re.search(r'S=(\d+)', l)[1]), re.search(r"\.txt\?([0-9a-f]{8})'", l)[1]
+          b = b''.join(show(f'games/v{v}.{i}.txt') for i in range(1, n + 1))
+          assert len(b) == size and hashlib.sha256(b).hexdigest().startswith(h), 'parts do not match'
+          open('game.html', 'wb').write(b)
+          open(os.environ['GITHUB_ENV'], 'a').write(f'V={v}\n')
+          print('v' + v, size)
+          PY
+      - name: Build the app
+        run: |
+          bash ios/build.sh game.html "$V" "$GITHUB_RUN_NUMBER" iphoneos out
+          mkdir Payload && mv out/FRONTLESS.app Payload/ && zip -qry FRONTLESS.ipa Payload
+          test "$(stat -f %z FRONTLESS.ipa)" -gt 5000000 && unzip -l FRONTLESS.ipa
+      - name: Release and AltStore source
+        run: |
+          T="ios-v$V"
+          if gh release view "$T" >/dev/null 2>&1; then gh release upload "$T" FRONTLESS.ipa --clobber
+          else gh release create "$T" FRONTLESS.ipa --target main --title "FRONTLESS v$V for iPhone" --notes "App file for AltStore Classic. Add this source in AltStore: https://frontless-beta.github.io/ios/apps.json"; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          OLD=$(python3 ios/source.py "$V" "$GITHUB_RUN_NUMBER" FRONTLESS.ipa)
+          git add ios/apps.json; git commit -m "iPhone app v$V"
+          for i in 1 2 3 4; do git push origin HEAD:main && break; sleep 5; git pull --rebase origin main; done
+          for o in $OLD; do gh release delete "$o" --yes --cleanup-tag || true; done
+          # Ein Commit vom Bot startet die Website nicht von selbst neu
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Pages build not started"
