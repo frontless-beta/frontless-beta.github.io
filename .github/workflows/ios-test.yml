@@ -9,7 +9,7 @@ concurrency: { group: ios-test, cancel-in-progress: true }
 jobs:
   test:
     runs-on: macos-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +29,7 @@ jobs:
           bash ios/build.sh g1.14.24.html 1.14.24 1 iphonesimulator out/old
       - name: Run
         if: always()
-        timeout-minutes: 35
+        timeout-minutes: 60
         run: |
           exec > >(tee out/run.log) 2>&1
           D=$(xcrun simctl list devices available -j | python3 -c "
@@ -39,14 +39,13 @@ jobs:
           xcrun simctl boot $D; xcrun simctl bootstatus $D -b | tail -2
           for a in new old; do codesign -s - --force out/$a/FRONTLESS.app; done
           brew install xcodegen >/dev/null 2>&1; (cd ios && xcodegen generate)
-          T() { TEST_RUNNER_SHOTS=$PWD/out/shots/$1 TEST_RUNNER_PROFILE=http://localhost:8123/ios/FRONTLESS.mobileconfig xcodebuild test -project ios/UITests.xcodeproj -scheme UITests -destination id=$D -derivedDataPath out/dd -only-testing:UITests/UITests/$2 2>&1 | grep -v "^$" | tail -${3:-25}; }
-          xcrun simctl install $D out/new/FRONTLESS.app; T neu test1App
-          xcrun simctl spawn $D log show --last 6m --style compact --predicate 'eventMessage CONTAINS "FRONTLESS "' | tail -20
-          xcrun simctl uninstall $D io.github.frontlessbeta.frontless; xcrun simctl install $D out/old/FRONTLESS.app; T alt test1App
-          xcrun simctl spawn $D log show --last 5m --style compact --predicate 'eventMessage CONTAINS "FRONTLESS "' | tail -20
-          xcrun simctl uninstall $D io.github.frontlessbeta.frontless
-          python3 -m http.server 8123 & sleep 1; curl -sI http://localhost:8123/ios/FRONTLESS.mobileconfig
-          T profil test2Profile
+          T() { TEST_RUNNER_SHOTS=$PWD/out/shots/$1 TEST_RUNNER_PROFILE=http://localhost:8123/ios/FRONTLESS.mobileconfig xcodebuild test -project ios/UITests.xcodeproj -scheme UITests -destination id=$D -derivedDataPath out/dd -only-testing:UITests/UITests/$2 2>&1 | grep -v "^$" | grep -v IDETestOperations | tail -${3:-25}; }
+          python3 -m http.server 8123 >/dev/null 2>&1 & sleep 1
+          L() { xcrun simctl spawn $D log show --last $1 --style compact --predicate 'process == "FRONTLESS" AND eventMessage BEGINSWITH "FRONTLESS "' | grep -v "^Timestamp\|getpwuid" | cut -c1-200 | tail -20; }
+          xcrun simctl launch $D com.apple.mobilesafari; sleep 50; xcrun simctl launch $D com.apple.Preferences; sleep 25
+          T profil test2Profile 14
+          xcrun simctl install $D out/old/FRONTLESS.app; T update test3Update 14; L 8m
+          xcrun simctl uninstall $D io.github.frontlessbeta.frontless; xcrun simctl install $D out/new/FRONTLESS.app; T app test1App 14; L 10m
       - name: Save
         if: always()
         run: |
