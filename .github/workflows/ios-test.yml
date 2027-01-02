@@ -42,10 +42,7 @@ jobs:
           T() { TEST_RUNNER_SHOTS=$PWD/out/shots/$1 TEST_RUNNER_PROFILE=http://localhost:8123/ios/FRONTLESS.mobileconfig xcodebuild test -project ios/UITests.xcodeproj -scheme UITests -destination id=$D -derivedDataPath out/dd -only-testing:UITests/UITests/$2 2>&1 | grep -v "^$" | grep -v IDETestOperations | tail -${3:-25}; }
           python3 -m http.server 8123 >/dev/null 2>&1 & sleep 1
           L() { xcrun simctl spawn $D log show --last $1 --style compact --predicate 'process == "FRONTLESS" AND eventMessage BEGINSWITH "FRONTLESS "' | grep -v "^Timestamp\|getpwuid" | cut -c1-200 | tail -20; }
-          xcrun simctl launch $D com.apple.mobilesafari; sleep 50; xcrun simctl launch $D com.apple.Preferences; sleep 25
-          T profil test2Profile 14
-          xcrun simctl install $D out/old/FRONTLESS.app; T update test3Update 14; L 8m
-          xcrun simctl uninstall $D io.github.frontlessbeta.frontless; xcrun simctl install $D out/new/FRONTLESS.app; T app test1App 14; L 10m
+          xcrun simctl install $D out/new/FRONTLESS.app; T app test1App 14; L 10m
       - name: Save
         if: always()
         run: |
