@@ -30,9 +30,14 @@ final class UITests: XCTestCase {
 
     func test1App() {
         app.launch(); say("Start: \(find(app, ["Ride"], 120) != nil)"); shot("1menu")
-        tap(app, ["With friends"]); sleep(4); shot("2freunde"); tree(app, "freunde")
-        let f = app.textFields.firstMatch; say("Namensfeld: \(f.waitForExistence(timeout: 8))"); f.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(6); say("Tastatur: \(app.keyboards.count)"); shot("2tast"); tree(app, "tast"); for k in ["T", "o", "m"] { let q = app.keys[k].exists ? app.keys[k] : app.keys[k.lowercased()]; if q.exists { q.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); usleep(600_000) } }; shot("2name")
-        tap(app, ["Create room"], 8); say("Raum offen: \(find(app, ["Leave room"], 25) != nil)"); shot("3raum"); tree(app, "raum")
+        sleep(15)
+        let f = app.textFields.firstMatch
+        for _ in 1...4 { tap(app, ["With friends"]); if f.waitForExistence(timeout: 12) { break } }
+        sleep(3); shot("2freunde"); tree(app, "freunde"); say("Namensfeld: \(f.exists)")
+        f.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap(); sleep(8); say("Tastatur: \(app.keyboards.count) Tasten: \(app.keys.count)"); shot("2tast"); tree(app, "tast")
+        for k in ["T", "o", "m"] { for n in [k, k.uppercased(), k.lowercased()] where app.keys[n].exists { app.keys[n].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(1); break } }
+        sleep(2); shot("2name"); say("Name: \(f.value as? String ?? "-")")
+        tap(app, ["Create room"], 8); say("Raum offen: \(find(app, ["Leave room"], 40) != nil)"); sleep(3); shot("3raum"); tree(app, "raum")
     }
 
     func test3Update() {
