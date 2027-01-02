@@ -1,0 +1,59 @@
+{
+ "name": "FRONTLESS",
+ "subtitle": "The wheelie game",
+ "description": "The official source for FRONTLESS on iPhone and iPad. New versions show up here by themselves.",
+ "iconURL": "https://frontless-beta.github.io/assets/icon-512.png",
+ "headerURL": "https://frontless-beta.github.io/assets/share3.jpg",
+ "website": "https://frontless-beta.github.io/",
+ "tintColor": "#F0B51F",
+ "nsfw": false,
+ "featuredApps": [
+  "io.github.frontlessbeta.frontless"
+ ],
+ "apps": [
+  {
+   "name": "FRONTLESS",
+   "bundleIdentifier": "io.github.frontlessbeta.frontless",
+   "developerName": "FRONTLESS",
+   "subtitle": "Wheelies, stunts and way too much throttle.",
+   "localizedDescription": "FRONTLESS is a stunt game about one thing: keeping the front wheel up.\n\n• Motorbikes, e-bikes and e-scooters, or build your own\n• Tricks like Hand Drag, Seat Stand and Stem Foot\n• Jobs, police chases and up to four friends in one room\n\nThe whole game is inside the app and works without internet. New versions load by themselves.",
+   "iconURL": "https://frontless-beta.github.io/assets/icon-512.png",
+   "tintColor": "#F0B51F",
+   "category": "games",
+   "screenshots": [
+    {
+     "imageURL": "https://frontless-beta.github.io/ios/shot1.jpg",
+     "width": 1688,
+     "height": 780
+    },
+    {
+     "imageURL": "https://frontless-beta.github.io/ios/shot2.jpg",
+     "width": 1688,
+     "height": 780
+    },
+    {
+     "imageURL": "https://frontless-beta.github.io/ios/shot3.jpg",
+     "width": 1688,
+     "height": 780
+    }
+   ],
+   "versions": [
+    {
+     "version": "1.14.25",
+     "buildVersion": "1",
+     "marketingVersion": "1.14.25",
+     "date": "2027-01-02T16:52:54Z",
+     "localizedDescription": "• El Silbón on e-scooters\n• El Silbón's shirt\n• El Silbón sits properly",
+     "downloadURL": "https://github.com/frontless-beta/frontless-beta.github.io/releases/download/ios-v1.14.25/FRONTLESS.ipa",
+     "size": 7934853,
+     "minOSVersion": "15.0"
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  }
+ ],
+ "news": []
+}
