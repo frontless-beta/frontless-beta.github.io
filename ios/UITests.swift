@@ -31,7 +31,8 @@ final class UITests: XCTestCase {
     func test1App() {
         app.launch(); say("Start: \(find(app, ["Ride"], 120) != nil)"); shot("1menu")
         tap(app, ["With friends"]); sleep(4); shot("2freunde"); tree(app, "freunde")
-        tap(app, ["Create room", "Open a room", "New room", "Create"], 8); sleep(8); shot("3raum"); tree(app, "raum")
+        let f = app.textFields.firstMatch; say("Namensfeld: \(f.waitForExistence(timeout: 8))"); f.tap(); sleep(2); f.typeText("Tester\n"); sleep(2); shot("2name")
+        tap(app, ["Create room"], 8); say("Raum offen: \(find(app, ["Leave room"], 25) != nil)"); shot("3raum"); tree(app, "raum")
         app.terminate(); app.launch(); _ = find(app, ["Ride"], 120)
         tap(app, ["Settings"]); sleep(4); shot("4einst"); tree(app, "einst")
         tap(app, ["Deutsch"], 15); say("Deutsch nach Neuladen: \(find(app, ["Losfahren"], 120) != nil)"); shot("5deutsch")

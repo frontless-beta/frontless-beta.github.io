@@ -196,7 +196,14 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     private func probe(_ v: Version, _ left: Int = 120) {
         web.evaluateJavaScript("typeof Game==='object'&&typeof Store==='object'&&!!document.querySelector('canvas')") { [weak self] r, _ in
             guard let self, self.now == v else { return }
-            if r as? Bool == true { UIView.animate(withDuration: 0.25) { self.cover.alpha = 0 }; Library.works(v); self.log("ok \(v)"); return }
+            if r as? Bool == true {
+                Library.works(v); self.log("ok \(v)")
+                // Erst wenn das fertige Bild wirklich da ist, geht das Startbild weg
+                self.web.callAsyncJavaScript("await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,80))))", in: nil, in: .page) { [weak self] _ in
+                    UIView.animate(withDuration: 0.25) { self?.cover.alpha = 0 }
+                }
+                return
+            }
             if left > 0 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { self.probe(v, left - 1) } } else { self.cover.alpha = 0; self.log("kein Start \(v)") }
         }
     }
