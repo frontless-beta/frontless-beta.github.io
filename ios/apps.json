@@ -39,6 +39,16 @@
    ],
    "versions": [
     {
+     "version": "1.14.26",
+     "buildVersion": "3",
+     "marketingVersion": "1.14.26",
+     "date": "2027-01-02T17:31:58Z",
+     "localizedDescription": "• iPhone app",
+     "downloadURL": "https://github.com/frontless-beta/frontless-beta.github.io/releases/download/ios-v1.14.26/FRONTLESS.ipa",
+     "size": 7934948,
+     "minOSVersion": "15.0"
+    },
+    {
      "version": "1.14.25",
      "buildVersion": "1",
      "marketingVersion": "1.14.25",
