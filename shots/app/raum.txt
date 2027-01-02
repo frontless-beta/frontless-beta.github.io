@@ -1,0 +1,118 @@
+Attributes: Application, 0x1011a1ef0, pid: 9243, label: 'FRONTLESS'
+Element subtree:
+ →Application, 0x1011a1ef0, pid: 9243, label: 'FRONTLESS'
+    Window (Main), 0x1011a0b50, {{0.0, 0.0}, {874.0, 402.0}}
+      Other, 0x10119fef0, {{0.0, 0.0}, {874.0, 402.0}}
+        Other, 0x1011a0310, {{0.0, 0.0}, {874.0, 402.0}}
+          Other, 0x10119fad0, {{0.0, 0.0}, {874.0, 402.0}}
+            WebView, 0x1011a0730, {{0.0, 0.0}, {874.0, 402.0}}
+              WebView, 0x1016737b0, {{0.0, 0.0}, {874.0, 402.0}}
+                WebView, 0x10169a350, {{0.0, 0.0}, {874.0, 402.0}}
+                  Other, 0x1017b1e50, {{0.0, 0.0}, {874.0, 402.0}}
+                    Other, 0x10176bd60, {{0.0, 0.0}, {874.0, 402.0}}
+                      Other, 0x101769720, {{0.0, 0.0}, {874.0, 402.0}}
+                        Other, 0x101767780, {{0.0, 0.0}, {874.0, 402.0}}, label: 'FRONTLESS', Focused
+                          Other, 0x1017708a0, {{0.0, 0.0}, {874.0, 402.0}}, label: 'Game view', Focused
+                          Other, 0x101764740, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Crash, web dialog', Focused
+                          Other, 0x1017592e0, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Paused, web dialog', Focused
+                          Other, 0x101776190, {{0.0, 0.0}, {874.0, 201.0}}, label: 'Ride with friends, web dialog', Focused
+                            Other, 0x10176f400, {{76.0, 70.0}, {722.0, 48.0}}, Focused
+                              StaticText, 0x10173fe70, {{76.0, 82.0}, {75.0, 24.0}}, label: 'Your name', value: Your name, Focused
+                              TextField, 0x1011a3020, {{164.0, 70.0}, {301.0, 48.0}}, label: 'Your name', placeholderValue: 'The others will see it', value: The others will se..., Focused
+                          Other, 0x1011a3140, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Report a bug, web dialog', Focused
+                          Other, 0x1011a3260, {{0.0, 0.0}, {874.0, 402.0}}, label: 'Main menu, region', Focused
+                            Switch, 0x1011a3380, {{104.0, 80.0}, {656.0, 210.0}}, label: 'Put the rider on the vehicle or next to it', value: 0, Focused
+                            Image, 0x1011a34a0, {{105.0, 20.0}, {140.0, 22.0}}, label: 'FRONTLESS', Focused
+                            Button, 0x1011a35c0, {{62.0, 59.0}, {104.0, 30.0}}, label: 'What's new in v1.14.25', Focused
+                            Other, 0x1011a36e0, {{286.0, 9.0}, {527.0, 44.0}}, label: 'banner', Focused
+                              Button, 0x1011a3800, {{286.0, 9.0}, {98.0, 44.0}}, label: 'Daily reward, ready to collect today', Focused
+                              Button, 0x1011a3920, {{389.0, 9.0}, {108.0, 44.0}}, label: 'Your rank: Bronze, 0 RP', Focused
+                              Button, 0x1011a44f0, {{503.0, 9.0}, {71.0, 44.0}}, label: '$100', Focused
+                              Button, 0x1011a4610, {{579.0, 9.0}, {83.0, 44.0}}, label: 'Shop', Focused
+                              Button, 0x1011a4730, {{668.0, 9.0}, {44.0, 44.0}}, label: 'Rider size: Adult', Focused
+                              Button, 0x1011a4850, {{718.0, 9.0}, {44.0, 44.0}}, Focused
+                              Button, 0x1011a4970, {{768.0, 9.0}, {44.0, 44.0}}, label: 'Settings', Focused
+                            Button, 0x1011a4a90, {{62.0, 158.0}, {52.0, 53.0}}, label: 'Previous vehicle', Focused
+                            Button, 0x1011a4bb0, {{760.0, 158.0}, {52.0, 53.0}}, label: 'Next vehicle', Focused
+                            Button, 0x1011a4cd0, {{583.0, 59.0}, {229.0, 32.0}}, label: 'Jobs: Hold a wheelie for 290 s $2,500', Focused
+                            Other, 0x1011a4df0, {{62.0, 324.0}, {234.0, 54.0}}, Focused
+                              Other, 0x1011a4f10, {{62.0, 324.0}, {208.0, 31.0}}, label: 'Pedelec E-Trail 30', value: 1, Focused
+                                StaticText, 0x1011a5030, {{62.0, 320.0}, {208.0, 38.0}}, label: 'Pedelec E-Trail 30', value: Pedelec E-Trail 30, Focused
+                              StaticText, 0x1011a5150, {{62.0, 357.0}, {22.0, 21.0}}, label: '1.8', value: 1.8, Focused
+                              StaticText, 0x1011a5270, {{83.0, 357.0}, {20.0, 21.0}}, label: 'hp', value:  hp, Focused
+                              StaticText, 0x10176b320, {{117.0, 357.0}, {18.0, 21.0}}, label: '30', value: 30, Focused
+                              StaticText, 0x10176a1e0, {{134.0, 357.0}, {37.0, 21.0}}, label: 'km/h', value:  km/h, Focused
+                              StaticText, 0x10176cae0, {{185.0, 357.0}, {19.0, 21.0}}, label: '25', value: 25, Focused
+                              StaticText, 0x101767410, {{203.0, 357.0}, {19.0, 21.0}}, label: 'kg', value:  kg, Focused
+                            Other, 0x10173c000, {{319.0, 322.0}, {493.0, 54.0}}, label: 'Main menu, navigation', Focused
+                              Button, 0x101757e50, {{396.0, 322.0}, {77.0, 54.0}}, label: 'Workshop', Focused
+                              Button, 0x1017570c0, {{482.0, 322.0}, {68.0, 54.0}}, label: 'Style', Focused
+                              Button, 0x10175e640, {{559.0, 322.0}, {68.0, 54.0}}, label: 'Stunts', Focused
+                              Button, 0x101769e40, {{319.0, 322.0}, {69.0, 54.0}}, label: 'Phone', Focused
+                              Button, 0x10175fe80, {{636.0, 274.0}, {176.0, 40.0}}, label: 'Police chase', Focused
+                              Button, 0x1016996f0, {{636.0, 226.0}, {176.0, 40.0}}, label: 'With friends', Focused
+                              Button, 0x101670a20, {{636.0, 322.0}, {176.0, 54.0}}, label: 'Ride', Focused
+                          Other, 0x101671870, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Settings, web dialog', Focused
+                          Other, 0x10169b7f0, {{0.0, 0.0}, {874.0, 10.0}}, label: 'web dialog', Focused
+                          Other, 0x10169a770, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Weather, web dialog', Focused
+                          Other, 0x101670600, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Challenge, web dialog', Focused
+                          Other, 0x101671c90, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Daily reward, web dialog', Focused
+                          Other, 0x101671450, {{0.0, 0.0}, {874.0, 10.0}}, label: 'web dialog', Focused
+                          Other, 0x1016701d0, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Stunts, web dialog', Focused
+                          Other, 0x10169adb0, {{0.0, 0.0}, {874.0, 10.0}}, label: 'How to ride, web dialog', Focused
+                          Other, 0x10169aed0, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Key bindings, web dialog', Focused
+                          Other, 0x10169aff0, {{0.0, 0.0}, {874.0, 10.0}}, label: 'Admin, web dialog', Focused
+                          Other, 0x10169b110, {{0.0, 0.0}, {874.0, 10.0}}, Focused
+                          Other, 0x10169b230, {{0.0, 200.0}, {874.0, 203.0}}, label: 'Keyboard', Focused
+                            Button, 0x1016720b0, {{62.0, 208.0}, {71.0, 40.0}}, label: 'q', Focused
+                            Button, 0x1016721d0, {{137.0, 208.0}, {72.0, 40.0}}, label: 'w', Focused
+                            Button, 0x1016722f0, {{213.0, 208.0}, {71.0, 40.0}}, label: 'e', Focused
+                            Button, 0x101672410, {{288.0, 208.0}, {72.0, 40.0}}, label: 'r', Focused
+                            Button, 0x101672530, {{364.0, 208.0}, {71.0, 40.0}}, label: 't', Focused
+                            Button, 0x101672650, {{439.0, 208.0}, {72.0, 40.0}}, label: 'y', Focused
+                            Button, 0x101672770, {{515.0, 208.0}, {71.0, 40.0}}, label: 'u', Focused
+                            Button, 0x101672890, {{590.0, 208.0}, {72.0, 40.0}}, label: 'i', Focused
+                            Button, 0x1016729b0, {{666.0, 208.0}, {71.0, 40.0}}, label: 'o', Focused
+                            Button, 0x101672ad0, {{741.0, 208.0}, {72.0, 40.0}}, label: 'p', Focused
+                            Button, 0x101672bf0, {{62.0, 253.0}, {79.0, 39.0}}, label: 'a', Focused
+                            Button, 0x10169d670, {{145.0, 253.0}, {80.0, 39.0}}, label: 's', Focused
+                            Button, 0x10169d790, {{229.0, 253.0}, {80.0, 39.0}}, label: 'd', Focused
+                            Button, 0x10169d8b0, {{313.0, 253.0}, {80.0, 39.0}}, label: 'f', Focused
+                            Button, 0x10169d9d0, {{397.0, 253.0}, {80.0, 39.0}}, label: 'g', Focused
+                            Button, 0x10169daf0, {{481.0, 253.0}, {80.0, 39.0}}, label: 'h', Focused
+                            Button, 0x10169deb0, {{565.0, 253.0}, {80.0, 39.0}}, label: 'j', Focused
+                            Button, 0x101757780, {{649.0, 253.0}, {80.0, 39.0}}, label: 'k', Focused
+                            Button, 0x1011a5390, {{733.0, 253.0}, {80.0, 39.0}}, label: 'l', Focused
+                            Button, 0x1011a54b0, {{62.0, 297.0}, {97.0, 40.0}}, label: 'Shift', Focused
+                            Button, 0x1011a55d0, {{163.0, 297.0}, {75.0, 40.0}}, label: 'z', Focused
+                            Button, 0x1011a56f0, {{242.0, 297.0}, {75.0, 40.0}}, label: 'x', Focused
+                            Button, 0x1011a5810, {{321.0, 297.0}, {75.0, 40.0}}, label: 'c', Focused
+                            Button, 0x1011a5930, {{400.0, 297.0}, {75.0, 40.0}}, label: 'v', Focused
+                            Button, 0x1011a9330, {{478.0, 297.0}, {75.0, 40.0}}, label: 'b', Focused
+                            Button, 0x1011a9450, {{557.0, 297.0}, {75.0, 40.0}}, label: 'n', Focused
+                            Button, 0x1011a9570, {{636.0, 297.0}, {75.0, 40.0}}, label: 'm', Focused
+                            Button, 0x1011a97e0, {{715.0, 297.0}, {97.0, 40.0}}, label: 'Delete', Focused
+                            Button, 0x1011a9900, {{62.0, 342.0}, {99.0, 40.0}}, label: '123', Focused
+                            Button, 0x101757410, {{165.0, 342.0}, {67.0, 40.0}}, label: 'Close keyboard', Focused
+                            Button, 0x10176a560, {{236.0, 342.0}, {331.0, 40.0}}, label: 'space', Focused
+                            Button, 0x101760c80, {{571.0, 342.0}, {67.0, 40.0}}, label: '.', Focused
+                            Button, 0x10175cb60, {{642.0, 342.0}, {67.0, 40.0}}, label: '?', Focused
+                            Button, 0x10176b9d0, {{713.0, 342.0}, {100.0, 40.0}}, label: 'Done', Focused
+                Other, 0x10176c770, {{841.0, 56.0}, {30.0, 290.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x101760910, {{868.0, 336.0}, {3.0, 7.0}}
+                Other, 0x10176c430, {{52.7, 369.0}, {768.7, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x1017541f0, {{811.3, 396.0}, {7.0, 3.0}}
+                Other, 0x101760200, {{841.0, 56.0}, {30.0, 290.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x10169dfd0, {{868.0, 336.0}, {3.0, 7.0}}
+                Other, 0x10169e0f0, {{52.7, 369.0}, {768.7, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x10169e210, {{811.3, 396.0}, {7.0, 3.0}}
+    Window, 0x1017670b0, {{0.0, 0.0}, {874.0, 402.0}}
+      Other, 0x101758f80, {{0.0, 0.0}, {874.0, 402.0}}
+        Other, 0x101761a30, {{0.0, 0.0}, {874.0, 402.0}}
+Path to element:
+ →Application, 0x1011a1ef0, pid: 9243, label: 'FRONTLESS'
+Query chain:
+ →Find: Application 'io.github.frontlessbeta.frontless'
+  Output: {
+    Application, 0x1011a5f80, pid: 9243, label: 'FRONTLESS'
+  }
