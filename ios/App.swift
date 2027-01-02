@@ -131,6 +131,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     private var checked = Date.distantPast
     private var busy = false
     private var bar: UIView?
+    private let cover = UIView()
     private var expected = false
     // Die App tut so, als läge das Spiel auf der Website. So klappen Spielstand und „Mit Freunden“
     private let page = site.appendingPathComponent("app/")
@@ -164,6 +165,19 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
         if #available(iOS 16.4, *) { web.isInspectable = true }
         #endif
         view.addSubview(web)
+        // Startbild mit Symbol, bis das Spiel fertig geladen ist
+        let logo = UIImageView(image: UIImage(named: "AppIcon60x60") ?? UIImage(named: "AppIcon76x76"))
+        logo.layer.cornerRadius = 20
+        logo.layer.cornerCurve = .continuous
+        logo.clipsToBounds = true
+        logo.translatesAutoresizingMaskIntoConstraints = false
+        cover.frame = view.bounds
+        cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        cover.backgroundColor = dark
+        cover.isUserInteractionEnabled = false
+        cover.addSubview(logo)
+        view.addSubview(cover)
+        NSLayoutConstraint.activate([logo.centerXAnchor.constraint(equalTo: cover.centerXAnchor), logo.centerYAnchor.constraint(equalTo: cover.centerYAnchor), logo.widthAnchor.constraint(equalToConstant: 88), logo.heightAnchor.constraint(equalToConstant: 88)])
         start()
     }
 
@@ -173,16 +187,17 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
         if d == nil { now = Library.built; d = Library.data(now) }
         guard let data = d, let r = HTTPURLResponse(url: page, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "text/html; charset=utf-8"]) else { return }
         Library.starts(now)
+        cover.alpha = 1
         expected = true
         web.loadSimulatedRequest(URLRequest(url: page), response: r, responseData: data)
     }
 
     // Läuft das Spiel wirklich? Erst dann gilt eine geladene Version als gut
-    private func probe(_ v: Version, _ left: Int = 20) {
+    private func probe(_ v: Version, _ left: Int = 120) {
         web.evaluateJavaScript("typeof Game==='object'&&typeof Store==='object'&&!!document.querySelector('canvas')") { [weak self] r, _ in
             guard let self, self.now == v else { return }
-            if r as? Bool == true { Library.works(v); self.log("ok \(v)"); return }
-            if left > 0 { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.probe(v, left - 1) } } else { self.log("kein Start \(v)") }
+            if r as? Bool == true { UIView.animate(withDuration: 0.25) { self.cover.alpha = 0 }; Library.works(v); self.log("ok \(v)"); return }
+            if left > 0 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { self.probe(v, left - 1) } } else { self.cover.alpha = 0; self.log("kein Start \(v)") }
         }
     }
 
