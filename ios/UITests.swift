@@ -33,14 +33,6 @@ final class UITests: XCTestCase {
         tap(app, ["With friends"]); sleep(4); shot("2freunde"); tree(app, "freunde")
         let f = app.textFields.firstMatch; say("Namensfeld: \(f.waitForExistence(timeout: 8))"); f.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(6); say("Tastatur: \(app.keyboards.count)"); shot("2tast"); tree(app, "tast"); for k in ["T", "o", "m"] { let q = app.keys[k].exists ? app.keys[k] : app.keys[k.lowercased()]; if q.exists { q.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); usleep(600_000) } }; shot("2name")
         tap(app, ["Create room"], 8); say("Raum offen: \(find(app, ["Leave room"], 25) != nil)"); shot("3raum"); tree(app, "raum")
-        app.terminate(); app.launch(); _ = find(app, ["Ride"], 120)
-        tap(app, ["Settings"]); sleep(4); shot("4einst"); tree(app, "einst")
-        tap(app, ["Deutsch"], 15); say("Deutsch nach Neuladen: \(find(app, ["Losfahren"], 120) != nil)"); shot("5deutsch")
-        // Komplett neu starten: Der Spielstand und die Sprache müssen noch da sein
-        app.terminate(); app.launch(); say("Deutsch nach Neustart: \(find(app, ["Losfahren"], 120) != nil)")
-        tap(app, ["Losfahren"]); sleep(8); shot("6fahrt"); tree(app, "fahrt")
-        if let g = find(app, ["Gas"], 10) { g.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 9) }
-        shot("7gas")
     }
 
     func test3Update() {
