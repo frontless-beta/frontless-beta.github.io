@@ -1,0 +1,12 @@
+name: UITests
+options: { bundleIdPrefix: io.github.frontlessbeta.test, deploymentTarget: { iOS: "17.0" } }
+targets:
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests.swift]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: YES, CODE_SIGN_IDENTITY: "-", SWIFT_VERSION: "5.0" } }
+schemes:
+  UITests:
+    build: { targets: { UITests: [test] } }
+    test: { targets: [UITests] }
