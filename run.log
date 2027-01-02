@@ -1,0 +1,25 @@
+com.apple.CoreSimulator.SimRuntime.iOS-26-5 ['iPhone 17 Pro', 'iPhone 17 Pro Max', 'iPhone 17e', 'iPhone Air', 'iPhone 17']
+	Finished
+
+out/new/FRONTLESS.app: replacing existing signature
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/ios/UITests.xcodeproj
+    t =   146.93s Requesting snapshot of accessibility hierarchy for app with pid 10319
+    t =   148.88s Requesting snapshot of accessibility hierarchy for app with pid 10319
+    t =   149.16s Tear Down
+Test Case '-[UITests.UITests test1App]' passed (152.655 seconds).
+Test Suite 'UITests' passed at 2027-01-02 18:25:47.153.
+	 Executed 1 test, with 0 failures (0 unexpected) in 152.655 (152.658) seconds
+Test Suite 'UITests.xctest' passed at 2027-01-02 18:25:47.154.
+	 Executed 1 test, with 0 failures (0 unexpected) in 152.655 (152.660) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 18:25:47.155.
+	 Executed 1 test, with 0 failures (0 unexpected) in 152.655 (152.662) seconds
+Test session results, code coverage, and logs:
+	/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dd/Logs/Test/Test-UITests-2027.01.02_18-20-28-+0000.xcresult
+** TEST SUCCEEDED **
+Testing started
+getpwuid_r did not find a match for uid 501
+2027-01-02 18:23:35.081 Df FRONTLESS[10319:8d13] (Foundation) FRONTLESS neu 1.14.26
+2027-01-02 18:23:52.895 Df FRONTLESS[10319:8d13] (Foundation) FRONTLESS ok 1.14.25

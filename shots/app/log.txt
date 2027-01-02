@@ -1,0 +1,7 @@
+Start: true
+tippe With friends
+Namensfeld: true
+Tastatur: 0 Tasten: 0
+Name: The others will see it
+FEHLT Create room
+Raum offen: false
