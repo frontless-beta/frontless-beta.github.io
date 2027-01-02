@@ -52,5 +52,6 @@
   {"v": "1.12.22", "date": "2027-01-01", "file": "games/v1.12.22.html", "de": "E-Scooter bauen, alle Teile neu, One-Hand Drag", "en": "Build e-scooters, all parts redrawn, One-Hand Drag", "big": true},
   {"v": "1.13.23", "date": "2027-01-01", "file": "games/v1.13.23.html", "de": "Map Sunset Drive, Hand Drag und Knee Swap neu", "en": "Sunset Drive map, new Hand Drag and Knee Swap", "big": true},
   {"v": "1.14.24", "date": "2027-01-02", "file": "games/v1.14.24.html", "de": "Neue Figur: El Silbón, der riesige Pfeifer", "en": "New character: El Silbón, the giant Whistler", "big": true},
-  {"v": "1.14.25", "date": "2027-01-02", "file": "games/v1.14.25.html", "de": "El Silbón sitzt jetzt richtig", "en": "El Silbón now sits properly", "big": false}
+  {"v": "1.14.25", "date": "2027-01-02", "file": "games/v1.14.25.html", "de": "El Silbón sitzt jetzt richtig", "en": "El Silbón now sits properly", "big": false},
+  {"v": "1.14.26", "date": "2027-01-02", "file": "games/v1.14.26.html", "de": "Jetzt als App fürs iPhone", "en": "Now as an app for iPhone", "big": false}
 ]
