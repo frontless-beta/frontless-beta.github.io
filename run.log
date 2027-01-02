@@ -1,0 +1,67 @@
+com.apple.CoreSimulator.SimRuntime.iOS-26-5 ['iPhone 17 Pro', 'iPhone 17 Pro Max', 'iPhone 17e', 'iPhone Air', 'iPhone 17']
+	Finished
+
+out/new/FRONTLESS.app: replacing existing signature
+out/old/FRONTLESS.app: replacing existing signature
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/ios/UITests.xcodeproj
+com.apple.mobilesafari: 5058
+com.apple.Preferences: 7328
+    t =   299.85s Requesting snapshot of accessibility hierarchy for app with pid 21260
+    t =   299.98s Tear Down
+    t =   301.50s Checking for crash reports corresponding to unexpected termination of com.apple.Preferences
+Test Case '-[UITests.UITests test2Profile]' passed (321.531 seconds).
+Test Suite 'UITests' passed at 2027-01-02 17:01:19.900.
+	 Executed 1 test, with 0 failures (0 unexpected) in 321.531 (321.543) seconds
+Test Suite 'UITests.xctest' passed at 2027-01-02 17:01:19.901.
+	 Executed 1 test, with 0 failures (0 unexpected) in 321.531 (321.545) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 17:01:19.902.
+	 Executed 1 test, with 0 failures (0 unexpected) in 321.531 (321.547) seconds
+Test session results, code coverage, and logs:
+	/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dd/Logs/Test/Test-UITests-2027.01.02_16-53-17-+0000.xcresult
+** TEST SUCCEEDED **
+Testing started
+    t =    58.53s Checking existence of `StaticText (First Match)`
+    t =    61.13s Checking existence of `Button (First Match)`
+    t =    62.59s Tear Down
+Test Case '-[UITests.UITests test3Update]' passed (63.434 seconds).
+Test Suite 'UITests' passed at 2027-01-02 17:04:41.665.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.434 (63.441) seconds
+Test Suite 'UITests.xctest' passed at 2027-01-02 17:04:41.666.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.434 (63.443) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 17:04:41.666.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.434 (63.469) seconds
+Test session results, code coverage, and logs:
+	/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dd/Logs/Test/Test-UITests-2027.01.02_17-02-31-+0000.xcresult
+** TEST SUCCEEDED **
+Testing started
+getpwuid_r did not find a match for uid 501
+2027-01-02 17:03:48.049 Df FRONTLESS[27478:13e8d] (Foundation) FRONTLESS neu 1.14.25
+2027-01-02 17:03:54.743 Df FRONTLESS[27478:13e8d] (Foundation) FRONTLESS ok 1.14.24
+2027-01-02 17:04:11.125 Df FRONTLESS[27478:13e8d] (Foundation) FRONTLESS ok 1.14.25
+2027-01-02 17:04:21.405 Df FRONTLESS[28069:1468f] (Foundation) FRONTLESS aktuell 1.14.25
+2027-01-02 17:04:36.125 Df FRONTLESS[28069:1468f] (Foundation) FRONTLESS ok 1.14.25
+Test Case '-[UITests.UITests test1App]' failed (75.791 seconds).
+Test Suite 'UITests' failed at 2027-01-02 17:07:39.590.
+	 Executed 1 test, with 1 failure (0 unexpected) in 75.791 (75.811) seconds
+Test Suite 'UITests.xctest' failed at 2027-01-02 17:07:39.593.
+	 Executed 1 test, with 1 failure (0 unexpected) in 75.791 (75.815) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 17:07:39.594.
+	 Executed 1 test, with 1 failure (0 unexpected) in 75.791 (75.822) seconds
+2027-01-02 17:08:26.097275+0000 UITests-Runner[32326:95879] [Default] Xcode took 46.11 seconds to acknowledge that testing finished.
+Test session results, code coverage, and logs:
+	/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dd/Logs/Test/Test-UITests-2027.01.02_17-05-31-+0000.xcresult
+Failing tests:
+	UITests.test1App()
+** TEST FAILED **
+Testing started
+getpwuid_r did not find a match for uid 501
+2027-01-02 17:03:48.049 Df FRONTLESS[27478:13e8d] (Foundation) FRONTLESS neu 1.14.25
+2027-01-02 17:03:54.743 Df FRONTLESS[27478:13e8d] (Foundation) FRONTLESS ok 1.14.24
+2027-01-02 17:04:11.125 Df FRONTLESS[27478:13e8d] (Foundation) FRONTLESS ok 1.14.25
+2027-01-02 17:04:21.405 Df FRONTLESS[28069:1468f] (Foundation) FRONTLESS aktuell 1.14.25
+2027-01-02 17:04:36.125 Df FRONTLESS[28069:1468f] (Foundation) FRONTLESS ok 1.14.25
+2027-01-02 17:06:28.458 Df FRONTLESS[32973:176f5] (Foundation) FRONTLESS aktuell 1.14.25
+2027-01-02 17:06:42.243 Df FRONTLESS[32973:176f5] (Foundation) FRONTLESS ok 1.14.25

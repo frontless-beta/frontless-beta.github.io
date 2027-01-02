@@ -1,0 +1,8 @@
+tippe Allow
+tippe close
+tippe Profile Downloaded
+tippe Install
+Install: 1
+Install: 2
+tippe Done
+tippe FRONTLESS

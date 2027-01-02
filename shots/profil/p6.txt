@@ -1,0 +1,115 @@
+Attributes: Application, 0x113f4dcc0, pid: 15689, label: 'Settings'
+Element subtree:
+ →Application, 0x113f4dcc0, pid: 15689, label: 'Settings'
+    Window (Main), 0x113f4fac0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113f4e080, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113f4fd40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113f4fc00, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x113f4e800, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113f4e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113f4f480, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113fdc000, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113fdc140, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x113fdc280, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x113fdc3c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Device Management'
+                        Button, 0x113fdc500, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'General'
+                        StaticText, 0x113fdc640, {{119.7, 73.7}, {162.3, 20.7}}, label: 'Device Management'
+                      Other, 0x113fdc780, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113fdc8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x113fdca00, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x113fdcb40, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113fdcc80, {{0.0, 116.0}, {402.0, 724.0}}
+                                Table, 0x113fdcdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x113fdcf00, {{0.0, 116.0}, {402.0, 55.3}}, identifier: 'Downloaded Profile'
+                                    Other, 0x113fdd040, {{20.0, 116.0}, {362.0, 55.3}}, label: 'Downloaded Profile'
+                                  Cell, 0x113fdd180, {{20.0, 171.3}, {362.0, 73.3}}, identifier: 'io.github.frontlessbeta.profile'
+                                    Other, 0x113fdd2c0, {{20.0, 243.7}, {362.0, 1.0}}
+                                    Image, 0x113fdd400, {{36.0, 193.7}, {29.0, 29.0}}
+                                    StaticText, 0x113fdd540, {{81.0, 187.0}, {95.0, 20.3}}, label: 'FRONTLESS'
+                                    StaticText, 0x113fdd680, {{81.0, 211.3}, {85.3, 18.0}}, label: 'FRONTLESS'
+                                    Button, 0x113fdd7c0, {{351.7, 201.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Other, 0x113fdd900, {{0.0, 244.7}, {402.0, 17.3}}
+                                  Other, 0x113fdda40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x113fddb80, {{396.0, 677.0}, {3.0, 132.0}}
+                                  Other, 0x113fddcc0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x113fdde00, {{65.0, 868.0}, {272.0, 3.0}}
+                      Other, 0x113fddf40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113fde080, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113fde1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113fde300, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113fde440, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113fde580, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x113fde6c0, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x113fde800, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x113fde940, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x113fdea80, {{0.0, 62.0}, {402.0, 812.0}}
+                NavigationBar, 0x113fdebc0, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Warning'
+                  Button, 0x113fded00, {{20.0, 82.0}, {36.0, 36.0}}, label: 'Cancel'
+                  StaticText, 0x113fdee40, {{167.7, 89.7}, {66.3, 20.7}}, label: 'Warning'
+                  Button, 0x113fdef80, {{310.0, 82.0}, {72.0, 36.0}}, label: 'Install'
+                Other, 0x113fdf0c0, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x113fdf200, {{0.0, 62.0}, {402.0, 812.0}}
+                    Table, 0x113fdf340, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x113fdf480, {{0.0, 132.0}, {402.0, 55.3}}
+                        StaticText, 0x113fdf5c0, {{0.0, 132.0}, {402.0, 55.3}}, label: 'Unsigned Profile'
+                      Cell, 0x113fdf700, {{20.0, 187.3}, {362.0, 53.0}}
+                        Other, 0x113fdf840, {{20.0, 187.3}, {362.0, 53.0}}
+                          Other, 0x113fdf980, {{20.0, 187.3}, {362.0, 53.0}}
+                        Other, 0x113fdfac0, {{20.0, 239.3}, {362.0, 1.0}}
+                        StaticText, 0x113fdfc00, {{36.0, 203.7}, {187.3, 20.3}}, label: 'The profile is not signed.'
+                      Other, 0x113fdfd40, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                        Other, 0x113fdfe80, {{396.0, 697.3}, {3.0, 111.7}}
+                      Other, 0x113ff8000, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                        Other, 0x113ff8140, {{65.0, 868.0}, {272.0, 3.0}}
+                      Other, 0x113ff8280, {{20.0, 132.0}, {362.0, 55.3}}, label: 'Unsigned Profile'
+                Other, 0x113ff83c0, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x113ff8500, {{0.0, 62.0}, {402.0, 812.0}}
+      Other, 0x113ff8640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113ff8780, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113ff88c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Alert, 0x113ff8a00, {{41.0, 365.0}, {320.0, 172.0}}, label: 'Install Profile'
+          Other, 0x113ff8b40, {{41.0, 365.0}, {320.0, 172.0}}
+            Other, 0x113ff8c80, {{41.0, 365.0}, {320.0, 172.0}}
+              Other, 0x113ff8dc0, {{41.0, 365.0}, {320.0, 172.0}}
+              Other, 0x113ff8f00, {{41.0, 365.0}, {320.0, 172.0}}
+                ScrollView, 0x113ff9040, {{41.0, 365.0}, {320.0, 92.0}}
+                  Other, 0x113ff9180, {{41.0, 365.0}, {320.0, 92.0}}
+                    StaticText, 0x113ff92c0, {{71.0, 387.0}, {260.0, 20.3}}, label: 'Install Profile'
+                    StaticText, 0x113ff9400, {{71.0, 414.7}, {260.0, 38.0}}, label: 'Installing this profile will change settings on your iPhone.'
+                  Other, 0x113ff9540, {{41.0, 455.0}, {320.0, 2.0}}
+                  Other, 0x113ff9680, {{328.0, 365.0}, {30.0, 92.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x113ff97c0, {{355.0, 326.0}, {3.0, 36.0}}
+                  Other, 0x113ff9900, {{41.0, 424.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x113ff9a40, {{2.0, 451.0}, {36.0, 3.0}}
+                  Other, 0x113ff9b80, {{328.0, 365.0}, {30.0, 92.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x113ff9cc0, {{355.0, 326.0}, {3.0, 36.0}}
+                  Other, 0x113ff9e00, {{41.0, 424.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x113ff9f40, {{2.0, 451.0}, {36.0, 3.0}}
+                ScrollView, 0x113ffa080, {{41.0, 457.0}, {320.0, 80.0}}
+                  Other, 0x113ffa1c0, {{41.0, 457.0}, {320.0, 80.0}}
+                    Other, 0x113ffa300, {{57.0, 473.0}, {288.0, 48.0}}
+                      Button, 0x113ffa440, {{57.0, 473.0}, {140.0, 48.0}}, label: 'Cancel'
+                      Button, 0x113ffa580, {{205.0, 473.0}, {140.0, 48.0}}, label: 'Install'
+                  Other, 0x113ffa6c0, {{328.0, 457.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x113ffa800, {{355.0, 547.0}, {3.0, 7.0}}
+                  Other, 0x113ffa940, {{41.0, 504.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x113ffaa80, {{131.0, 531.0}, {7.0, 3.0}}
+                  Other, 0x113ffabc0, {{328.0, 457.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x113ffad00, {{355.0, 547.0}, {3.0, 7.0}}
+                  Other, 0x113ffae40, {{41.0, 504.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x113ffaf80, {{131.0, 531.0}, {7.0, 3.0}}
+          Other, 0x113ffb0c0, {{41.0, 365.0}, {320.0, 172.0}}
+            Other, 0x113ffb200, {{41.0, 365.0}, {320.0, 172.0}}
+              Other, 0x113ffb340, {{41.0, 365.0}, {320.0, 172.0}}
+                Other, 0x113ffb480, {{41.0, 365.0}, {320.0, 172.0}}
+                  Other, 0x113ffb5c0, {{41.0, 365.0}, {320.0, 172.0}}
+                    Other, 0x113ffb700, {{41.0, 365.0}, {402.0, 874.0}}
+                Other, 0x113ffb840, {{41.0, 365.0}, {320.0, 172.0}}
+                  Other, 0x113ffb980, {{41.0, 365.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x113f4dcc0, pid: 15689, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x113ffbac0, pid: 15689, label: 'Settings'
+  }

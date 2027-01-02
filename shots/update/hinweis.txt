@@ -1,0 +1,69 @@
+Attributes: Application, 0x102e6b840, pid: 27478, label: 'FRONTLESS'
+Element subtree:
+ →Application, 0x102e6b840, pid: 27478, label: 'FRONTLESS'
+    Window (Main), 0x102e6bc00, {{0.0, 0.0}, {874.0, 402.0}}
+      Other, 0x102e6bd40, {{0.0, 0.0}, {874.0, 402.0}}
+        Other, 0x102e6be80, {{0.0, 0.0}, {874.0, 402.0}}
+          Other, 0x102e6b980, {{0.0, 0.0}, {874.0, 402.0}}
+            WebView, 0x102e6bac0, {{0.0, 0.0}, {874.0, 402.0}}
+              WebView, 0x113078000, {{0.0, 0.0}, {874.0, 402.0}}
+                WebView, 0x113078140, {{0.0, 0.0}, {874.0, 402.0}}
+                  Other, 0x113078280, {{0.0, 0.0}, {874.0, 402.0}}
+                    Other, 0x1130783c0, {{0.0, 0.0}, {874.0, 402.0}}
+                      Other, 0x113078500, {{0.0, 0.0}, {874.0, 402.0}}
+                        Other, 0x113078640, {{0.0, 0.0}, {874.0, 402.0}}, label: 'FRONTLESS', Focused
+                          Other, 0x113078780, {{0.0, 0.0}, {874.0, 402.0}}, label: 'Game view', Focused
+                          Other, 0x1130788c0, {{0.0, 0.0}, {874.0, 402.0}}, label: 'Main menu, region', Focused
+                            Switch, 0x113078a00, {{104.0, 80.0}, {656.0, 210.0}}, label: 'Put the rider on the vehicle or next to it', value: 0, Focused
+                            Image, 0x113078b40, {{105.0, 20.0}, {140.0, 22.0}}, label: 'FRONTLESS', Focused
+                            Button, 0x113078c80, {{62.0, 59.0}, {105.0, 30.0}}, label: 'What's new in v1.14.24', Focused
+                            Other, 0x113078dc0, {{286.0, 9.0}, {527.0, 44.0}}, label: 'banner', Focused
+                              Button, 0x113078f00, {{286.0, 9.0}, {98.0, 44.0}}, label: 'Daily reward, ready to collect today', Focused
+                              Button, 0x113079040, {{389.0, 9.0}, {108.0, 44.0}}, label: 'Your rank: Bronze, 0 RP', Focused
+                              Button, 0x113079180, {{503.0, 9.0}, {71.0, 44.0}}, label: '$100', Focused
+                              Button, 0x1130792c0, {{579.0, 9.0}, {83.0, 44.0}}, label: 'Shop', Focused
+                              Button, 0x113079400, {{668.0, 9.0}, {44.0, 44.0}}, label: 'Rider size: Adult', Focused
+                              Button, 0x113079540, {{718.0, 9.0}, {44.0, 44.0}}, Focused
+                              Button, 0x113079680, {{768.0, 9.0}, {44.0, 44.0}}, label: 'Settings', Focused
+                            Button, 0x1130797c0, {{62.0, 158.0}, {52.0, 53.0}}, label: 'Previous vehicle', Focused
+                            Button, 0x113079900, {{760.0, 158.0}, {52.0, 53.0}}, label: 'Next vehicle', Focused
+                            Button, 0x113079a40, {{583.0, 59.0}, {229.0, 32.0}}, label: 'Jobs: Hold a wheelie for 290 s $2,500', Focused
+                            Other, 0x113079b80, {{62.0, 325.0}, {234.0, 54.0}}, Focused
+                              Other, 0x113079cc0, {{62.0, 325.0}, {208.0, 31.0}}, label: 'Pedelec E-Trail 30', value: 1, Focused
+                                StaticText, 0x113079e00, {{62.0, 321.0}, {208.0, 38.0}}, label: 'Pedelec E-Trail 30', value: Pedelec E-Trail 30, Focused
+                              StaticText, 0x113079f40, {{62.0, 358.0}, {22.0, 21.0}}, label: '1.8', value: 1.8, Focused
+                              StaticText, 0x11307a080, {{83.0, 358.0}, {20.0, 21.0}}, label: 'hp', value:  hp, Focused
+                              StaticText, 0x11307a1c0, {{117.0, 358.0}, {18.0, 21.0}}, label: '30', value: 30, Focused
+                              StaticText, 0x11307a300, {{134.0, 358.0}, {37.0, 21.0}}, label: 'km/h', value:  km/h, Focused
+                              StaticText, 0x11307a440, {{185.0, 358.0}, {19.0, 21.0}}, label: '25', value: 25, Focused
+                              StaticText, 0x11307a580, {{203.0, 358.0}, {19.0, 21.0}}, label: 'kg', value:  kg, Focused
+                            Other, 0x11307a6c0, {{319.0, 323.0}, {493.0, 54.0}}, label: 'Main menu, navigation', Focused
+                              Button, 0x11307a800, {{396.0, 323.0}, {77.0, 54.0}}, label: 'Workshop', Focused
+                              Button, 0x11307a940, {{482.0, 323.0}, {68.0, 54.0}}, label: 'Style', Focused
+                              Button, 0x11307aa80, {{559.0, 323.0}, {68.0, 54.0}}, label: 'Stunts', Focused
+                              Button, 0x11307abc0, {{319.0, 323.0}, {69.0, 54.0}}, label: 'Phone', Focused
+                              Button, 0x11307ad00, {{636.0, 275.0}, {176.0, 40.0}}, label: 'Police chase', Focused
+                              Button, 0x11307ae40, {{636.0, 227.0}, {176.0, 40.0}}, label: 'With friends', Focused
+                              Button, 0x11307af80, {{636.0, 323.0}, {176.0, 54.0}}, label: 'Ride', Focused
+                          Other, 0x11307b0c0, {{0.0, 0.0}, {874.0, 10.0}}, Focused
+                Other, 0x11307b200, {{841.0, 62.0}, {30.0, 278.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x11307b340, {{868.0, 330.0}, {3.0, 7.0}}
+                Other, 0x11307b480, {{62.0, 369.0}, {750.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x11307b5c0, {{802.0, 396.0}, {7.0, 3.0}}
+                Other, 0x11307b700, {{841.0, 62.0}, {30.0, 278.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x11307b840, {{868.0, 330.0}, {3.0, 7.0}}
+                Other, 0x11307b980, {{62.0, 369.0}, {750.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                  Other, 0x11307bac0, {{802.0, 396.0}, {7.0, 3.0}}
+            Other, 0x11307bc00, {{241.7, 8.0}, {390.7, 60.0}}
+              Button, 0x11307bd40, {{398.3, 16.0}, {88.0, 44.0}}, label: 'Later'
+                StaticText, 0x11307be80, {{422.3, 29.0}, {40.0, 18.0}}, label: 'Later'
+              Button, 0x113090000, {{496.3, 16.0}, {128.0, 44.0}}, label: 'Start now'
+                StaticText, 0x113090140, {{523.3, 29.0}, {74.0, 18.0}}, label: 'Start now'
+              StaticText, 0x113090280, {{257.7, 29.0}, {122.7, 18.0}}, label: 'v1.14.25 is ready'
+Path to element:
+ →Application, 0x102e6b840, pid: 27478, label: 'FRONTLESS'
+Query chain:
+ →Find: Application 'io.github.frontlessbeta.frontless'
+  Output: {
+    Application, 0x1130903c0, pid: 27478, label: 'FRONTLESS'
+  }

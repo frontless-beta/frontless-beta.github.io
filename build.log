@@ -1,0 +1,181 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Xcode 26.6
+Build version 17F113
+== Runtimes ==
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+iOS 26.4 (26.4.1 - 23E254a) - com.apple.CoreSimulator.SimRuntime.iOS-26-4
+iOS 26.5 (26.5 - 23F77) - com.apple.CoreSimulator.SimRuntime.iOS-26-5
+tvOS 26.2 (26.2 - 23K51) - com.apple.CoreSimulator.SimRuntime.tvOS-26-2
+tvOS 26.4 (26.4 - 23L243a) - com.apple.CoreSimulator.SimRuntime.tvOS-26-4
+tvOS 26.5 (26.5 - 23L470) - com.apple.CoreSimulator.SimRuntime.tvOS-26-5
+watchOS 26.2 (26.2 - 23S303) - com.apple.CoreSimulator.SimRuntime.watchOS-26-2
+watchOS 26.4 (26.4 - 23T240b) - com.apple.CoreSimulator.SimRuntime.watchOS-26-4
+watchOS 26.5 (26.5 - 23T570) - com.apple.CoreSimulator.SimRuntime.watchOS-26-5
+visionOS 26.2 (26.2 - 23N301) - com.apple.CoreSimulator.SimRuntime.xrOS-26-2
+visionOS 26.4 (26.4.1 - 23O249a) - com.apple.CoreSimulator.SimRuntime.xrOS-26-4
+visionOS 26.5 (26.5 - 23O470) - com.apple.CoreSimulator.SimRuntime.xrOS-26-5
+== Devices ==
+-- iOS 26.2 --
+    iPhone 17 Pro (E532DC3C-15C7-4959-93EC-4FB8FC0D4585) (Shutdown) 
+    iPhone 17 Pro Max (FE35E0E6-E9D0-43D9-B622-8DC82794E7D8) (Shutdown) 
+    iPhone Air (16682C28-2453-4BAF-9691-5EC066D0EB9D) (Shutdown) 
+    iPhone 17 (8AE78EEB-4FA1-45F8-B224-9DD122CDDA18) (Shutdown) 
+    iPhone 16e (9BCEBB3C-0C28-41F3-AB47-A863C2F4A483) (Shutdown) 
+    iPad Pro 13-inch (M5) (B7280DEA-8D5A-496C-B84F-F991F229C2BA) (Shutdown) 
+    iPad Pro 11-inch (M5) (2897D55B-D852-4AE1-B583-58719982232E) (Shutdown) 
+    iPad mini (A17 Pro) (343DA99A-2BE9-4B14-ABDE-71E313ACE11F) (Shutdown) 
+    iPad (A16) (0BAF49C7-5DE3-4DE5-9503-7412C4D6B6D9) (Shutdown) 
+    iPad Air 13-inch (M3) (D2D091E3-4C6B-409F-B568-FF406E5AE898) (Shutdown) 
+    iPad Air 11-inch (M3) (DE5242E5-94C1-421C-8F4B-168FC0B70BB4) (Shutdown) 
+-- iOS 26.4 --
+    iPhone 17 Pro (74815C59-F2D8-41E2-BEEC-1E9FF785356A) (Shutdown) 
+    iPhone 17 Pro Max (20185151-E8A6-4B57-9FE6-C348195A2EB0) (Shutdown) 
+    iPhone 17e (0CB5E252-4DEF-4257-B57F-E18389ADE198) (Shutdown) 
+    iPhone Air (789839E7-CB1D-4DDE-8701-96FD8F0F6E4D) (Shutdown) 
+    iPhone 17 (6A1F4BAF-CA7C-40DC-94DF-F7EC156912F4) (Shutdown) 
+    iPad Pro 13-inch (M5) (DA68B69B-3108-4305-BDA3-B1FDAE162398) (Shutdown) 
+    iPad Pro 11-inch (M5) (411FBA9D-9BF5-44E5-A201-E88DF2BA7C73) (Shutdown) 
+    iPad mini (A17 Pro) (DF189F80-41F7-43C9-99E1-93BF2AFDA36F) (Shutdown) 
+    iPad Air 13-inch (M4) (5B1E02B2-F4CB-4D99-990C-10F6FEE8FA43) (Shutdown) 
+    iPad Air 11-inch (M4) (71EE1B96-899F-400E-ABEA-5035C295FC70) (Shutdown) 
+    iPad (A16) (1658FB41-C90F-4815-A05A-4DD5D1C9B9DE) (Shutdown) 
+-- iOS 26.5 --
+    iPhone 17 Pro (8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F) (Shutdown) 
+    iPhone 17 Pro Max (5BE88E82-DDE6-4997-8300-42700B0FD914) (Shutdown) 
+    iPhone 17e (A1A70056-8531-4E08-904B-B405ED12AC34) (Shutdown) 
+    iPhone Air (6021438A-F2FE-4FAB-8823-F0743BA54C91) (Shutdown) 
+    iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
+    iPad Pro 13-inch (M5) (841ABD24-B6C9-421B-A1DA-AF75DFD7C874) (Shutdown) 
+    iPad Pro 11-inch (M5) (E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5) (Shutdown) 
+    iPad mini (A17 Pro) (ED1E37F8-36C5-4898-8ABF-EE702F531759) (Shutdown) 
+    iPad Air 13-inch (M4) (509F0A29-898E-4AF4-9C04-5331C4B2EE30) (Shutdown) 
+    iPad Air 11-inch (M4) (BB674A5A-607E-47FD-9BFA-9830B6BE4534) (Shutdown) 
+    iPad (A16) (B162E23C-3E15-4C71-AEEE-BEE2161DE1D6) (Shutdown) 
+-- tvOS 26.2 --
+    Apple TV 4K (3rd generation) (364ABF55-CA16-4EBD-8365-B6827691F757) (Shutdown) 
+    Apple TV 4K (3rd generation) (at 1080p) (F7120E12-A0A6-4377-B77F-A9AC3871542A) (Shutdown) 
+-rw-r--r--  1 runner  staff  11117694 Jan  2 16:46 g1.14.24.html
+-rw-r--r--  1 runner  staff  11118206 Jan  2 16:46 g1.14.25.html
+/* com.apple.actool.compilation-results */
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dev/FRONTLESS.app/AppIcon60x60@2x.png
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dev/FRONTLESS.app/AppIcon76x76@2x~ipad.png
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dev/FRONTLESS.app/Assets.car
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/dev/icon.plist
+
+-rw-r--r--  1 runner  staff  7934853 Jan  2 16:46 out/FRONTLESS.ipa
+{
+  "CADisableMinimumFrameDurationOnPhone" => true
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "FRONTLESS"
+  "CFBundleExecutable" => "FRONTLESS"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "io.github.frontlessbeta.frontless"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleLocalizations" => [
+    0 => "en"
+    1 => "de"
+  ]
+  "CFBundleName" => "FRONTLESS"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.14.25"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKName" => "iphoneos26.5"
+  "DTXcodeBuild" => "17F113"
+  "ITSAppUsesNonExemptEncryption" => false
+  "LSApplicationCategoryType" => "public.app-category.games"
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "15.0"
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+  }
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchScreen" => {
+    "UIColorName" => "Launch"
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UIStatusBarHidden" => true
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationLandscapeRight"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+  ]
+  "UISupportedInterfaceOrientations~ipad" => [
+    0 => "UIInterfaceOrientationLandscapeRight"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+    2 => "UIInterfaceOrientationPortrait"
+    3 => "UIInterfaceOrientationPortraitUpsideDown"
+  ]
+}
+total 23880
+drwxr-xr-x  11 runner  staff       352 Jan  2 16:46 .
+drwxr-xr-x   5 runner  staff       160 Jan  2 16:46 ..
+-rw-r--r--   1 runner  staff     15442 Jan  2 16:46 AppIcon60x60@2x.png
+-rw-r--r--   1 runner  staff     21373 Jan  2 16:46 AppIcon76x76@2x~ipad.png
+-rw-r--r--   1 runner  staff    783896 Jan  2 16:46 Assets.car
+drwxr-xr-x   3 runner  staff        96 Jan  2 16:46 de.lproj
+drwxr-xr-x   3 runner  staff        96 Jan  2 16:46 en.lproj
+-rwxr-xr-x   1 runner  staff    266536 Jan  2 16:46 FRONTLESS
+-rw-r--r--   1 runner  staff  11118206 Jan  2 16:46 game.html
+-rw-r--r--   1 runner  staff      1449 Jan  2 16:46 Info.plist
+-rw-r--r--   1 runner  staff         8 Jan  2 16:46 PkgInfo
+out/dev/FRONTLESS.app/FRONTLESS: Mach-O 64-bit executable arm64
+out/dev/FRONTLESS.app/FRONTLESS:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CFNetwork.framework/CFNetwork (compatibility version 1.0.0, current version 3860.255.12)
+	/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5026.5.4)
+	/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5026.5.4)
+	/System/Library/Frameworks/QuartzCore.framework/QuartzCore (compatibility version 1.2.0, current version 1195.14.4)
+	/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9126.5.5)
+	/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 624.2.5)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 2.2.0, weak)
+	/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 377.120.8, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 373.2.0, weak)
+	/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0)
+	/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)
+out/dev/FRONTLESS.app: code object is not signed at all
+/* com.apple.actool.compilation-results */
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/new/FRONTLESS.app/AppIcon60x60@2x.png
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/new/FRONTLESS.app/AppIcon76x76@2x~ipad.png
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/new/FRONTLESS.app/Assets.car
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/new/icon.plist
+
+/* com.apple.actool.compilation-results */
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/old/FRONTLESS.app/AppIcon60x60@2x.png
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/old/FRONTLESS.app/AppIcon76x76@2x~ipad.png
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/old/FRONTLESS.app/Assets.car
+/Users/runner/work/frontless-beta.github.io/frontless-beta.github.io/out/old/icon.plist
+
