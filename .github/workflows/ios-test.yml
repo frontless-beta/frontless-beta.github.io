@@ -1,0 +1,55 @@
+# Probelauf für die iPhone-App im Simulator. Läuft nur im Zweig ios-test
+name: iPhone test
+on:
+  push:
+    branches: [ios-test]
+permissions:
+  contents: write
+concurrency: { group: ios-test, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            ios
+            .github
+      - name: Build
+        run: |
+          mkdir -p out/shots; exec > >(tee out/build.log) 2>&1
+          sw_vers; xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devices available | head -40
+          for V in 1.14.24 1.14.25; do for i in 1 2 3 4; do git show HEAD:games/v$V.$i.txt; done > g$V.html; ls -la g$V.html; done
+          bash ios/build.sh g1.14.25.html 1.14.25 1 iphoneos out/dev
+          mkdir -p Payload && cp -R out/dev/FRONTLESS.app Payload/ && zip -qry out/FRONTLESS.ipa Payload && ls -la out/FRONTLESS.ipa
+          plutil -p out/dev/FRONTLESS.app/Info.plist; ls -la out/dev/FRONTLESS.app; file out/dev/FRONTLESS.app/FRONTLESS; otool -L out/dev/FRONTLESS.app/FRONTLESS | head -20; codesign -dv out/dev/FRONTLESS.app || true
+          bash ios/build.sh g1.14.25.html 1.14.25 1 iphonesimulator out/new
+          bash ios/build.sh g1.14.24.html 1.14.24 1 iphonesimulator out/old
+      - name: Run
+        if: always()
+        timeout-minutes: 35
+        run: |
+          exec > >(tee out/run.log) 2>&1
+          D=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices'];L=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          L.sort(key=lambda q:[int(n) for n in q[0].split('iOS-')[1].split('-')]);k=L[-1][0];M=[x for a,x in L if a==k];print(M[0]['udid']);print(k,[x['name'] for x in M],file=sys.stderr)")
+          xcrun simctl boot $D; xcrun simctl bootstatus $D -b | tail -2
+          for a in new old; do codesign -s - --force out/$a/FRONTLESS.app; done
+          brew install xcodegen >/dev/null 2>&1; (cd ios && xcodegen generate)
+          T() { TEST_RUNNER_SHOTS=$PWD/out/shots/$1 TEST_RUNNER_PROFILE=http://localhost:8123/ios/FRONTLESS.mobileconfig xcodebuild test -project ios/UITests.xcodeproj -scheme UITests -destination id=$D -derivedDataPath out/dd -only-testing:UITests/UITests/$2 2>&1 | grep -v "^$" | tail -${3:-25}; }
+          xcrun simctl install $D out/new/FRONTLESS.app; T neu test1App
+          xcrun simctl spawn $D log show --last 6m --style compact --predicate 'eventMessage CONTAINS "FRONTLESS "' | tail -20
+          xcrun simctl uninstall $D io.github.frontlessbeta.frontless; xcrun simctl install $D out/old/FRONTLESS.app; T alt test1App
+          xcrun simctl spawn $D log show --last 5m --style compact --predicate 'eventMessage CONTAINS "FRONTLESS "' | tail -20
+          xcrun simctl uninstall $D io.github.frontlessbeta.frontless
+          python3 -m http.server 8123 & sleep 1; curl -sI http://localhost:8123/ios/FRONTLESS.mobileconfig
+          T profil test2Profile
+      - name: Save
+        if: always()
+        run: |
+          rm -rf out/dd out/dev out/new out/old; for f in $(find out/shots -name '*.png'); do sips -Z 1100 -s format jpeg $f --out ${f%.png}.jpg >/dev/null; rm $f; done
+          cd out; git init -q -b r; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "Ergebnis $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" r:refs/heads/ios-result
